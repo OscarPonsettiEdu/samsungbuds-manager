@@ -70,7 +70,7 @@ private struct LiveCase: View {
         // A new connection starts from the case. Anything else shows the
         // current scene at once.
         let opening = start.map { $0.timeIntervalSinceNow > -0.5 } ?? false
-        _lid = State(initialValue: opening ? (scene == .out ? 1 : 0) : scene.lid)
+        _lid = State(initialValue: opening ? 0 : scene.lid)
         _left = State(initialValue: opening ? 0 : scene.leftOut)
         _right = State(initialValue: opening ? 0 : scene.rightOut)
         _settled = State(initialValue: !opening)
@@ -80,7 +80,7 @@ private struct LiveCase: View {
         let still = settled && scene == .out
         ZStack {
             // Always in place, so a move can start from both earbuds out.
-            BudsLiftFrame(model: model, side: side, lid: lid, left: left, right: right)
+            LidMotion(lid: lid) { BudsLiftFrame(model: model, side: side, lid: $0, left: left, right: right) }
                 .opacity(still ? 0 : 1)
             if still {
                 BudsPhoto(model: model, side: side)
@@ -98,8 +98,10 @@ private struct LiveCase: View {
             return
         }
         settled = false
-        withAnimation(.easeInOut(duration: 0.5)) { lid = next.lid }
-        withAnimation(.linear(duration: 1.2)) {
+        // The lid opens before an earbud leaves and closes after the last one is back.
+        let opens = next.lid > lid, returns = max(left - next.leftOut, right - next.rightOut) > 0.01
+        withAnimation(opens ? .spring(duration: 0.75, bounce: 0.18) : .spring(duration: 0.65, bounce: 0).delay(returns ? 0.95 : 0)) { lid = next.lid }
+        withAnimation(.linear(duration: 1.2).delay(opens ? 0.42 : 0)) {
             left = next.leftOut
             right = next.rightOut
         } completion: {
@@ -107,6 +109,17 @@ private struct LiveCase: View {
             if left == scene.leftOut && right == scene.rightOut { settled = true }
         }
     }
+}
+
+/// Animates the lid apart from the earbuds, so one can wait for the other.
+private struct LidMotion<Content: View>: View, Animatable {
+    var lid: Double
+    @ViewBuilder let content: (Double) -> Content
+    var animatableData: Double {
+        get { lid }
+        set { lid = newValue }
+    }
+    var body: some View { content(lid) }
 }
 
 private struct BudsPhoto: View {
@@ -160,7 +173,7 @@ private struct WellHalf: Shape {
     }
 }
 
-/// The case stays anchored while each bud clears its well, then falls away once
+/// The lid turns on its hinge and the case stays anchored while each bud clears its well, then falls away once
 /// both are out. The two photo halves travel independently, without changing
 /// the panel size. A bud taken out alone lifts off and leaves the other in place.
 struct BudsLiftFrame: View, Animatable {
@@ -169,9 +182,10 @@ struct BudsLiftFrame: View, Animatable {
     var lid: Double
     var left: Double
     var right: Double
-    var animatableData: AnimatablePair<Double, AnimatablePair<Double, Double>> {
-        get { .init(lid, .init(left, right)) }
-        set { (lid, left, right) = (newValue.first, newValue.second.first, newValue.second.second) }
+    // The lid keeps its own time, see `LidMotion`.
+    var animatableData: AnimatablePair<Double, Double> {
+        get { .init(left, right) }
+        set { (left, right) = (newValue.first, newValue.second) }
     }
 
     init(model: Int, side: BudsArt.Side, lid: Double = 1, left: Double, right: Double) {
@@ -189,7 +203,7 @@ struct BudsLiftFrame: View, Animatable {
             let both = min(left, right)
             let exit = step(both, 0.42, 0.84)
             ZStack {
-                ZStack {
+                HingedCase(model: model, lid: lid) { ZStack {
                     BudsPhoto(model: model, side: .empty)
                     BudsPhoto(model: model, side: .open)
                         .mask { WellHalf(left: true) }
@@ -197,14 +211,11 @@ struct BudsLiftFrame: View, Animatable {
                     BudsPhoto(model: model, side: .open)
                         .mask { WellHalf(left: false) }
                         .opacity(1 - step(right, 0.10, 0.32))
-                }
-                .scaleEffect(0.92 - 0.28 * exit)
-                .offset(y: h * (0.04 + 0.36 * exit))
-                .opacity((1 - exit) * step(lid, 0.1, 0.45))
-
-                BudsPhoto(model: model, side: .docked)
-                    .rotation3DEffect(.degrees(38 * lid), axis: (x: 1, y: 0, z: 0), anchor: .bottom, perspective: 0.5)
-                    .opacity(1 - step(lid, 0.35, 0.85))
+                } }
+                // Closed, the case is lower. Bring it to the middle and a little closer.
+                .scaleEffect(0.92 - 0.28 * exit + 0.16 * (1 - lid))
+                .offset(y: h * (0.04 + 0.36 * exit - 0.16 * (1 - lid)))
+                .opacity(1 - exit)
 
                 ForEach([-1.0, 1.0], id: \.self) { direction in
                     let phase = direction < 0 ? left : right

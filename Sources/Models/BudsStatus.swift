@@ -24,14 +24,14 @@ final class BudsStatus: @unchecked Sendable {
     var lidClosed: Bool { placementLeft == .inClosedCase || placementRight == .inClosedCase }
     var caseLabel: String { caseLabel(now: Date()) }
     func caseLabel(now: Date) -> String {
-        if caseCharging { return "Charging" }
-        if caseLive { return batteryCase == 100 ? "Full" : lidClosed ? "Lid closed" : "In range" }
-        guard let reading = lastCaseReading else { return "No reading" }
-        guard let date = reading.date else { return "Last reported" }
+        if caseCharging { return String(localized: "Charging") }
+        if caseLive { return batteryCase == 100 ? String(localized: "Full") : lidClosed ? String(localized: "Lid closed") : String(localized: "In range") }
+        guard let reading = lastCaseReading else { return String(localized: "No reading") }
+        guard let date = reading.date else { return String(localized: "Last reported") }
         let minutes = max(0, Int(now.timeIntervalSince(date) / 60))
-        if minutes < 1 { return "Just now" }
-        if minutes < 60 { return "\(minutes) min ago" }
-        return minutes < 1440 ? "\(minutes / 60) h ago" : "\(minutes / 1440) d ago"
+        if minutes < 1 { return String(localized: "Just now") }
+        if minutes < 60 { return String(localized: "\(minutes) min ago") }
+        return minutes < 1440 ? String(localized: "\(minutes / 60) h ago") : String(localized: "\(minutes / 1440) d ago")
     }
     /// A disconnected earbud reports no level, so fall back to its last one.
     func displayedLevel(left: Bool) -> (percent: Int, live: Bool) {
@@ -50,11 +50,11 @@ final class BudsStatus: @unchecked Sendable {
         caseReadingIsRestored = true
     }
     var caseHint: String {
-        if caseLive { return caseCharging ? "The case reports external power." : "Case level reported by a docked earbud." }
-        let hint = "Put an earbud inside and open the lid to check case charging."
+        if caseLive { return caseCharging ? String(localized: "The case reports external power.") : String(localized: "Case level reported by a docked earbud.") }
+        let hint = String(localized: "Put an earbud inside and open the lid to check case charging.")
         guard let date = lastCaseReading?.date else { return hint }
         let day: Date.FormatStyle.DateStyle = Calendar.current.isDateInToday(date) ? .omitted : .abbreviated
-        return "Last docked reading: \(date.formatted(date: day, time: .shortened)). " + hint
+        return String(localized: "Last docked reading: \(date.formatted(date: day, time: .shortened)).") + " " + hint
     }
 
     /// A worn earbud can repeat the case percentage it saw before removal.
@@ -186,16 +186,16 @@ final class BudsStatus: @unchecked Sendable {
 
         var displayName: String {
             switch self {
-            case .black: "Black"
-            case .white: "White"
-            case .pink: "Pink"
-            case .blue: "Blue"
-            case .gold: "Gold"
-            case .gray: "Gray"
-            case .green: "Green"
-            case .purple: "Purple"
-            case .violet: "Violet"
-            case .silver: "Silver"
+            case .black: String(localized: "Black")
+            case .white: String(localized: "White")
+            case .pink: String(localized: "Pink")
+            case .blue: String(localized: "Blue")
+            case .gold: String(localized: "Gold")
+            case .gray: String(localized: "Gray")
+            case .green: String(localized: "Green")
+            case .purple: String(localized: "Purple")
+            case .violet: String(localized: "Violet")
+            case .silver: String(localized: "Silver")
             }
         }
     }

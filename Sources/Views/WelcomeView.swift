@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Three short steps for someone who opens MyBuds for the first time.
+/// Two short steps for someone who opens MyBuds for the first time.
 /// Anyone who has already connected earbuds with MyBuds never sees them.
 @Observable
 @MainActor
 final class Welcome {
-    enum Step: Int, CaseIterable { case connect, fit, sound }
+    enum Step: Int, CaseIterable { case connect, fit }
     static let shared = Welcome()
     private static let key = "welcomeDone.v1"
 
@@ -33,9 +33,7 @@ final class Welcome {
 
     /// Skips what these earbuds can't do.
     func advance(from bluetooth: BluetoothManager) {
-        var next = Step(rawValue: step.rawValue + 1)
-        if next == .fit && bluetooth.connectedModel != .buds4Pro { next = .sound }
-        if let next, bluetooth.canControl { step = next } else { finish() }
+        if step == .connect, bluetooth.connectedModel == .buds4Pro, bluetooth.canControl { step = .fit } else { finish() }
     }
 }
 
@@ -48,8 +46,6 @@ struct WelcomeView: View {
         switch welcome.step {
         case .connect: connection
         case .fit: fit
-        case .sound:
-            SoundFinderView(bluetooth: bluetooth, onSkip: welcome.finish, onDone: welcome.finish)
         }
     }
 
@@ -78,19 +74,25 @@ struct WelcomeView: View {
                     if ready { welcome.advance(from: bluetooth) } else { connect() }
                 }
             }
-            Button("Skip setup", action: welcome.finish).buttonStyle(.plain).font(.callout).foregroundStyle(.secondary)
+            skipButton
         }
         .padding(24).frame(width: 374)
     }
 
+    private var skipButton: some View {
+        Button(action: welcome.finish) {
+            Text("Skip setup").padding(.horizontal, 12).padding(.vertical, 5).contentShape(Rectangle())
+        }.buttonStyle(.plain).font(.callout).foregroundStyle(.secondary).padding(.vertical, -5)
+    }
+
     private var message: String {
-        if ready { return "Your \(bluetooth.connectedModel?.rawValue ?? "Galaxy Buds") are connected. Let’s set them up in a minute." }
+        if ready { return String(localized: "Your \(bluetooth.connectedModel?.rawValue ?? "Galaxy Buds") are connected. Let’s set them up in a minute.") }
         switch bluetooth.access {
-        case .ask: return "Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin."
-        case .awaiting: return "Choose Allow in the macOS dialog."
-        case .denied: return "Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth."
-        case .poweredOff: return "Turn on Bluetooth to connect your earbuds."
-        default: return bluetooth.connectionError ?? "Pair your earbuds in Bluetooth settings, then open the case."
+        case .ask: return String(localized: "Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin.")
+        case .awaiting: return String(localized: "Choose Allow in the macOS dialog.")
+        case .denied: return String(localized: "Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth.")
+        case .poweredOff: return String(localized: "Turn on Bluetooth to connect your earbuds.")
+        default: return bluetooth.connectionError ?? String(localized: "Pair your earbuds in Bluetooth settings, then open the case.")
         }
     }
 
@@ -103,7 +105,7 @@ struct WelcomeView: View {
             GlassActionButton(title: "Continue", prominent: bluetooth.status.fitLeft == .good && bluetooth.status.fitRight == .good) {
                 welcome.advance(from: bluetooth)
             }
-            Button("Skip setup", action: welcome.finish).buttonStyle(.plain).font(.callout).foregroundStyle(.secondary)
+            skipButton
         }
         .padding(20).frame(width: 374)
     }

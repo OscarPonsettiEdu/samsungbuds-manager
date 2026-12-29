@@ -42,10 +42,10 @@ final class LowBatteryAlerts: NSObject, UNUserNotificationCenterDelegate {
         guard enabled else { return }
         switch reminders.evaluate(status) {
         case .charged:
-            deliver(Self.reminderID, title: "Earbuds charged", body: "Both earbuds are at 100%.")
+            deliver(Self.reminderID, title: String(localized: "Earbuds charged"), body: String(localized: "Both earbuds are at 100%."))
         case .leftOut(let left):
-            deliver(Self.reminderID, title: "Your \(left ? "left" : "right") earbud isn’t in the case",
-                    body: "Put it back to keep it charged.")
+            deliver(Self.reminderID, title: left ? String(localized: "Your left earbud isn’t in the case") : String(localized: "Your right earbud isn’t in the case"),
+                    body: String(localized: "Put it back to keep it charged."))
         case nil: break
         }
         var readings: [LowBatteryAlertPolicy.Reading] = [
@@ -59,11 +59,11 @@ final class LowBatteryAlerts: NSObject, UNUserNotificationCenterDelegate {
         }
         let low = policy.evaluate(readings)
         guard !low.isEmpty else { return }
-        deliver(Self.notificationID, title: "Galaxy Buds battery low", body: low.map { reading in
+        deliver(Self.notificationID, title: String(localized: "Galaxy Buds battery low"), body: low.map { reading in
             let part = switch reading.part {
-            case .left: "Left earbud"
-            case .right: "Right earbud"
-            case .chargingCase: "Charging case"
+            case .left: String(localized: "Left earbud")
+            case .right: String(localized: "Right earbud")
+            case .chargingCase: String(localized: "Charging case")
             }
             return "\(part): \(reading.percent)%"
         }.joined(separator: "\n"))

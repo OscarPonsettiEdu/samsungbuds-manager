@@ -26,15 +26,15 @@ struct MenuPopoverView: View {
 
     private var connectionCopy: (title: String, body: String, action: String) {
         switch bluetooth.access {
-        case .ask: return ("Connect your Buds", "Allow Bluetooth to see battery levels and adjust sound.", "Allow Bluetooth")
-        case .awaiting: return ("Waiting for permission", "Choose Allow in the macOS Bluetooth dialog.", "Waiting…")
-        case .denied: return ("Bluetooth access is off", "Enable MyBuds in Privacy & Security → Bluetooth.", "Open Privacy Settings")
-        case .poweredOff: return ("Bluetooth is off", "Turn on Bluetooth to connect your Galaxy Buds.", "Bluetooth Settings")
-        case .unavailable: return ("Bluetooth unavailable", "Check your Mac’s Bluetooth settings.", "Bluetooth Settings")
-        case .checking: return ("Checking Bluetooth", "Looking for your paired Galaxy Buds.", "Checking…")
+        case .ask: return (String(localized: "Connect your Buds"), String(localized: "Allow Bluetooth to see battery levels and adjust sound."), String(localized: "Allow Bluetooth"))
+        case .awaiting: return (String(localized: "Waiting for permission"), String(localized: "Choose Allow in the macOS Bluetooth dialog."), String(localized: "Waiting…"))
+        case .denied: return (String(localized: "Bluetooth access is off"), String(localized: "Enable MyBuds in Privacy & Security → Bluetooth."), String(localized: "Open Privacy Settings"))
+        case .poweredOff: return (String(localized: "Bluetooth is off"), String(localized: "Turn on Bluetooth to connect your Galaxy Buds."), String(localized: "Bluetooth Settings"))
+        case .unavailable: return (String(localized: "Bluetooth unavailable"), String(localized: "Check your Mac’s Bluetooth settings."), String(localized: "Bluetooth Settings"))
+        case .checking: return (String(localized: "Checking Bluetooth"), String(localized: "Looking for your paired Galaxy Buds."), String(localized: "Checking…"))
         case .ready:
-            if bluetooth.isConnecting { return ("Connecting…", "Reading settings from your Galaxy Buds.", "Connecting…") }
-            return ("Connect your Buds", bluetooth.connectionError ?? "Open the case or put in your earbuds.", "Connect")
+            if bluetooth.isConnecting { return (String(localized: "Connecting…"), String(localized: "Reading settings from your Galaxy Buds."), String(localized: "Connecting…")) }
+            return (String(localized: "Connect your Buds"), bluetooth.connectionError ?? String(localized: "Open the case or put in your earbuds."), String(localized: "Connect"))
         }
     }
 
@@ -130,8 +130,8 @@ struct MenuPopoverView: View {
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 5) {
                     Circle().fill(.green).frame(width: 6, height: 6).accessibilityHidden(true)
-                    Text(bluetooth.timeLeft ?? "Connected").lineLimit(1)
-                        .accessibilityLabel(bluetooth.timeLeft.map { "Connected. \($0)" } ?? "Connected")
+                    Text(bluetooth.timeLeft ?? String(localized: "Connected")).lineLimit(1)
+                        .accessibilityLabel(bluetooth.timeLeft.map { Text("Connected. \($0)") } ?? Text("Connected"))
                         .help(bluetooth.timeLeft == nil ? "" : "Estimated from your recent listening")
                     if status.settings.hasStatus { refreshButton }
                 }
@@ -167,13 +167,13 @@ struct MenuPopoverView: View {
 
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
-            batteryCell("Left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
+            batteryCell("Left", "airpod.left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
                         state: placement(status.placementLeft), historical: !status.displayedLevel(left: true).live)
             Divider()
-            batteryCell("Right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
+            batteryCell("Right", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
                         state: placement(status.placementRight), historical: !status.displayedLevel(left: false).live)
             Divider()
-            batteryCell("Case", status.displayedCaseLevel, charging: status.caseCharging,
+            batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
                         state: status.caseLabel, historical: !status.caseLive)
                 .help(status.caseHint)
         }.fixedSize(horizontal: false, vertical: true)
@@ -208,14 +208,14 @@ struct MenuPopoverView: View {
 
     private func placement(_ value: BudsStatus.Placement) -> String {
         switch value {
-        case .wearing: return "In ear"
-        case .notWearing: return "Out of ear"
-        case .inCase, .inClosedCase: return "In case"
-        case .unknown: return "Disconnected"
+        case .wearing: return String(localized: "In ear")
+        case .notWearing: return String(localized: "Out of ear")
+        case .inCase, .inClosedCase: return String(localized: "In case")
+        case .unknown: return String(localized: "Disconnected")
         }
     }
 
-    private func batteryCell(_ label: String, _ value: Int, charging: Bool,
+    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
                              state: String, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
@@ -223,14 +223,14 @@ struct MenuPopoverView: View {
                                      Color(red: 0.0, green: 0.43, blue: 0.25)
         let amber = scheme == .dark ? Color.orange : Color(red: 0.64, green: 0.30, blue: 0.02)
         let color = historical ? Color.secondary : (low ? amber : green)
-        let caption = charging ? "Charging" : state
-        let spoken = [hasLevel ? "\(value) percent" : "Level unavailable",
-                      low ? "Low battery" : nil, caption].compactMap { $0 }.joined(separator: ", ")
+        let caption = charging ? String(localized: "Charging") : state
+        let spoken = [hasLevel ? "\(value)%" : String(localized: "Level unavailable"),
+                      low ? String(localized: "Low battery") : nil, caption].compactMap { $0 }.joined(separator: ", ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: label == "Case" ? "airpods.chargingcase.fill" : label == "Left" ? "airpod.left" : "airpod.right")
+                Image(systemName: symbol)
                     .frame(width: 16)
-                Text(verbatim: label)
+                Text(label).lineLimit(1).minimumScaleFactor(0.8)
             }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             Text(verbatim: hasLevel ? "\(value)%" : "—")
                 .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
@@ -248,12 +248,12 @@ struct MenuPopoverView: View {
             HStack(spacing: 3) {
                 if charging { Image(systemName: "bolt.fill") }
                 else if historical && hasLevel { Image(systemName: "clock") }
-                Text(verbatim: low ? "Low · " + caption : caption)
+                Text(verbatim: low ? String(localized: "Low") + " · " + caption : caption)
             }.font(.caption).lineLimit(1).minimumScaleFactor(0.85)
                 .foregroundStyle(charging || low ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: "\(label) battery"))
+            .accessibilityLabel(Text(label))
             .accessibilityValue(Text(verbatim: spoken))
     }
 
@@ -292,7 +292,7 @@ struct MenuPopoverView: View {
             .opacity(oneWorn ? 1 : 0.60)
             // One line of help at a time: what the mode does, or what it needs.
             Text(oneWorn && !bothWorn && !status.ncWithOneEarbud
-                 ? "Wear both earbuds for all modes." : status.noiseControlMode.summary)
+                 ? String(localized: "Wear both earbuds for all modes.") : status.noiseControlMode.summary)
                 .font(.caption).foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
                 .contentTransition(reduceMotion ? .identity : .opacity)
@@ -319,15 +319,10 @@ struct MenuPopoverView: View {
             }
             HStack(spacing: 8) {
                 Button { page = .equalizer } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "waveform").frame(width: 16).accessibilityHidden(true)
-                        Text("Equalizer")
-                        if let curve = status.curve {
-                            EQLine(bands: curve).stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
-                                .frame(width: 62, height: 27)
-                                .accessibilityHidden(true)
-                        }
-                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+                    // Long names leave the curve out rather than wrap.
+                    ViewThatFits(in: .horizontal) {
+                        equalizerLabel(curve: status.curve)
+                        equalizerLabel(curve: nil)
                     }.frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
                      .contentShape(Rectangle())
                 }.buttonStyle(.plain).help("Open nine-band equalizer")
@@ -351,6 +346,19 @@ struct MenuPopoverView: View {
          .background(surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
+    private func equalizerLabel(curve: [Int]?) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "waveform").frame(width: 16).accessibilityHidden(true)
+            Text("Equalizer").lineLimit(1)
+            if let curve {
+                EQLine(bands: curve).stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
+                    .frame(width: 62, height: 27)
+                    .accessibilityHidden(true)
+            }
+            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
     private var shortcuts: some View {
         HStack(spacing: 2) {
             shortcut("Sound", "slider.horizontal.3", .sound)
@@ -360,17 +368,32 @@ struct MenuPopoverView: View {
         }.padding(5).budGlass(radius: 22)
     }
 
-    private func shortcut(_ title: String, _ symbol: String, _ target: Page) -> some View {
+    private func shortcut(_ title: LocalizedStringKey, _ symbol: String, _ target: Page) -> some View {
         Button { page = target } label: {
             VStack(spacing: 6) {
                 Image(systemName: symbol).font(.system(size: 17)).foregroundStyle(tint).frame(height: 21)
-                Text(verbatim: title).foregroundStyle(ink).font(.system(size: 12,weight: .medium))
+                Text(title).lineLimit(1).minimumScaleFactor(0.75).foregroundStyle(ink).font(.system(size: 12,weight: .medium))
             }.frame(maxWidth: .infinity).frame(height: 46).contentShape(Rectangle())
         }.buttonStyle(GlassRowButtonStyle(radius: 17))
     }
 
+    /// Long words drop the small icons first, then shrink. They never wrap.
     private var footer: some View {
-        HStack(spacing: 15) {
+        ViewThatFits(in: .horizontal) {
+            footer(compact: false)
+            footer(compact: true)
+        }.buttonStyle(.plain).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 5)
+    }
+
+    @ViewBuilder
+    private func footerLabel(_ title: LocalizedStringKey, _ symbol: String, compact: Bool) -> some View {
+        Group {
+            if compact { Text(title) } else { Label(title, systemImage: symbol) }
+        }.lineLimit(1).minimumScaleFactor(0.75).frame(minHeight: 34).contentShape(Rectangle())
+    }
+
+    private func footer(compact: Bool) -> some View {
+        HStack(spacing: compact ? 9 : 15) {
             if bluetooth.isConnected {
                 Button(action: openDetail) {
                     HStack(spacing: 7) {
@@ -389,29 +412,28 @@ struct MenuPopoverView: View {
                 Spacer()
                 if !bluetooth.extraFeatures && bluetooth.canControl {
                     Button { page = .find } label: {
-                        Label("Find", systemImage: "location.viewfinder")
-                            .frame(minHeight: 34).contentShape(Rectangle())
+                        footerLabel("Find", "location.viewfinder", compact: compact)
                     }.help("Play a sound on your earbuds")
                     Divider().frame(height: 14)
                 }
                 Button { bluetooth.handOffToPhone() } label: {
-                    Label("Disconnect", systemImage: "eject")
-                        .frame(minHeight: 34).contentShape(Rectangle())
+                    footerLabel("Disconnect", "eject", compact: compact)
                 }.help("Disconnect from this Mac")
                 // Settings, where Quit lives, stays locked until controls are enabled.
                 if !bluetooth.canControl {
                     Divider().frame(height: 14)
-                    Button("Quit") { NSApplication.shared.terminate(nil) }
+                    Button { NSApplication.shared.terminate(nil) } label: { footerLabel("Quit", "power", compact: true) }
                 }
             } else {
                 Button { showsShortcutsSetup = true } label: {
-                    Label("Open on connection…", systemImage: "bolt")
+                    footerLabel("Open on connection…", "bolt", compact: compact)
                 }
                 Spacer()
-                Button("Quit") { NSApplication.shared.terminate(nil) }
+                Button { NSApplication.shared.terminate(nil) } label: { footerLabel("Quit", "power", compact: true) }
             }
-        }.buttonStyle(.plain).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 5)
+        }
     }
+
     // MARK: - Other states
 
     /// Shown while the buds are intentionally handed off to the phone: audio

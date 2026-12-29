@@ -47,34 +47,8 @@ struct EqualizerView: View {
     /// Whether the user is on the custom preset (bars are draggable).
     private var isCustom: Bool { status.equalizerPreset == .custom }
 
-
-    @State private var findsSound = false
-
     var body: some View {
-        if findsSound {
-            SoundFinderView(bluetooth: bluetooth) { findsSound = false }
-        } else {
-            equalizer
-        }
-    }
-
-    private var equalizer: some View {
         DetailPage(title: "Equalizer", onBack: onBack) {
-            Button { findsSound = true } label: {
-                HStack(spacing: 11) {
-                    Image(systemName: "sparkles").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 36, height: 36)
-                        .background(Color.budsFill.gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Find your sound").font(.system(size: 14, weight: .semibold))
-                        Text("Five quick choices with your own music").font(.caption).foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
-                }.padding(11).contentShape(Rectangle())
-            }
-            .buttonStyle(GlassRowButtonStyle(radius: 17)).groupedSettings()
-            GlassDivider()
             presetSection
             GlassDivider()
             GlassSection(title: "Sound profile") {
@@ -112,7 +86,7 @@ struct EqualizerView: View {
                         presetChoices(for: id)
                     }.fixedSize()
                     Button { bluetooth.assignPreset(nil, to: id) } label: {
-                        Image(systemName: "minus.circle").frame(width: 24, height: 24)
+                        Image(systemName: "minus.circle").frame(width: 24, height: 24).contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityLabel("Remove app preset")
                 }.padding(.horizontal, 10)
             }
@@ -164,7 +138,7 @@ struct EqualizerView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: status.equalizerPreset.iconName).foregroundStyle(tint)
-                        Text(LocalizedStringKey(status.equalizerPreset.displayName))
+                        Text(verbatim: status.equalizerPreset.displayName)
                             .font(.system(size: 16, weight: .semibold, design: .rounded))
                     }.padding(.horizontal, 5).frame(height: 32)
                 }

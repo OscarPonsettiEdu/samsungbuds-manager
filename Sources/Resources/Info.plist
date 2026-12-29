@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleAllowMixedLocalizations</key>
-	<false/>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -19,6 +19,16 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
+		<string>tr</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+		<string>pt-BR</string>
+		<string>ru</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>ko</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>MyBuds</string>

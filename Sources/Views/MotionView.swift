@@ -49,7 +49,7 @@ struct MotionView: View {
                     bluetooth.requestGestures($0)
                 }
                 if bluetooth.gesturesRequested {
-                    GlassRow(title: "Last gesture") { Text(bluetooth.lastGesture ?? "Waiting for a gesture…").foregroundStyle(.secondary) }
+                    GlassRow(title: "Last gesture") { Text(bluetooth.lastGesture ?? String(localized: "Waiting for a gesture…")).foregroundStyle(.secondary) }
                 }
                 GlassFootnote(text: "Your firmware may ignore these requests.")
             }

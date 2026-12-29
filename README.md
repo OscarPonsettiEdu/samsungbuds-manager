@@ -13,7 +13,7 @@ Check batteries, switch noise control and adjust nine-band EQ from the Mac menu 
 
 *Buds4 Pro in dark mode and Buds4 in light mode, shown with sample data. Liquid Glass is most visible in the live panel.*
 
-The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. The picture follows the real case: the lid closes with yours, and only the earbud you take out lifts. Black and white pairs each show their own photos. The animations respect **System Settings → Accessibility → Display → Reduce motion**.
+The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. The picture follows the real case: the lid turns on its hinge with yours, and only the earbud you take out lifts. Black and white pairs each show their own photos. The animations respect **System Settings → Accessibility → Display → Reduce motion**.
 
 [Equalizer in dark mode](Docs/MyBuds-Equalizer-Dark.png) · [Equalizer in light mode](Docs/MyBuds-Equalizer.png) · [Earbud controls](Docs/MyBuds-Controls.png)
 
@@ -56,9 +56,9 @@ For everyday use, quit MyBuds and move the built app to your Applications folder
 
 1. Pair your Buds4 or Buds4 Pro in **System Settings → Bluetooth**.
 2. Open MyBuds and choose **Allow Bluetooth** if prompted. If access was denied, enable MyBuds under **System Settings → Privacy & Security → Bluetooth**.
-3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **Settings** has four entries: Sound, Controls, Battery and General. The app is in English on every Mac.
+3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **Settings** has four entries: Sound, Controls, Battery and General. The app follows the Mac’s language: English, Italian, German, French, Spanish, Brazilian Portuguese, Russian, Turkish, Japanese, Korean and Simplified Chinese.
 
-On a new Mac, a short welcome connects your earbuds, checks their fit on the Pro and helps you choose a sound. You can skip it. It does not appear if MyBuds already knows a pair.
+On a new Mac, a short welcome connects your earbuds and checks their fit on the Pro. You can skip it. It does not appear if MyBuds already knows a pair.
 
 ### Updating an older installation
 
@@ -112,7 +112,6 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 | Battery | **Settings → Battery** shows the three levels, whether the earbuds are in good shape and the time left. The estimate appears after at least 30 minutes of use and a 5% drop, and follows the lowest worn earbud. Only the average pace is stored on this Mac. **Details** has temperature, charge cycles, the main earbud and, on the Pro, case software. The formats come from GalaxyBudsClient's Buds4 Pro research and are covered by synthetic packets. |
 | Noise control | Off, Ambient, Adaptive and ANC. Drag the five-stop slider or use the step buttons. The Buds can reject modes while unworn. |
 | Sound | Presets, nine-band custom EQ, balance, adaptive EQ and volume, voice detect, siren detection, ambient customization and call settings. |
-| Find your sound | In **Equalizer**, five A/B choices with your own music build a custom EQ. The curves stay within ±4 dB and average zero, so neither choice is simply louder. Leaving early restores your previous sound, and MyBuds asks before replacing a saved custom EQ. |
 | Custom EQ recovery | If the Buds report a flat table while Custom is active, MyBuds sends your saved curve again, at most twice. A different curve set from a phone is left alone. |
 | App presets | In EQ, choose a running app and a preset. While that app is in front, the preset affects all Mac audio. The previous preset is restored on leaving unless manually changed. An abrupt disconnection can leave the last preset active. |
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
@@ -150,7 +149,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
-- The live case picture, custom EQ recovery, Find your sound, time left, the charged and left-out alerts and the welcome are covered by offline tests and previews. They still need a check on physical earbuds.
+- The live case picture, custom EQ recovery, time left, the charged and left-out alerts and the welcome are covered by offline tests, simulated earbuds and previews. They still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.
@@ -178,7 +177,7 @@ Have Buds3, Buds3 Pro or Buds4? [Volunteer to test or contribute code](CONTRIBUT
 
 - From 1.3.1, **Copy diagnostics** includes the model, firmware when recognized, app and macOS versions, and recent connection events. Bluetooth names, service names, installation paths, serial numbers and raw device bytes are excluded. The app keeps up to 400 events in memory and copies a report only on request. Review reports before sharing. Older builds can include private information.
 - The 1.4.1 app and helper use Hardened Runtime. Ad-hoc signing does not establish publisher identity. Check the release checksum against the DMG. In Terminal, run `shasum -a 256 ~/Downloads/MyBuds-1.4.1-macOS-arm64.dmg` and compare the result with the release’s SHA-256 file.
-- `bash test.sh` runs offline packet, state, profile, battery refresh timing, charging, slider, preference and release-check tests.
+- `bash test.sh` runs offline packet, state, profile, battery refresh timing, charging, slider, preference and release-check tests. It also runs the whole app against simulated earbuds and checks that every text exists in all 11 languages.
 - `MyBuds.app/Contents/MacOS/MyBuds --preview .build/previews` renders sample screens without a Bluetooth session.
 - Quit a running copy before using `MyBuds.app/Contents/MacOS/MyBuds --probe` to inspect a paired device for ten seconds. Append `--capture .build/live` for live renders. Live captures may show your Bluetooth name and personal preferences. Review them before sharing.
 - `bash Tools/artwork.sh` regenerates the icon and original fallback illustration from the drawing code. All required artwork is checked in.

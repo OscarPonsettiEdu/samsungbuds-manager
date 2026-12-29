@@ -8,13 +8,13 @@ struct Buds4Settings {
         var id: Int { rawValue }
         var title: String {
             switch self {
-            case .single: return "Pinch to play or pause"
-            case .double: return "Double pinch for next track"
-            case .triple: return "Triple pinch for previous track"
-            case .hold: return "Pinch and hold"
-            case .answer: return "Answer or end calls"
-            case .decline: return "Decline calls"
-            case .swipe: return "Swipe to adjust volume"
+            case .single: return String(localized: "Pinch to play or pause")
+            case .double: return String(localized: "Double pinch for next track")
+            case .triple: return String(localized: "Triple pinch for previous track")
+            case .hold: return String(localized: "Pinch and hold")
+            case .answer: return String(localized: "Answer or end calls")
+            case .decline: return String(localized: "Decline calls")
+            case .swipe: return String(localized: "Swipe to adjust volume")
             }
         }
     }

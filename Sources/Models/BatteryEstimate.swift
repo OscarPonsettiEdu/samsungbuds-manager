@@ -64,7 +64,8 @@ struct BatteryEstimate {
     var label: String? {
         guard let pace, level > 0 else { return nil }
         let halves = Int((Double(level) / pace * 2).rounded())
-        if halves < 2 { return "Less than 1 h left" }
-        return "About \(halves / 2)\(halves % 2 == 1 ? "½" : "") h left"
+        if halves < 2 { return String(localized: "Less than 1 h left") }
+        let hours = "\(halves / 2)\(halves % 2 == 1 ? "½" : "")"
+        return String(localized: "About \(hours) h left")
     }
 }

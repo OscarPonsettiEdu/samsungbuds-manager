@@ -603,9 +603,23 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         demo.equalizerPreset = .bassBoost
         demo.seamlessConnectionEnabled = true
         status = demo
-        demoTimeLeft = "About 3½ h left"
+        let hours = "3½"
+        demoTimeLeft = String(localized: "About \(hours) h left")
         isConnected = true
         connectionError = nil
+    }
+
+    @ObservationIgnored private var simulatedLink: ((SppMessage) -> Bool)?
+
+    /// Connects to earbuds that exist only in the integration tests. Everything
+    /// above the radio runs as it does with real ones.
+    func connectSimulated(_ model: BudsModel, link: @escaping (SppMessage) -> Bool) {
+        simulatedLink = link
+        connectedModel = model
+        connectedName = model.rawValue
+        status = BudsStatus()
+        loadCustomEqualizer()
+        isConnected = true
     }
 
     /// Polled (~every 2s) by the app: connects to an already-connected paired
@@ -669,7 +683,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     @discardableResult
     func sendMessage(_ message: SppMessage, reportFailure: Bool = true) -> Bool {
-        guard message.messageId != .smep, let channel = rfcommChannel else { return false }
+        guard message.messageId != .smep, simulatedLink != nil || rfcommChannel != nil else { return false }
         switch message.messageId {
         case .resp, .managerInfo, .debugGetAllData, .customEqualizeRecv, .extendedStatusUpdated, .batteryCycles: break
         // The standard Buds4 don't answer this one.
@@ -677,6 +691,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         default:
             guard status.settings.permits(message.messageId, connected: connectedModel, experimental: experimentalControls) else { return false }
         }
+
+        if let simulatedLink { return simulatedLink(message) }
+        guard let channel = rfcommChannel else { return false }
 
         let legacy = connectedModel?.usesLegacyProtocol ?? false
         var encoded = message.encode(legacy: legacy)
@@ -696,7 +713,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
                     length: UInt16(size)
                 )
                 if result != kIOReturnSuccess {
-                    if reportFailure { feedback = "Couldn’t send setting. Reconnect to refresh." }
+                    if reportFailure { feedback = String(localized: "Couldn’t send setting. Reconnect to refresh.") }
                     return false
                 }
                 offset += size
@@ -788,7 +805,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     func refreshFocus(ending: Bool = false) {
         // Don't switch presets in the middle of an A or B comparison.
-        guard canControl, rfcommChannel != nil, !audition.isActive else { return }
+        guard canControl, rfcommChannel != nil else { return }
         let front = ending || !extraFeatures || appPresets.isEmpty ? nil : NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         guard let preset = focusEQ.change(to: front, rules: appPresets, current: status.equalizerPreset) else { return }
         // Switch to the existing preset by index, including when restoring Custom.
@@ -804,7 +821,6 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     func endSession() {
         caseFollowUp?.cancel()
         eqCheck?.cancel()
-        endAudition()
         // Tell the earbuds while the channel may still be open, then forget both.
         findMyBuds(start: false)
         if fitTestActive { setFitTest(active: false) }
@@ -889,7 +905,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     /// Explains why paused audio has not come back.
     func callQualityHeld(_ held: Bool) {
-        let note = "An app is keeping the Buds in call quality. Quit it to get your music back."
+        let note = String(localized: "An app is keeping the Buds in call quality. Quit it to get your music back.")
         if held {
             feedback = note
             DiagnosticsLog.shared.log("microphone released, but an app keeps the call profile")
@@ -1132,60 +1148,6 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         saveCustomEqualizer(intBands)
     }
 
-    // MARK: - Comparing sounds
-
-    /// The sound to go back to while curves are only being tried out. Survives a
-    /// lost link, so the next connection can still put it back.
-    private struct Audition {
-        var original: (preset: EqualizerPreset, custom: [Int])?
-        var isActive: Bool { original != nil }
-    }
-    private var audition = Audition()
-    var isAuditioning: Bool { audition.isActive }
-
-    /// Plays a curve without saving it.
-    @discardableResult
-    func audition(_ bands: [Int]) -> Bool {
-        guard canControl, bands.count == 9 else { return false }
-        if !audition.isActive {
-            audition.original = (status.equalizerPreset, savedCustomEqualizer() ?? status.customEqualizerBands)
-        }
-        return sendCurve(bands, select: .custom)
-    }
-
-    /// Puts the previous sound back.
-    func endAudition() {
-        guard let original = audition.original, canControl,
-              sendCurve(original.custom, select: original.preset) else { return }
-        audition.original = nil
-        status.customEqualizerBands = original.custom
-        status.equalizerPreset = original.preset
-        status.customEqualizerEnabled = original.preset == .custom
-    }
-
-    func finishAudition(_ outcome: SoundFinder.Outcome) {
-        switch outcome {
-        case .custom(let bands):
-            audition.original = nil
-            setCustomEqualizer(bands: bands)
-        case .normal:
-            endAudition()
-            setEqualizer(.off)
-        case .unchanged:
-            endAudition()
-        }
-    }
-
-    var hasCustomEqualizer: Bool { savedCustomEqualizer().map { !CustomEQGuard.isFlat($0) } ?? false }
-
-    /// The custom table has one slot, so it is written even when another preset is selected.
-    private func sendCurve(_ bands: [Int], select preset: EqualizerPreset) -> Bool {
-        let table = Data([9] + bands.map { UInt8(bitPattern: Int8(max(-10, min(10, $0)))) })
-        let wire = UInt8(preset == .custom ? 7 : preset.rawValue)
-        return sendMessage(SppMessage(messageId: .customEqualize, payload: table))
-            && sendMessage(SppMessage(messageId: .equalizer, payload: Data([wire])))
-    }
-
     // MARK: - Keeping the custom curve
 
     @ObservationIgnored private var eqGuard = CustomEQGuard()
@@ -1198,8 +1160,10 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         eqCheck?.cancel()
         eqCheck = Task { @MainActor [weak self] in
             do { try await Task.sleep(for: CustomEQGuard.settle) } catch { return }
-            guard let self, self.status.equalizerPreset == .custom, !self.audition.isActive else { return }
-            self.requestPresetCurves()
+            guard let self else { return }
+            if self.status.equalizerPreset == .custom {
+                self.requestPresetCurves()
+            }
         }
     }
 
@@ -1265,7 +1229,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// Manual fallback: one request now, without restarting the refresh loop.
     @discardableResult
     func requestStatusUpdate(reportFailure: Bool = true) -> Bool {
-        guard isConnected, bluetoothReady, rfcommChannel?.isOpen() == true else { return false }
+        guard isConnected, simulatedLink != nil || (bluetoothReady && rfcommChannel?.isOpen() == true) else { return false }
         batteryRefresh.recordRequest(at: .now)
         return sendMessage(SppMessage(messageId: .extendedStatusUpdated), reportFailure: reportFailure)
     }
@@ -1353,7 +1317,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         generation: Int
     ) {
         guard device.device.isPaired() else {
-            failConnect("Pair your Buds in Bluetooth settings first.")
+            failConnect(String(localized: "Pair your Buds in Bluetooth settings first."))
             return
         }
         receiveStream = SppStream()
@@ -1447,7 +1411,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     }
 
-    private func handleReceivedData(_ data: Data) {
+    func handleReceivedData(_ data: Data) {
         let known = receiveStream.unknownIDs
         for message in receiveStream.receive(data) {
             handleMessage(message)
@@ -1481,7 +1445,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             guard gesturesRequested, message.payload.count == 1,
                   let event = message.payload.first, event <= 1,
                   status.isLeftWearing || status.isRightWearing else { return }
-            lastGesture = event == 1 ? "Nod" : "Shake"
+            lastGesture = event == 1 ? String(localized: "Nod") : String(localized: "Shake")
             setNoiseControl(event == 1 ? .anc : .ambient)
         case .spatialSettings, .soundEffects:
             applyReply(message.messageId, message.payload)
@@ -1609,14 +1573,15 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
         // CUSTOM_EQUALIZE (send) and the EQ graph are both fixed at 9 bands, so
         // a different firmware band count never reaches the UI.
-        guard custom.count == 9, !audition.isActive else { return }
-        let active = status.equalizerPreset == .custom
+        guard custom.count == 9 else { return }
+    let active = status.equalizerPreset == .custom
         let saved = savedCustomEqualizer()
         if eqGuard.restores(reported: custom, saved: saved, customActive: active), let saved {
             DiagnosticsLog.shared.log("custom EQ was dropped by the earbuds, sending it again")
             setCustomEqualizer(bands: saved)
-        } else if CustomEQGuard.isFlat(custom), !active, let saved {
-            // An empty slot isn't a choice. Keep the curve ready for when Custom is selected.
+        } else if CustomEQGuard.isFlat(custom), let saved {
+            // The Buds4 Pro can report a flat table for a curve they are playing,
+            // so an empty one never hides the saved curve.
             status.customEqualizerBands = saved
         } else {
             status.customEqualizerBands = custom
@@ -1684,7 +1649,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             status.settings = Buds4Settings()
             experimentalControls = false
             multipoint.stop()
-            feedback = "Unrecognized Buds status. Controls unavailable."
+            feedback = String(localized: "Unrecognized Buds status. Controls unavailable.")
             return
         }
         let firstStatus = !status.settings.hasStatus
@@ -1717,11 +1682,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.ambientCustomRight = min(4,Int(p[30] & 15))
         status.sidetone = p[33] == 1
         status.ambientDuringCalls = p[34] == 0
-        if firstStatus {
-            // Finish a comparison that a lost link cut short.
-            endAudition()
-            verifyCustomEqualizer()
-        }
+        if firstStatus { verifyCustomEqualizer() }
         if noiseHold == nil { syncSuspendedSettings() }
         if CommandLine.arguments.contains("--probe") {
             if firstStatus { requestHealth() }

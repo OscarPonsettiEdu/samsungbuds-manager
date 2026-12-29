@@ -117,7 +117,7 @@ final class StatusBarController {
         glyph.isTemplate = true
         button.image = glyph
         button.setAccessibilityLabel("MyBuds")
-        button.toolTip = "MyBuds · Right-click for listening modes and EQ"
+        button.toolTip = String(localized: "MyBuds · Right-click for listening modes and EQ")
     }
 
     private func defaultStatusGlyph() -> NSImage {
@@ -143,6 +143,10 @@ final class StatusBarController {
     private func showQuickMenu() {
         guard let button = statusItem?.button else { return }
         closePanel()
+        makeQuickMenu().popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.minY-4), in: button)
+    }
+
+    func makeQuickMenu() -> NSMenu {
         let menu = NSMenu()
         menu.autoenablesItems = false
         func add(_ title: String, _ action: Selector?, value: Int = 0, active: Bool = false, enabled: Bool = true) {
@@ -152,17 +156,17 @@ final class StatusBarController {
             item.state = active ? .on : .off
             item.isEnabled = enabled
         }
-        add("Open MyBuds", #selector(openFromMenu))
+        add(String(localized: "Open MyBuds"), #selector(openFromMenu))
         if bluetooth.canControl {
             let status = bluetooth.status
             menu.addItem(.separator())
-            add("Noise control", nil, enabled: false)
+            add(String(localized: "Noise control"), nil, enabled: false)
             for mode in bluetooth.connectedModel?.listenModes ?? [] {
                 add(mode.displayName, #selector(selectNoise(_:)), value: mode.rawValue,
                     active: mode == status.noiseControlMode, enabled: status.isLeftWearing || status.isRightWearing)
             }
             menu.addItem(.separator())
-            add("Equalizer", nil, enabled: false)
+            add(String(localized: "Equalizer"), nil, enabled: false)
             for eq in EqualizerPreset.allCases {
                 add(eq.displayName, #selector(selectEQ(_:)), value: eq.rawValue, active: eq == status.equalizerPreset)
             }
@@ -170,10 +174,10 @@ final class StatusBarController {
         menu.addItem(.separator())
         let connectionLaunch = ConnectionAutoLaunch.status
         if connectionLaunch == .on || connectionLaunch == .needsApproval {
-            add("Turn off open on connection", #selector(disableConnectionLaunch))
+            add(String(localized: "Turn off open on connection"), #selector(disableConnectionLaunch))
         }
-        add("Quit MyBuds", #selector(quitFromMenu))
-        menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.minY-4), in: button)
+        add(String(localized: "Quit MyBuds"), #selector(quitFromMenu))
+        return menu
     }
 
     @objc private func openFromMenu() { showPanel() }
@@ -448,7 +452,6 @@ final class StatusBarController {
 
     private func closePanel() {
         bluetooth.stopMotion()
-        bluetooth.endAudition()
         panel?.orderOut(nil)
         panelState.openedAt = nil
         panelState.generation &+= 1
@@ -520,7 +523,7 @@ final class StatusBarController {
         let toolTip = lastConnected
             ? ["MyBuds", lastStatus.noiseControlMode.displayName,
                lastStatus.equalizerPreset.displayName, text].filter { !$0.isEmpty }.joined(separator: " · ")
-            : "MyBuds · Right-click for quick controls"
+            : String(localized: "MyBuds · Right-click for quick controls")
         // The menu glyph is always visible; show battery beside it when connected.
         // Without a symbol on this OS, keep a text label at all times so the
         // variable-length item never collapses to zero width and vanishes.

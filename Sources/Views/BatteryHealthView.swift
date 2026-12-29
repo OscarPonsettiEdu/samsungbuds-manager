@@ -59,7 +59,7 @@ struct BatteryHealthView: View {
         }
     }
 
-    private func ring(_ title: String, level: (percent: Int, live: Bool), charging: Bool, note: String) -> some View {
+    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: String) -> some View {
         let known = (1...100).contains(level.percent)
         let low = known && level.percent <= LowBatteryAlertPolicy.lowLevel && !charging && level.live
         let color: Color = !level.live ? .secondary : low ? .orange : .green
@@ -84,8 +84,8 @@ struct BatteryHealthView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title) battery")
-        .accessibilityValue("\(known ? "\(level.percent) percent" : "Level unavailable"), \(charging ? "charging, " : "")\(note)")
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(verbatim: [known ? "\(level.percent)%" : String(localized: "Level unavailable"), note].joined(separator: ", ")))
     }
 
     @ViewBuilder private var details: some View {
@@ -98,7 +98,7 @@ struct BatteryHealthView: View {
         value("Right charge cycles", status.health.right.cycles.map { $0.formatted() },
               warning: (status.health.right.cycles ?? 0) >= BudsHealth.cycleLimit)
         if status.isCoupled {
-            value("Main earbud", status.mainConnection == .left ? "Left" : "Right")
+            value("Main earbud", status.mainConnection == .left ? String(localized: "Left") : String(localized: "Right"))
         }
         if bluetooth.connectedModel == .buds4Pro { value("Case software", status.health.caseFirmware) }
         GlassFootnote(text: "The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside.")
@@ -121,10 +121,10 @@ struct BatteryHealthView: View {
 
     private func place(_ placement: BudsStatus.Placement) -> String {
         switch placement {
-        case .wearing: "In ear"
-        case .notWearing: "Out of ear"
-        case .inCase, .inClosedCase: "In case"
-        case .unknown: "Disconnected"
+        case .wearing: String(localized: "In ear")
+        case .notWearing: String(localized: "Out of ear")
+        case .inCase, .inClosedCase: String(localized: "In case")
+        case .unknown: String(localized: "Disconnected")
         }
     }
 }

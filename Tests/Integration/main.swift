@@ -1,0 +1,277 @@
+import AppKit
+import SwiftUI
+
+// Runs the real app code against simulated earbuds. No Bluetooth, no hardware.
+// The process has its own preferences, cleared at the start and at the end.
+
+/// Behaves like Buds4 Pro as far as the app can tell, including their bad habits.
+@MainActor
+final class FakeBuds {
+    var modelID = 359
+    var preset: UInt8 = 1
+    var table = [Int](repeating: 0, count: 9)
+    var mode: UInt8 = 1
+    var placement: UInt8 = 0x11
+    var seamless: UInt8 = 0
+    var levels: (left: UInt8, right: UInt8, box: UInt8) = (80, 78, 60)
+    /// Lost link: nothing arrives.
+    var unreachable = false
+    /// Buds4 Pro can forget the custom table when the noise mode changes.
+    var dropsTable = false
+    /// Or answer with an empty table while playing the right one.
+    var reportsFlat = false
+    private(set) var sent: [SppMessage] = []
+    private weak var app: BluetoothManager?
+
+    func connect(_ app: BluetoothManager) {
+        self.app = app
+        unreachable = false
+        app.connectSimulated(.buds4Pro) { [unowned self] in self.receive($0) }
+        sendStatus()
+    }
+
+    func disconnect() {
+        unreachable = true
+        app?.endSession()
+        app?.isConnected = false
+    }
+
+    func count(_ id: MessageId) -> Int { sent.filter { $0.messageId == id }.count }
+    func payloads(_ id: MessageId) -> [[UInt8]] { sent.filter { $0.messageId == id }.map { [UInt8]($0.payload) } }
+    func forget() { sent = [] }
+
+    private func receive(_ message: SppMessage) -> Bool {
+        guard !unreachable else { return false }
+        sent.append(message)
+        let p = [UInt8](message.payload)
+        switch message.messageId {
+        case .customEqualize: table = p.dropFirst().map { Int(Int8(bitPattern: $0)) }
+        case .equalizer: preset = p[0]
+        case .noiseControls: change(mode: p[0], echo: false)
+        case .customEqualizeRecv:
+            let bass: [Int] = [5, 5, 4, 1, 0, 0, 0, 0, 0]
+            let custom = reportsFlat ? [Int](repeating: 0, count: 9) : table
+            reply(.customEqualizeRecv, [2, 9] + (bass + custom).map { UInt8(bitPattern: Int8($0)) })
+        case .setSeamlessConnection: seamless = p[0]
+        case .extendedStatusUpdated: sendStatus()
+        default: break
+        }
+        // Options come back in an acknowledgement a moment later. The app shows
+        // some of them only then. This firmware never confirms the adaptive EQ.
+        if !p.isEmpty, ![.resp, .adaptiveEQ, .customEqualize].contains(message.messageId) {
+            Task { @MainActor [weak self] in
+                guard let self, !self.unreachable else { return }
+                self.reply(.acknowledgement, [message.messageId.rawValue] + p)
+            }
+        }
+        return true
+    }
+
+    func reply(_ id: MessageId, _ payload: [UInt8]) {
+        app?.handleReceivedData(SppMessage(messageId: id, payload: Data(payload), isResponse: true).encode(legacy: false))
+    }
+
+    /// Someone pinched an earbud.
+    func change(mode: UInt8, echo: Bool = true) {
+        self.mode = mode
+        if dropsTable { table = [Int](repeating: 0, count: 9) }
+        if echo { reply(.noiseControlsUpdate, [mode]) }
+    }
+
+    func move(_ placement: UInt8) {
+        self.placement = placement
+        reply(.statusUpdated, [4, levels.left, levels.right, 1, 0, placement, levels.box, 0])
+    }
+
+    func sendStatus() {
+        var p = [UInt8](repeating: 0, count: 62)
+        (p[0], p[1], p[2], p[3], p[4]) = (4, 13, levels.left, levels.right, 1)
+        (p[6], p[7], p[9], p[10], p[12]) = (placement, levels.box, preset, 255, mode)
+        for i in [14, 16] { p[i] = UInt8(modelID & 255); p[i + 1] = UInt8(modelID >> 8) }
+        (p[19], p[25]) = (seamless, 16)
+        reply(.extendedStatusUpdated, p)
+    }
+}
+
+@MainActor var checks = 0
+@MainActor func check(_ condition: Bool, _ what: String, line: Int = #line) {
+    checks += 1
+    if !condition { print("FAIL · line \(line): \(what)"); clean(); exit(1) }
+}
+@MainActor func pause(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+
+let domain = Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName
+let curveKey = "local.ryanfernandes.budspanel.customEqualizerBands"
+func clean() { UserDefaults.standard.removePersistentDomain(forName: domain) }
+@MainActor func savedCurve() -> [Int]? { UserDefaults.standard.array(forKey: curveKey) as? [Int] }
+let flat = [Int](repeating: 0, count: 9)
+
+/// The pair in use. Kept alive for the whole part.
+@MainActor var current: (app: BluetoothManager, buds: FakeBuds)?
+
+/// Fresh earbuds and app. `saved` is the person's own custom EQ.
+@MainActor func setUp(saved: [Int] = flat, preset: UInt8 = 1) -> (BluetoothManager, FakeBuds) {
+    current?.buds.unreachable = true // nothing late from the previous pair
+    clean()
+    UserDefaults.standard.set(saved, forKey: curveKey)
+    let app = BluetoothManager(), buds = FakeBuds()
+    buds.preset = preset
+    buds.table = saved
+    current = (app, buds)
+    buds.connect(app)
+    check(app.canControl, "the simulated earbuds accept controls")
+    return (app, buds)
+}
+
+@MainActor func customEqualizer() async {
+    let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
+    do {
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        await pause(1.1)
+        buds.dropsTable = true
+        app.setNoiseControl(.ambient)
+        buds.change(mode: 2)
+        check(buds.table == flat, "the simulated earbuds forgot the curve")
+        await pause(1.1)
+        check(buds.table == mine && buds.preset == 7, "the curve is back after a mode change")
+        buds.dropsTable = false
+        buds.disconnect()
+        buds.table = flat // forgotten while powered off
+        buds.connect(app)
+        await pause(1.1)
+        check(buds.table == mine, "the curve is back after a reconnection")
+    }
+    do { // Earbuds that always answer flat.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        buds.reportsFlat = true
+        for _ in 0..<6 { app.requestPresetCurves() }
+        check(buds.count(.customEqualize) <= 2, "no endless resending")
+        check(app.status.customEqualizerBands == mine && savedCurve() == mine, "a false flat answer never empties the EQ on screen")
+    }
+    do { // Changed on the phone.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        let phone = [0, 0, 1, 2, 3, 2, 1, 0, 0]
+        buds.table = phone
+        app.requestPresetCurves()
+        check(savedCurve() == phone && buds.count(.customEqualize) == 0, "a curve set on the phone wins")
+    }
+    do { // Presets aren't touched.
+        let (app, buds) = setUp(saved: mine, preset: 3)
+        buds.change(mode: 2)
+        await pause(1.1)
+        check(buds.preset == 3 && buds.count(.customEqualize) == 0 && app.status.equalizerPreset == .dynamic, "other presets are left alone")
+    }
+    print("PASS · custom EQ survives mode changes, power off and false flat answers")
+}
+
+@MainActor func caseAndPlacement() async {
+    let (app, buds) = setUp()
+    func scene() -> CaseScene { app.status.scene(connected: app.isConnected) }
+    check(scene() == .out && app.status.isLeftWearing, "worn")
+    buds.move(0x31); check(scene() == .open(left: true, right: false), "left one back in the case")
+    buds.move(0x33); check(scene() == .open(left: true, right: true), "both in, lid open")
+    buds.move(0x44); check(scene() == .closed, "lid closed")
+    buds.move(0x33); buds.disconnect(); check(scene() == .closed, "closing the lid ends the link")
+    buds.connect(app)
+    buds.move(0x13); check(scene() == .open(left: false, right: true), "left one taken out alone")
+    buds.move(0x10); check(scene() == .out, "a lost link doesn't put an earbud in the case")
+    let rim = CaseHinge.outline.map { CaseHinge.point(CaseHinge.lid($0.x, $0.y, 0, angle: 0)) }
+    check(rim.allSatisfy { CaseHinge.bodyPath.boundingRect.insetBy(dx: -4, dy: -4).contains($0) }, "a closed lid sits on the case")
+    let front = [0.0, 0.4, 0.9, CaseHinge.openAngle].map { CaseHinge.point(CaseHinge.lid(0, 1, 0, angle: $0)).y }
+    check(front == front.sorted(by: >), "the front of the lid only rises while it opens: \(front)")
+    let still = CaseHinge.lid(0.4, -0.94, 0, angle: 1.7), start = CaseHinge.lid(0.4, -0.94, 0, angle: 0.6)
+    check(abs(still.y - start.y) < 0.001 && abs(still.z - start.z) < 0.001, "the hinge itself stays put")
+    check(BudsArt.glow(for: 359) != BudsArt.glow(for: 360), "black and white have their own light")
+    for (id, color) in [(359, BudsStatus.DeviceColor.black), (360, .white), (355, .black), (356, .white)] {
+        let app = BluetoothManager(), buds = FakeBuds()
+        buds.modelID = id
+        guard id >= 359 else { continue }
+        buds.connect(app)
+        check(app.status.deviceColor == color && app.artworkID == id, "finish \(id) is recognised")
+    }
+    print("PASS · case, single earbuds and black or white from live packets")
+}
+
+@MainActor func findAndFit() async {
+    let (app, buds) = setUp()
+    app.findMyBuds(start: true)
+    check(!app.isRinging && buds.count(.findMyEarbudsStart) == 0, "never rings in the ears")
+    buds.move(0x32)
+    app.findMyBuds(start: true)
+    check(app.isRinging && app.muted.left && !app.muted.right, "only the lost earbud rings")
+    app.findMyBuds(start: false)
+    check(!app.isRinging && buds.count(.findMyEarbudsStop) == 1, "stops once")
+    buds.move(0x11)
+    app.setFitTest(active: true)
+    check(app.fitTestActive, "fit test runs")
+    buds.reply(.checkFitResult, [1, 0])
+    check(!app.fitTestActive && app.status.fitLeft != .unknown && buds.payloads(.checkFitOfEarbuds).last == [0], "and ends with a result")
+    app.setFitTest(active: true)
+    buds.unreachable = false
+    app.endSession()
+    check(buds.payloads(.checkFitOfEarbuds).last == [0], "leaving stops the test")
+    print("PASS · find and fit test")
+}
+
+@MainActor func microphone() async {
+    let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
+    let (app, buds) = setUp(saved: mine, preset: 7)
+    await pause(1.1)
+    buds.dropsTable = true
+    app.microphoneChanged(active: true)
+    buds.change(mode: 2) // opening the microphone switches to ambient
+    check(buds.mode == 1, "the mode is put back during dictation")
+    app.microphoneChanged(active: false)
+    await pause(1.2)
+    check(buds.table == mine && buds.preset == 7, "dictation doesn't cost the custom EQ")
+    print("PASS · dictation keeps the listening mode and the custom EQ")
+}
+
+@MainActor func firstLaunch() {
+    clean()
+    let suite = "MyBuds.Integration." + UUID().uuidString
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let welcome = Welcome(defaults: defaults)
+    check(welcome.isShowing && welcome.step == .connect, "a new Mac sees the welcome")
+    let (app, _) = setUp()
+    welcome.advance(from: app); check(welcome.step == .fit, "then the fit test")
+    welcome.advance(from: app); check(!welcome.isShowing, "then it ends")
+    check(!Welcome(defaults: defaults).isShowing, "and never comes back")
+    check(!Welcome(defaults: .standard).isShowing, "people who already use MyBuds don't see it")
+    print("PASS · welcome only once, only for new people")
+}
+
+@MainActor func menuBarIcon() async {
+    clean()
+    UserDefaults.standard.set(true, forKey: "hideMenuBarIconWhenDisconnected")
+    let app = BluetoothManager()
+    let bar = StatusBarController(bluetooth: app)
+    await pause(3.2) // the icon always shows for the first seconds
+    bar.updateIcon(connected: false, status: app.status) // used to recurse until it crashed
+    bar.updateIcon(connected: true, status: app.status)
+    bar.updateIcon(connected: false, status: app.status)
+    UserDefaults.standard.set(false, forKey: "hideMenuBarIconWhenDisconnected")
+    print("PASS · hiding the menu bar icon while disconnected")
+}
+
+let application = NSApplication.shared
+application.setActivationPolicy(.accessory)
+Task { @MainActor in
+    let start = Date()
+    // test.sh runs the parts side by side, each under its own name and preferences.
+    let parts: [String: @MainActor () async -> Void] = [
+        "eq": { await customEqualizer(); await microphone() },
+        "rest": { await caseAndPlacement(); await findAndFit(); firstLaunch(); await menuBarIcon() },
+        "panel": { await quickPanel(); await rightClickMenu() },
+        "mouse": { await clickAreas() },
+        "settings": { await settingsPages() },
+        "pages": { await equalizerPage(); await motionAndFind() }
+    ]
+    guard let run = CommandLine.arguments.dropFirst().first.flatMap({ parts[$0] }) else { fatalError("say which part") }
+    await run()
+    clean()
+    print("PASS · \(checks) integration checks in \(Int(Date().timeIntervalSince(start))) s")
+    exit(0)
+}
+application.run()

@@ -70,9 +70,7 @@ struct DashboardView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.backward").foregroundStyle(Color.buds).font(.headline).frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
-            }.buttonStyle(.plain).help("Quick controls").accessibilityLabel("Back to quick controls")
+            BackButton(label: "Back to quick controls", action: onBack).help("Quick controls")
             VStack(alignment: .leading, spacing: 2) {
                 Text("Settings").font(.system(size: 19, weight: .semibold, design: .rounded))
                 Text(verbatim: bluetooth.connectedName ?? bluetooth.connectedModel?.rawValue ?? "Galaxy Buds")
@@ -141,24 +139,25 @@ struct DashboardView: View {
                         menuBarDisplay = option
                         MenuBarPreferences.display = option
                     } label: {
-                        Text(LocalizedStringKey(option.title))
+                        Text(verbatim: option.title)
                     }
                 }
             } label: {
                 HStack(spacing: 4) {
-                    Text(LocalizedStringKey(menuBarDisplay.title))
+                    Text(verbatim: menuBarDisplay.title)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 10))
                 }
                 .foregroundStyle(.secondary)
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .accessibilityLabel("Menu bar icon").accessibilityValue(Text(verbatim: menuBarDisplay.title))
         }
         row("Hide icon while disconnected", icon: "eye.slash", color: .gray) {
             Toggle("Hide icon while disconnected", isOn: Binding(
                 get: { hidesWhenDisconnected },
                 set: { hidesWhenDisconnected = $0; MenuBarPreferences.hidesWhenDisconnected = $0 }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Hide icon while disconnected").toggleStyle(PanelSwitch()).controlSize(.small)
         }
         row("Battery alerts",
             subtitle: "Low battery, fully charged or an earbud left out",
@@ -167,7 +166,7 @@ struct DashboardView: View {
                 get: { batteryAlerts.enabled },
                 set: { batteryAlerts.setEnabled($0) }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Battery alerts").toggleStyle(PanelSwitch()).controlSize(.small)
             .disabled(batteryAlerts.isRequestingPermission)
         }
         if batteryAlerts.permissionDenied {
@@ -180,7 +179,7 @@ struct DashboardView: View {
                 get: { micPause.enabled },
                 set: { micPause.setEnabled($0) }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Pause audio while the Buds mic is on").toggleStyle(PanelSwitch()).controlSize(.small)
         }
         Button { page = .shortcuts } label: {
             HStack(spacing: 10) {
@@ -209,7 +208,7 @@ struct DashboardView: View {
                         connectionLaunch = ConnectionAutoLaunch.status
                     }
                 ))
-                .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+                .labelsHidden().accessibilityLabel("Built-in connection watcher").toggleStyle(PanelSwitch()).controlSize(.small)
                 .disabled(connectionLaunch == .unavailable)
             }
             if connectionLaunch == .needsApproval {
@@ -226,7 +225,7 @@ struct DashboardView: View {
                 get: { launchAtLogin },
                 set: { launchAtLogin = $0; LaunchAtLogin.set($0) }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Launch at login").toggleStyle(PanelSwitch()).controlSize(.small)
         }
     }
 

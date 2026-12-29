@@ -59,6 +59,24 @@ struct PanelSwitch: ToggleStyle {
     }
 }
 
+/// The round back button. Glass doesn't take clicks by itself, so the whole
+/// circle and a margin around it are made clickable.
+struct BackButton: View {
+    let label: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "chevron.backward").foregroundStyle(Color.buds)
+                .font(.system(size: 13, weight: .semibold))
+                .frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
+                .padding(6).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).padding(-6)
+        .accessibilityLabel(Text(label))
+    }
+}
+
 /// A sub-page: back chevron and title on top, then the content. The page is
 /// as tall as its content up to `DetailLayout.height`, beyond which it
 /// scrolls — short pages like Find earbuds don't trail an empty half-panel,
@@ -84,13 +102,7 @@ struct DetailPage<Content: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
-                Button(action: onBack) {
-                    Image(systemName: "chevron.backward").foregroundStyle(Color.buds)
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Back"))
+                BackButton(label: "Back", action: onBack)
                 Text(title).font(.system(size: 18, weight: .semibold, design: .rounded)).padding(.leading, 5)
                 Spacer(minLength: 0)
             }

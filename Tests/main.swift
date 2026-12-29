@@ -360,7 +360,7 @@ do {
 print("PASS · case artwork follows the lid, each earbud and a lost link")
 
 do {
-    let flat = SoundFinder.flat, mine = [3, 2, 1, 0, 0, 0, 0, -1, -2]
+    let flat = [Int](repeating: 0, count: 9), mine = [3, 2, 1, 0, 0, 0, 0, -1, -2]
     var guardian = CustomEQGuard()
     precondition(!guardian.restores(reported: flat, saved: mine, customActive: false))
     precondition(!guardian.restores(reported: flat, saved: nil, customActive: true))
@@ -373,39 +373,6 @@ do {
     precondition(guardian.restores(reported: flat, saved: mine, customActive: true))
 }
 print("PASS · dropped custom EQ is restored, other curves and refusals are respected")
-
-do {
-    // Every possible path: balanced, bounded, and it ends with a clear outcome.
-    let choices: [SoundFinder.Choice] = [.a, .b, .same]
-    for path in 0..<81 {
-        var finder = SoundFinder()
-        var n = path
-        for _ in 0..<4 {
-            for option in choices {
-                let curve = finder.curve(for: option)
-                precondition(curve.count == 9 && curve.reduce(0, +) == 0)
-                precondition(curve.allSatisfy { abs($0) <= SoundFinder.limit })
-            }
-            let pick = choices[n % 3], expected = finder.curve(for: pick)
-            finder.choose(pick)
-            precondition(finder.curve == expected)
-            n /= 3
-        }
-        if finder.curve == SoundFinder.flat { precondition(finder.outcome == .unchanged); continue }
-        precondition(finder.question == .result && finder.outcome == nil)
-        precondition(finder.curve(for: .a) == finder.curve && finder.curve(for: .b) == SoundFinder.flat)
-        for (last, outcome) in [(SoundFinder.Choice.a, SoundFinder.Outcome.custom(finder.curve)), (.b, .normal), (.same, .unchanged)] {
-            var end = finder
-            end.choose(last)
-            end.choose(.b) // a second tap can't change the result
-            precondition(end.outcome == outcome)
-        }
-    }
-    for question in SoundFinder.Question.allCases {
-        if let options = question.options { precondition(options.a != options.b) }
-    }
-}
-print("PASS · sound finder curves stay balanced on all 81 paths and every ending is clear")
 
 func verifyEstimate() {
     let suite = "MyBuds.Tests." + UUID().uuidString

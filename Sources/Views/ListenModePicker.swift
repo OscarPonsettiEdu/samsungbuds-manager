@@ -21,7 +21,7 @@ struct ListenModePicker: View {
             .background(Capsule().fill(Color.primary.opacity(0.07)))
             HStack(spacing: 0) {
                 ForEach(modes) { mode in
-                    Text(LocalizedStringKey(mode.shortName))
+                    Text(verbatim: mode.shortName)
                         .font(.system(size: 11, weight: mode == selection ? .semibold : .regular))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -48,7 +48,7 @@ struct ListenModePicker: View {
         }
         .buttonStyle(.plain)
         .animation(.easeOut(duration: 0.15), value: selected)
-        .accessibilityLabel(Text(LocalizedStringKey(mode.shortName)))
+        .accessibilityLabel(Text(verbatim: mode.shortName))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 }

@@ -19,14 +19,15 @@ struct BudsHealth: Equatable {
     /// Nil until both earbuds have reported, so nothing is claimed without data.
     var summary: (good: Bool, title: String, detail: String)? {
         if [left, right].contains(where: { ($0.temperature ?? 0) >= Self.maximumTemperature }) {
-            return (false, "Your earbuds are warm", "Give them a few minutes to cool down.")
+            return (false, String(localized: "Your earbuds are warm"), String(localized: "Give them a few minutes to cool down."))
         }
         guard let l = left.cycles, let r = right.cycles else { return nil }
         if max(l, r) >= Self.cycleLimit {
-            let side = l >= Self.cycleLimit && r >= Self.cycleLimit ? "Both batteries have" : l > r ? "The left battery has" : "The right battery has"
-            return (false, "\(side) seen a lot of use", "Listening time may be shorter than when new.")
+            let title = l >= Self.cycleLimit && r >= Self.cycleLimit ? String(localized: "Both batteries have seen a lot of use")
+                : l > r ? String(localized: "The left battery has seen a lot of use") : String(localized: "The right battery has seen a lot of use")
+            return (false, title, String(localized: "Listening time may be shorter than when new."))
         }
-        return (true, "Your earbuds are in good shape", "Battery wear is within the normal range.")
+        return (true, String(localized: "Your earbuds are in good shape"), String(localized: "Battery wear is within the normal range."))
     }
 
     /// The earbuds answer several times. The first reply has only the main

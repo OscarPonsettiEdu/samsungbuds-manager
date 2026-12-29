@@ -19,13 +19,13 @@ enum EqualizerPreset: Int, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .off: "Normal"
-        case .bassBoost: "Bass Boost"
-        case .soft: "Soft"
-        case .dynamic: "Dynamic"
-        case .clear: "Clear"
-        case .trebleBoost: "Treble Boost"
-        case .custom: "Custom"
+        case .off: String(localized: "Normal")
+        case .bassBoost: String(localized: "Bass Boost")
+        case .soft: String(localized: "Soft")
+        case .dynamic: String(localized: "Dynamic")
+        case .clear: String(localized: "Clear")
+        case .trebleBoost: String(localized: "Treble Boost")
+        case .custom: String(localized: "Custom")
         }
     }
 

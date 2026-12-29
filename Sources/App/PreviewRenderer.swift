@@ -34,7 +34,7 @@ enum PreviewRenderer {
                            name: "lift-\(phase)-\(suffix)", appearance: appearance, into: directory)
                 }
                 // Every scene and the frames between them, for each finish.
-                let frames: [(Double, Double, Double)] = [(0, 0, 0), (0.45, 0, 0), (1, 0, 0), (1, 0.4, 0), (1, 1, 0),
+                let frames: [(Double, Double, Double)] = [(0, 0, 0), (0.25, 0, 0), (0.5, 0, 0), (0.8, 0, 0), (1, 0, 0), (1, 0.4, 0), (1, 1, 0),
                                                           (1, 0, 0.4), (1, 0, 1), (1, 1, 0.5), (1, 1, 1)]
                 render(VStack(spacing: 6) {
                     ForEach([355, 356, 359, 360, 361], id: \.self) { id in
@@ -55,15 +55,6 @@ enum PreviewRenderer {
                     live.status.updatePower(left: 82, right: 85, placement: placement, caseLevel: 74, flags: 0x15)
                     render(MenuPopoverView(bluetooth: live) {},
                            name: "case-\(name)-\(suffix)", appearance: appearance, into: directory)
-                }
-                var last = SoundFinder()
-                for choice in [SoundFinder.Choice.a, .same, .a, .b] { last.choose(choice) }
-                var done = last
-                done.choose(.a)
-                for (name, finder, started) in [("intro", SoundFinder(), false), ("bass", SoundFinder(), true),
-                                                ("last", last, true), ("done", done, true)] {
-                    render(SoundFinderView(bluetooth: bluetooth, finder: finder, started: started) {}.modifier(PanelChrome()),
-                           name: "finder-\(name)-\(suffix)", appearance: appearance, into: directory)
                 }
                 for step in Welcome.Step.allCases {
                     render(MenuPopoverView(bluetooth: bluetooth, welcome: Welcome(step: step)) {},
