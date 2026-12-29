@@ -49,7 +49,7 @@ struct EarbudPlace: View {
         case .unknown: String(localized: "Disconnected")
         }
     }
-    private var symbol: String? {
+    var symbol: String? {
         switch placement {
         case .wearing: "ear.fill"
         case .notWearing: "ear"

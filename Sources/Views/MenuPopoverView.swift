@@ -259,7 +259,8 @@ struct MenuPopoverView: View {
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: value)
             }.frame(height: 4)
             HStack(spacing: 3) {
-                if historical && hasLevel && !charging { Image(systemName: "clock") }
+                // An earbud in a closed case has its own symbol; grey already says the level is old.
+                if historical && hasLevel && !charging && place?.symbol == nil { Image(systemName: "clock") }
                 if let place { place } else { Text(verbatim: state) }
             }.font(.caption).lineLimit(1).minimumScaleFactor(0.85).frame(height: 14)
                 .foregroundStyle(charging && place == nil ? color : Color.secondary)
