@@ -89,6 +89,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if openSettings { self?.statusBarController?.openDetailWindow() }
             }
         }
+        MicPause.shared.onMicrophone = { [weak self] in self?.bluetooth.microphoneChanged(active: $0) }
+        MicPause.shared.startIfEnabled()
         AppUpdates.shared.check()
         let updatesTimer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in
             MainActor.assumeIsolated { AppUpdates.shared.check() }

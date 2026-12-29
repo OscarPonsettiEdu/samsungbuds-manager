@@ -334,6 +334,117 @@ do {
 }
 
 do {
+    typealias Playback = MicPausePolicy.Playback
+    let music = Playback(app: "player#1", playing: true), stopped = Playback(app: "player#1", playing: false)
+    let other = Playback(app: "browser#2", playing: false)
+    let zero = ContinuousClock.now
+    func dictate(_ before: Playback?, _ after: Playback?) -> (MicPausePolicy.Command?, MicPausePolicy.Command?) {
+        var policy = MicPausePolicy()
+        precondition(policy.microphone(active: true, at: zero) == .inspect)
+        let first = policy.inspected(before)
+        precondition(policy.microphone(active: false, at: zero) == .settle)
+        return (first, policy.settled(after, at: zero))
+    }
+    precondition(dictate(music, stopped) == (.pause, .play))
+    precondition(dictate(stopped, stopped) == (nil, nil))    // paused by the user beforehand
+    precondition(dictate(music, music) == (.pause, nil))     // restarted by the user
+    precondition(dictate(music, other) == (.pause, nil))     // another app took over
+    precondition(dictate(music, nil) == (.pause, nil))       // state no longer readable
+    precondition(dictate(nil, stopped) == (.pause, nil))     // never resume an unknown player
+
+    // Dictating again before the resume keeps the music paused, then resumes once.
+    var policy = MicPausePolicy()
+    precondition(policy.microphone(active: false, at: zero) == .none)
+    precondition(policy.microphone(active: true, at: zero) == .inspect && policy.microphone(active: true, at: zero) == .none)
+    precondition(policy.inspected(music) == .pause && policy.inspected(stopped) == nil)
+    precondition(policy.microphone(active: false, at: zero) == .settle && policy.microphone(active: true, at: zero) == .inspect)
+    precondition(policy.settled(stopped, at: zero) == nil && policy.inspected(stopped) == nil)
+    precondition(policy.microphone(active: false, at: zero) == .settle)
+    precondition(policy.inspected(music) == nil)             // late reading after release
+    precondition(policy.settled(stopped, at: zero) == .play && policy.settled(stopped, at: zero) == nil)
+
+    // From a real log: dictating 3 seconds after the resume, before Spotify had started.
+    precondition(policy.microphone(active: true, at: zero + .seconds(3)) == .pauseAgain)
+    precondition(policy.inspected(nil) == .pause)                                    // no answer yet
+    precondition(policy.microphone(active: false, at: zero + .seconds(10)) == .settle)
+    precondition(policy.settled(stopped, at: zero + .seconds(10)) == .play)           // still resumes
+    precondition(policy.microphone(active: true, at: zero + .seconds(30)) == .inspect)
+    precondition(policy.inspected(stopped) == nil)                                   // paused by the user
+    precondition(policy.microphone(active: false, at: zero + .seconds(40)) == .settle)
+    precondition(policy.settled(stopped, at: zero + .seconds(40)) == nil)
+
+    // Signal times taken from real dictations with Buds4 Pro.
+    let start = ContinuousClock.now
+    func at(_ ms: Int) -> ContinuousClock.Instant { start + .milliseconds(ms) }
+    var usage = MicUsage()
+    let confirm = usage.appRecording(at: at(0))!
+    precondition(usage.active && confirm.delay == MicUsage.confirmDelay && usage.appRecording(at: at(10)) == nil)
+    precondition(usage.input(running: true, at: at(20)) == nil)    // burst, then the profile changes
+    precondition(usage.input(running: false, changed: true, at: at(170)) == nil && usage.active)
+    precondition(usage.input(running: true, at: at(4000)) == nil)
+    usage.check(confirm)
+    precondition(usage.active)
+    let release = usage.input(running: false, changed: true, at: at(17000))!
+    precondition(release.delay == MicUsage.releaseDelay && usage.active)
+    precondition(usage.input(running: false, changed: true, at: at(17200)) == nil)   // a repeat must not postpone it
+    usage.check(release)
+    precondition(!usage.active)
+
+    // The input alone can start a use, even if the burst is over when it is read.
+    // An unprompted reading means nothing.
+    precondition(usage.input(running: false, at: at(29000)) == nil && !usage.active)
+    let missed = usage.input(running: false, changed: true, at: at(30000))!
+    precondition(usage.active && missed.delay == MicUsage.confirmDelay)
+    usage.check(missed)
+    precondition(!usage.active)
+
+    // A 3.5-second dictation: wait for the music profile, not for the first check.
+    let brief = usage.appRecording(at: at(40000))!
+    let early = usage.input(running: false, changed: true, at: at(43500))!
+    precondition(early.delay == MicUsage.releaseDelay)
+    usage.check(brief)
+    precondition(usage.active)
+    usage.check(early)
+    precondition(!usage.active)
+
+    // Dictating again before the release, whether or not its burst is seen.
+    for seen in [true, false] {
+        _ = usage.input(running: true, at: at(50000))
+        let first = usage.input(running: false, changed: true, at: at(55000))!
+        let again = usage.input(running: seen, changed: true, at: at(56000))!
+        precondition(usage.input(running: false, changed: true, at: at(56150)) == nil)
+        usage.check(first)
+        precondition(usage.active && again.delay == MicUsage.confirmDelay)
+        precondition(usage.input(running: true, at: at(60000)) == nil)
+        let last = usage.input(running: false, changed: true, at: at(65000))!
+        usage.check(last)
+        precondition(!usage.active)
+    }
+
+    // The Buds leave during a dictation.
+    let gone = usage.appRecording(at: at(70000))!
+    usage.reset()
+    usage.check(gone)
+    precondition(!usage.active)
+
+    // From a real log: the Buds switched to ambient before the microphone was seen.
+    var history = NoiseControlHistory()
+    precondition(history.modeBeforeMicrophone(at: at(0)) == nil)
+    history.report(.anc, at: at(0))
+    precondition(history.modeBeforeMicrophone(at: at(100)) == .anc)
+    history.report(.ambient, at: at(60000))
+    precondition(history.modeBeforeMicrophone(at: at(62600)) == .anc)
+    precondition(history.modeBeforeMicrophone(at: at(65000)) == .ambient)     // chosen earlier on the earbud
+    history.request(.off)
+    history.report(.off, at: at(70000))
+    precondition(history.modeBeforeMicrophone(at: at(70100)) == .off)         // chosen just now in MyBuds
+
+    var hold = NoiseControlHold(.anc)
+    precondition(!hold.reported(.anc) && hold.reported(.ambient) && !hold.reported(.off))
+    print("PASS · microphone pause, one resume of the same player, and no resume after user changes")
+}
+
+do {
     let sample = #"{"tag_name":"v1.4.1","draft":false,"prerelease":false,"assets":[{"name":"MyBuds-1.4.1-macOS-arm64.dmg","state":"uploaded"},{"name":"MyBuds-1.4.1-macOS-arm64.dmg.sha256","state":"uploaded"}]}"#
     func parse(_ input: String) -> String? { try? MyBudsRelease.parse(Data(input.utf8)) }
     precondition(parse(sample) == "1.4.1")

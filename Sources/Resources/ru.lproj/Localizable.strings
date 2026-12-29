@@ -180,3 +180,7 @@
 "MyBuds %@ is available" = "Доступна версия MyBuds %@";
 "Download update" = "Загрузить обновление";
 "MyBuds is up to date." = "У вас последняя версия MyBuds.";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Ставить звук на паузу, когда включён микрофон Buds";
+"Resumes afterwards and keeps your noise control mode." = "Затем воспроизведение продолжится. Режим звука сохраняется.";

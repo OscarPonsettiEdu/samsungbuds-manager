@@ -180,3 +180,7 @@
 "MyBuds %@ is available" = "MyBuds %@ está disponível";
 "Download update" = "Baixar atualização";
 "MyBuds is up to date." = "O MyBuds está atualizado.";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Pausar o áudio com o microfone dos Buds ativo";
+"Resumes afterwards and keeps your noise control mode." = "Depois é retomado e mantém o seu modo de escuta.";

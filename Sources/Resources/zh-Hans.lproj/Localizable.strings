@@ -180,3 +180,7 @@
 "MyBuds %@ is available" = "MyBuds %@ 现已推出";
 "Download update" = "下载更新";
 "MyBuds is up to date." = "MyBuds 已是最新版本。";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "使用 Buds 麦克风时暂停音频";
+"Resumes afterwards and keeps your noise control mode." = "结束后恢复播放，并保持所选的聆听模式。";

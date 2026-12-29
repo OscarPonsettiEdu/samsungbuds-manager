@@ -15,6 +15,7 @@ struct DashboardView: View {
     var onBack: () -> Void = {}
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var batteryAlerts = LowBatteryAlerts.shared
+    @State private var micPause = MicPause.shared
     // Keep the gated watcher hidden until the current signing status is known.
     @State private var connectionLaunch = ConnectionAutoLaunch.Status.needsSigning
     @State private var connectionLaunchError = false
@@ -180,6 +181,15 @@ struct DashboardView: View {
         }
         if batteryAlerts.permissionDenied {
             GlassFootnote(text: "Allow MyBuds in System Settings → Notifications, then try again.")
+        }
+        row("Pause audio while the Buds mic is on",
+            subtitle: "Resumes afterwards and keeps your noise control mode.",
+            icon: "mic.fill", color: .red) {
+            Toggle("Pause audio while the Buds mic is on", isOn: Binding(
+                get: { micPause.enabled },
+                set: { micPause.setEnabled($0) }
+            ))
+            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
         }
         Button { showsShortcutsSetup = true } label: {
             HStack(spacing: 10) {

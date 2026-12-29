@@ -94,7 +94,7 @@ For repeat builds, pass an existing, consistent Apple code-signing identity. Set
 
 ## Extra features
 
-The quick panel shows battery levels, noise control, strength and EQ. Open **All Settings** for playback gestures, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar and battery alert options.
+The quick panel shows battery levels, noise control, strength and EQ. Open **All Settings** for playback gestures, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar, battery alert and microphone pause options.
 
 Turn on **All Settings → Extra features** for quick shortcuts, app-specific EQ, motion, experimental gaming and head gestures, advanced sound and call controls, and **About → Copy diagnostics**. [See the switch](Docs/MyBuds-Extras.png).
 
@@ -113,6 +113,7 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
 | Motion | Start a local 60-second preview of relative rotation, recenter or stop. Leaving the page stops the stream. No motion history is saved. |
 | Low battery alerts | Optional macOS notifications for fresh, noncharging earbud or case readings at 15% or less. Enable in **All Settings → Mac preferences**. No alerts for last-reported case levels. |
+| Pause for microphone | Bluetooth lowers audio to call quality while the Buds microphone is on. Enable **Pause audio while the Buds mic is on** in **All Settings → Mac preferences** to pause the current player during dictation and calls, then resume it. Expect about five seconds, most of it macOS returning the Buds to music quality. Playback that you paused or restarted yourself is left alone. Your noise control mode is kept too, although the Buds briefly switch to ambient when the microphone opens: voice detect is suspended during each recording, and ambient sound during calls stays off, including for calls on a phone, until you turn this option off. Only the app macOS shows as Now Playing can be paused, so game sounds and a second player may continue. Uses a private macOS framework that a system update could change. |
 | Utilities | Local finder, fit test and firmware version. Remove both earbuds before using the finder. Its sound stops on exit or after 15 seconds. |
 
 ## Mac and Galaxy phone

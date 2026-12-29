@@ -180,3 +180,7 @@
 "MyBuds %@ is available" = "MyBuds %@ is available";
 "Download update" = "Download update";
 "MyBuds is up to date." = "MyBuds is up to date.";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Pause audio while the Buds mic is on";
+"Resumes afterwards and keeps your noise control mode." = "Resumes afterwards and keeps your noise control mode.";

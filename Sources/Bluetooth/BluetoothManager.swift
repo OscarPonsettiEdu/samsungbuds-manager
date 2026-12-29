@@ -814,6 +814,74 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
 
     func setNoiseControl(_ mode: NoiseControlMode) {
+        // A mode chosen by hand replaces the one being held.
+        if noiseHold != nil { noiseHold = NoiseControlHold(mode) }
+        noiseHistory.request(mode)
+        sendNoiseControl(mode)
+    }
+
+    @ObservationIgnored private var noiseHold: NoiseControlHold?
+    @ObservationIgnored private var noiseHoldTask: Task<Void, Never>?
+    @ObservationIgnored private var noiseHistory = NoiseControlHistory()
+    /// Settings switched off for the length of a recording. Saved, so they come
+    /// back on the next connection if this one ends in the middle.
+    private static let suspendedKey = "suspendedNoiseSettings"
+    private var suspended: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: Self.suspendedKey) ?? []) }
+        set { UserDefaults.standard.set(newValue.sorted(), forKey: Self.suspendedKey) }
+    }
+
+    /// Keeps the listening mode steady while the Buds microphone is in use. Voice
+    /// detect changes it when the user speaks, so suspend it for that time.
+    func microphoneChanged(active: Bool) {
+        noiseHoldTask?.cancel()
+        guard canControl else { noiseHold = nil; return }
+        if active {
+            let mode = noiseHistory.modeBeforeMicrophone(at: .now) ?? status.noiseControlMode
+            if noiseHold == nil { noiseHold = NoiseControlHold(mode) }
+            DiagnosticsLog.shared.log("noise: microphone on, now \(status.noiseControlMode), keeping \(mode), "
+                + "voice detect \(status.detectConversations), ambient in calls \(status.ambientDuringCalls)")
+            if status.detectConversations, sendVoiceDetect(false) { suspended.insert("voice") }
+            if mode != status.noiseControlMode { noiseControlReported(status.noiseControlMode, source: "earlier change") }
+            return
+        }
+        DiagnosticsLog.shared.log("noise: microphone off, now \(status.noiseControlMode)")
+        syncSuspendedSettings()
+        guard let mode = noiseHold?.mode else { return }
+        // The Buds go back on their own when the call profile ends. Check that
+        // they did, with one more correction if they did not.
+        noiseHold = NoiseControlHold(mode)
+        noiseHoldTask = Task { @MainActor [weak self] in
+            do {
+                try await Task.sleep(for: .seconds(1))
+                self?.requestStatusUpdate(reportFailure: false)
+                try await Task.sleep(for: .seconds(3))
+            } catch { return }
+            self?.noiseHold = nil
+        }
+    }
+
+    /// Ambient sound during calls takes effect as soon as the microphone opens, too
+    /// early to react to. Keep it off for as long as the option is on.
+    private func syncSuspendedSettings() {
+        if suspended.contains("voice"), sendVoiceDetect(true) { suspended.remove("voice") }
+        if MicPause.shared.enabled {
+            if status.ambientDuringCalls, sendAmbientDuringCalls(false) { suspended.insert("calls") }
+        } else if suspended.contains("calls"), sendAmbientDuringCalls(true) {
+            suspended.remove("calls")
+        }
+    }
+
+    private func noiseControlReported(_ mode: NoiseControlMode, source: String) {
+        status.noiseControlMode = mode
+        noiseHistory.report(mode, at: .now)
+        guard noiseHold != nil else { return }
+        let resend = noiseHold?.reported(mode) == true
+        DiagnosticsLog.shared.log("noise: \(source) reports \(mode)\(resend ? ", restoring" : "")")
+        if resend, let wanted = noiseHold?.mode { sendNoiseControl(wanted) }
+    }
+
+    private func sendNoiseControl(_ mode: NoiseControlMode) {
         let msg = SppMessage(
             messageId: .noiseControls,
             payload: Data([UInt8(mode.rawValue)])
@@ -910,7 +978,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         case .soundEffects where p.count == 2:
             if let pair = Buds4Settings.Pair(value,p[1]) { status.settings.effects = pair }
         case .noiseControls:
-            if let mode = NoiseControlMode(rawValue: Int(value)) { status.noiseControlMode = mode }
+            if let mode = NoiseControlMode(rawValue: Int(value)) { noiseControlReported(mode, source: "status") }
         case .noiseReductionLevel where value <= 4: status.ancLevel = Int(value)
         case .ambientVolume where Int(value) <= (connectedModel?.maxAmbientVolume ?? 0): status.ambientSoundVolume = Int(value)
         case .balance where value <= 32: status.settings.balance = Int(value)
@@ -955,8 +1023,14 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
 
     func setDetectConversations(_ enabled: Bool) {
-        sendMessage(SppMessage(messageId: .setDetectConversations, payload: Data([enabled ? 1 : 0])))
+        suspended.remove("voice")
+        sendVoiceDetect(enabled)
         status.detectConversations = enabled
+    }
+
+    @discardableResult
+    private func sendVoiceDetect(_ enabled: Bool) -> Bool {
+        sendMessage(SppMessage(messageId: .setDetectConversations, payload: Data([enabled ? 1 : 0])))
     }
 
     /// Conversation-detect timeout: 0 = 5s, 1 = 10s, 2 = 15s.
@@ -973,8 +1047,14 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     /// Ambient sound during calls. The wire value is inverted: enabled → 0.
     func setAmbientDuringCalls(_ enabled: Bool) {
-        sendMessage(SppMessage(messageId: .setCallPathControl, payload: Data([enabled ? 0 : 1])))
+        suspended.remove("calls")
+        sendAmbientDuringCalls(enabled)
         status.ambientDuringCalls = enabled
+    }
+
+    @discardableResult
+    private func sendAmbientDuringCalls(_ enabled: Bool) -> Bool {
+        sendMessage(SppMessage(messageId: .setCallPathControl, payload: Data([enabled ? 0 : 1])))
     }
 
     /// Seamless connection is separate from the Mac Auto Switch version.
@@ -1174,6 +1254,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         silentConnect = false
         preferFreshSDP = false
         isConnected = true
+        noiseHold = nil
+        noiseHistory = NoiseControlHistory()
         // A silent attempt no longer clears the error up front, so clear it here
         // once one actually succeeds.
         connectionError = nil
@@ -1264,7 +1346,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             // Pushed when the user changes ANC on the earbud itself.
             if !message.payload.isEmpty,
                let mode = NoiseControlMode(rawValue: Int(message.payload[0])) {
-                status.noiseControlMode = mode
+                noiseControlReported(mode, source: "earbud")
             }
         case .debugGetAllData:
             parseGetAllData(message.payload)
@@ -1434,6 +1516,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.ambientCustomRight = min(4,Int(p[30] & 15))
         status.sidetone = p[33] == 1
         status.ambientDuringCalls = p[34] == 0
+        if noiseHold == nil { syncSuspendedSettings() }
         if CommandLine.arguments.contains("--probe") {
             print("Decoded", settings.modelID, status.equalizerPreset, status.noiseControlMode, status.batteryLeft, status.batteryRight, status.batteryCase)
         }
