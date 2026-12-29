@@ -214,36 +214,41 @@ struct MenuPopoverView: View {
         }.font(.caption.weight(.medium))
     }
 
-    private func placement(_ value: BudsStatus.Placement) -> String {
-        switch value {
-        case .wearing: return String(localized: "In ear")
-        case .notWearing: return String(localized: "Out of ear")
-        case .inCase, .inClosedCase: return String(localized: "In case")
-        case .unknown: return String(localized: "Disconnected")
-        }
+    private func placement(_ value: BudsStatus.Placement) -> EarbudPlace { EarbudPlace(placement: value) }
+
+    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
+                             state: EarbudPlace, historical: Bool = false) -> some View {
+        batteryCell(label, symbol, value, charging: charging, state: state.text, place: state, historical: historical)
     }
 
     private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
-                             state: String, historical: Bool = false) -> some View {
+                             state: String, place: EarbudPlace? = nil, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
         let green = scheme == .dark ? Color(red: 0.30, green: 0.91, blue: 0.61) :
                                      Color(red: 0.0, green: 0.43, blue: 0.25)
         let amber = scheme == .dark ? Color.orange : Color(red: 0.64, green: 0.30, blue: 0.02)
         let color = historical ? Color.secondary : (low ? amber : green)
-        let caption = charging ? String(localized: "Charging") : state
+        let power = String(localized: "Charging")
         let spoken = [hasLevel ? "\(value)%" : String(localized: "Level unavailable"),
-                      low ? String(localized: "Low battery") : nil, caption].compactMap { $0 }.joined(separator: ", ")
+                      low ? String(localized: "Low battery") : nil,
+                      charging && state != power ? power : nil, state].compactMap { $0 }.joined(separator: ", ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Image(systemName: symbol)
                     .frame(width: 16)
                 Text(label).lineLimit(1).minimumScaleFactor(0.8)
             }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(verbatim: hasLevel ? "\(value)%" : "—")
-                .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
-                .foregroundStyle(historical ? Color.secondary : ink)
-                .contentTransition(reduceMotion ? .identity : .numericText())
+            // The battery's own news sits by its number; the line below says where the earbud is.
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(verbatim: hasLevel ? "\(value)%" : "—")
+                    .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(historical ? Color.secondary : ink)
+                    .contentTransition(reduceMotion ? .identity : .numericText())
+                    .fixedSize()
+                if charging { Image(systemName: "bolt.fill").font(.system(size: 12)).foregroundStyle(color) }
+                else if low { Text("Low").font(.caption.weight(.medium)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.85) }
+            }
             GeometryReader { proxy in
                 Capsule().fill(.secondary.opacity(0.17)).overlay(alignment: .leading) {
                     if hasLevel {
@@ -254,11 +259,10 @@ struct MenuPopoverView: View {
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: value)
             }.frame(height: 4)
             HStack(spacing: 3) {
-                if charging { Image(systemName: "bolt.fill") }
-                else if historical && hasLevel { Image(systemName: "clock") }
-                Text(verbatim: low ? String(localized: "Low") + " · " + caption : caption)
-            }.font(.caption).lineLimit(1).minimumScaleFactor(0.85)
-                .foregroundStyle(charging || low ? color : Color.secondary)
+                if historical && hasLevel && !charging { Image(systemName: "clock") }
+                if let place { place } else { Text(verbatim: state) }
+            }.font(.caption).lineLimit(1).minimumScaleFactor(0.85).frame(height: 14)
+                .foregroundStyle(charging && place == nil ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(label))

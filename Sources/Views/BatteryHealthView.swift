@@ -61,7 +61,13 @@ struct BatteryHealthView: View {
         }
     }
 
-    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: String) -> some View {
+    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: EarbudPlace) -> some View {
+        ring(title, level: level, charging: charging, note: note.text, place: note)
+    }
+
+    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: String,
+                      place: EarbudPlace? = nil) -> some View {
+        let power = String(localized: "Charging")
         let known = (1...100).contains(level.percent)
         let low = known && level.percent <= LowBatteryAlertPolicy.lowLevel && !charging && level.live
         let color: Color = !level.live ? .secondary : low ? .orange : .green
@@ -81,13 +87,16 @@ struct BatteryHealthView: View {
             }.frame(width: 78, height: 78)
             VStack(spacing: 1) {
                 Text(title).font(.system(size: 13, weight: .medium))
-                Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                if let place { place }
+                else { Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(1).frame(height: 14) }
             }
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(verbatim: [known ? "\(level.percent)%" : String(localized: "Level unavailable"), note].joined(separator: ", ")))
+        .accessibilityValue(Text(verbatim: [known ? "\(level.percent)%" : String(localized: "Level unavailable"),
+                                                charging && note != power ? power : nil, note]
+                                                .compactMap { $0 }.joined(separator: ", ")))
     }
 
     @ViewBuilder private var details: some View {
@@ -121,12 +130,5 @@ struct BatteryHealthView: View {
                                     numberFormatStyle: .number.precision(.fractionLength(1))))
     }
 
-    private func place(_ placement: BudsStatus.Placement) -> String {
-        switch placement {
-        case .wearing: String(localized: "In ear")
-        case .notWearing: String(localized: "Out of ear")
-        case .inCase, .inClosedCase: String(localized: "In case")
-        case .unknown: String(localized: "Disconnected")
-        }
-    }
+    private func place(_ placement: BudsStatus.Placement) -> EarbudPlace { EarbudPlace(placement: placement) }
 }

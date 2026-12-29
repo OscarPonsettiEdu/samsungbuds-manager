@@ -37,6 +37,38 @@ private struct SettingSurface: ViewModifier {
     }
 }
 
+/// Where an earbud is: a filled blue ear when worn, an outlined ear when not, the case when inside.
+struct EarbudPlace: View {
+    let placement: BudsStatus.Placement
+
+    var text: String {
+        switch placement {
+        case .wearing: String(localized: "In ear")
+        case .notWearing: String(localized: "Out of ear")
+        case .inCase, .inClosedCase: String(localized: "In case")
+        case .unknown: String(localized: "Disconnected")
+        }
+    }
+    private var symbol: String? {
+        switch placement {
+        case .wearing: "ear.fill"
+        case .notWearing: "ear"
+        case .inCase, .inClosedCase: "airpods.chargingcase.fill"
+        case .unknown: nil
+        }
+    }
+
+    var body: some View {
+        let worn = placement == .wearing
+        HStack(spacing: 3) {
+            if let symbol { Image(systemName: symbol).font(.system(size: 11, weight: .medium)) }
+            Text(verbatim: text).font(.caption.weight(worn ? .semibold : .medium))
+        }
+        .foregroundStyle(worn ? Color.buds : Color.secondary)
+        .lineLimit(1).minimumScaleFactor(0.85).frame(height: 14)
+    }
+}
+
 /// Keep switch state legible even while the nonactivating panel is inactive.
 struct PanelSwitch: ToggleStyle {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
