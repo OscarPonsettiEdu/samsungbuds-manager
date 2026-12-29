@@ -1281,11 +1281,17 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
     @ObservationIgnored var demoTimeLeft: String?
 
+    @ObservationIgnored private var lastPlaces = ""
     @ObservationIgnored private var caseFollowUp: Task<Void, Never>?
 
     /// Every accepted power packet ends here. Right after docking the earbud can
     /// still repeat its old case level, so ask again once it has read the case.
     private func acceptedPower(wasDocked: Bool) {
+        let places = "\(status.placementLeft), \(status.placementRight)"
+        if places != lastPlaces {
+            lastPlaces = places
+            DiagnosticsLog.shared.log("earbuds: \(places)")
+        }
         batteryRefresh.recordStatus(at: .now)
         LastCase.remember(status)
         estimate.record(left: status.batteryLeft, right: status.batteryRight,

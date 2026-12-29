@@ -171,10 +171,10 @@ struct MenuPopoverView: View {
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
             batteryCell("Left", "airpod.left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
-                        state: placement(status.placementLeft), historical: !status.displayedLevel(left: true).live)
+                        state: placement(status.placement(left: true)), historical: !status.displayedLevel(left: true).live)
             Divider()
             batteryCell("Right", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
-                        state: placement(status.placementRight), historical: !status.displayedLevel(left: false).live)
+                        state: placement(status.placement(left: false)), historical: !status.displayedLevel(left: false).live)
             Divider()
             // "5 min ago" has to move on by itself, but only while someone can see it.
             if presentation == nil { caseCell } else { TimelineView(.everyMinute) { _ in caseCell } }

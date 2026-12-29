@@ -64,6 +64,8 @@ private struct LiveCase: View {
     @State private var left: Double
     @State private var right: Double
     @State private var settled: Bool
+    /// When the last earbud movement ends.
+    @State private var arrival = Date.distantPast
 
     init(model: Int, side: BudsArt.Side, scene: CaseScene, from: CaseScene?) {
         self.model = model
@@ -99,10 +101,19 @@ private struct LiveCase: View {
             (lid, left, right, settled) = (next.lid, next.leftOut, next.rightOut, true)
             return
         }
+        // Nothing passes through a closed lid.
+        guard lid > 0.01 || next.lid > 0 else {
+            (left, right, settled) = (next.leftOut, next.rightOut, true)
+            return
+        }
         settled = false
-        // The lid opens before an earbud leaves and closes after the last one is back.
+        // The lid opens before an earbud leaves and closes once none is on its way.
         let opens = next.lid > lid, returns = max(left - next.leftOut, right - next.rightOut) > 0.01
-        withAnimation(opens ? .spring(duration: 0.75, bounce: 0.18) : .spring(duration: 0.65, bounce: 0).delay(returns ? 0.95 : 0)) { lid = next.lid }
+        let leaves = max(next.leftOut - left, next.rightOut - right) > 0.01
+        // An earbud may still be on its way from the move before this one.
+        let travelling = max(0, arrival.timeIntervalSinceNow - 0.25)
+        if returns || leaves { arrival = Date().addingTimeInterval(opens ? 1.62 : 1.2) }
+        withAnimation(opens ? .spring(duration: 0.75, bounce: 0.18) : .spring(duration: 0.65, bounce: 0).delay(returns ? 0.95 : leaves ? 0.75 : travelling)) { lid = next.lid }
         withAnimation(.linear(duration: 1.2).delay(opens ? 0.42 : 0)) {
             left = next.leftOut
             right = next.rightOut

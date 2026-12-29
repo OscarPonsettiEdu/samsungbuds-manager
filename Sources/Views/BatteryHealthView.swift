@@ -14,9 +14,9 @@ struct BatteryHealthView: View {
             GlassSection {
                 HStack(alignment: .top, spacing: 0) {
                     ring("Left", level: status.displayedLevel(left: true), charging: status.isLeftCharging,
-                         note: place(status.placementLeft))
+                         note: place(status.placement(left: true)))
                     ring("Right", level: status.displayedLevel(left: false), charging: status.isRightCharging,
-                         note: place(status.placementRight))
+                         note: place(status.placement(left: false)))
                     TimelineView(.everyMinute) { _ in
                         ring("Case", level: (status.displayedCaseLevel, status.caseLive), charging: status.caseCharging,
                              note: status.caseLabel)

@@ -351,7 +351,12 @@ do {
     precondition(scene(0x13) == .open(left: false, right: true) && scene(0x32) == .open(left: true, right: false))
     precondition(scene(0x11) == .out && scene(0x21) == .out && scene(0x13, connected: false) == .out)
     precondition(scene(0x03) == .open(left: true, right: true) && scene(0x40) == .closed) // a lost link is not a move
-    precondition(scene(0x10) == .out && scene(0x00) == .out)
+    precondition(scene(0x10) == .shut(left: false, right: true)) // it went quiet in the case
+    let unseen = BudsStatus() // never seen in the case
+    unseen.updatePower(left: 70, right: 0, placement: 0x10, caseLevel: 0, flags: 0)
+    precondition(unseen.scene(connected: true) == .out && unseen.placement(left: false) == .unknown)
+    unseen.updatePower(left: 0, right: 0, placement: 0x00, caseLevel: 0, flags: 0)
+    precondition(unseen.scene(connected: true) == .out)
     precondition(CaseScene.closed.lid == 0 && CaseScene.closed.leftOut == 0 && CaseScene.closed.rightOut == 0)
     let one = CaseScene.open(left: false, right: true)
     precondition(one.lid == 1 && one.leftOut == 1 && one.rightOut == 0)

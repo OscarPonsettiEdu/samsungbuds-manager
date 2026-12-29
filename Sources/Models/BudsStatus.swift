@@ -16,6 +16,14 @@ final class BudsStatus: @unchecked Sendable {
     private(set) var lastLeft: Int?
     private(set) var lastRight: Int?
     private var caseReadingIsRestored = false
+    /// Closing the lid turns off an earbud inside, which then reports nothing.
+    private var wentQuietLeft = false
+    private var wentQuietRight = false
+
+    /// Where an earbud is, including one that went quiet inside the case.
+    func placement(left: Bool) -> Placement {
+        (left ? wentQuietLeft : wentQuietRight) ? .inClosedCase : left ? placementLeft : placementRight
+    }
 
     var bothDocked: Bool { placementLeft.isInCase && placementRight.isInCase }
     var docked: Bool { placementLeft.isInCase || placementRight.isInCase }
@@ -63,8 +71,11 @@ final class BudsStatus: @unchecked Sendable {
                      now: Date = Date()) {
         batteryLeft = left <= 100 ? Int(left) : 0
         batteryRight = right <= 100 ? Int(right) : 0
+        let before = (left: self.placement(left: true), right: self.placement(left: false))
         placementLeft = Placement(rawValue: Int(placement >> 4)) ?? .unknown
         placementRight = Placement(rawValue: Int(placement & 15)) ?? .unknown
+        wentQuietLeft = placementLeft == .unknown && before.left.isInCase
+        wentQuietRight = placementRight == .unknown && before.right.isInCase
         if placementLeft != .unknown && batteryLeft > 0 { lastLeft = batteryLeft }
         if placementRight != .unknown && batteryRight > 0 { lastRight = batteryRight }
         isLeftWearing = placementLeft == .wearing

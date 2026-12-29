@@ -1,9 +1,11 @@
 import Foundation
 
-/// What the artwork shows: the closed case, the open case with the earbuds that
-/// are still inside, or both earbuds out.
+/// What the artwork shows: the case closed over both earbuds or over just one, the
+/// open case with the earbuds that are still inside, or both earbuds out.
 enum CaseScene: Equatable, Hashable {
     case closed
+    /// One earbud is inside and the other is in use.
+    case shut(left: Bool, right: Bool)
     case open(left: Bool, right: Bool)
     case out
 
@@ -15,23 +17,39 @@ enum CaseScene: Equatable, Hashable {
         case (false, false):
             self = .out
         default:
-            self = connected ? .open(left: left, right: right) : .out
+            self = !connected ? .out : lidClosed ? .shut(left: left, right: right) : .open(left: left, right: right)
         }
     }
 
     /// 0 in the case, 1 taken out.
-    var leftOut: Double { if case .open(true, _) = self { 0 } else { self == .closed ? 0 : 1 } }
-    var rightOut: Double { if case .open(_, true) = self { 0 } else { self == .closed ? 0 : 1 } }
-    var lid: Double { self == .closed ? 0 : 1 }
+    var leftOut: Double { inside.left ? 0 : 1 }
+    var rightOut: Double { inside.right ? 0 : 1 }
+    var lid: Double {
+        switch self {
+        case .closed, .shut: 0
+        case .open, .out: 1
+        }
+    }
+    private var inside: (left: Bool, right: Bool) {
+        switch self {
+        case .closed: (true, true)
+        case .open(let left, let right), .shut(let left, let right): (left, right)
+        case .out: (false, false)
+        }
+    }
 }
 
 extension BudsStatus {
     func scene(connected: Bool) -> CaseScene {
-        // An earbud that lost its link hasn't moved. Draw it with the other one.
-        let left = placementLeft == .unknown ? placementRight : placementLeft
-        let right = placementRight == .unknown ? placementLeft : placementRight
+        // An earbud that went quiet in the case is still there. Any other one that
+        // lost its link is drawn with its partner.
+        let known = (left: placement(left: true), right: placement(left: false))
+        let left = known.left == .unknown ? known.right : known.left
+        let right = known.right == .unknown ? known.left : known.right
+        // With both inside, one can go quiet while the lid is still open.
+        let lidOpen = placementLeft == .inCase || placementRight == .inCase
         return CaseScene(left: left.isInCase, right: right.isInCase,
-                         lidClosed: lidClosed, connected: connected)
+                         lidClosed: lidClosed || (!lidOpen && (left == .inClosedCase || right == .inClosedCase)), connected: connected)
     }
 }
 
