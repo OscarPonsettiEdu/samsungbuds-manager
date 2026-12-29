@@ -99,7 +99,7 @@ struct MultipointView: View {
     }
 
     private var link: some View {
-        Capsule().fill(session.phase == .confirmed ? Color.accentColor.opacity(0.6) : Color.secondary.opacity(0.3))
+        Capsule().fill(session.phase == .confirmed ? Color.buds.opacity(0.6) : Color.secondary.opacity(0.3))
             .frame(height: 2)
     }
 }

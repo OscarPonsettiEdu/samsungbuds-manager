@@ -56,6 +56,11 @@ enum MessageId: UInt8, Sendable {
     case checkFitOfEarbuds = 157         // start [1] / stop [0]
     case checkFitResult = 158            // buds → host: [leftResult, rightResult]
 
+    case muteEarbudUpdated = 163            // buds → host: [leftMuted, rightMuted]
+    case caseInfo = 205                     // case firmware (9 ASCII) + serial (Buds4 Pro)
+    case batteryCycles = 206                // charge cycles per earbud
+    case overheat = 202                     // buds → host: [1] while too warm
+
     case updateTime = 167
     case noiseControlsUpdate = 119  // buds → host: ANC changed on the earbud
     case noiseControls = 120        // host → buds: set ANC/Ambient/Off/Adaptive

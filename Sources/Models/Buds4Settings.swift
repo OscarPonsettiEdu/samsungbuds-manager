@@ -26,6 +26,7 @@ struct Buds4Settings {
     var autoPause = false
     var siren = false
     var voice = false
+    var voiceLanguage: UInt8?
     var balance = 16
     var beam: UInt8 = 0
     var boost = false
@@ -85,6 +86,7 @@ struct Buds4Settings {
         boost = p[40] == 1
         autoPause = p[46] == 1
         voice = family == .buds4Pro && p[47] == 1
+        voiceLanguage = family == .buds4Pro ? p[48] : nil
         adaptiveEQ = p[49] == 1
         adaptiveVolume = p[50] == 1
         siren = family == .buds4Pro && p[52] == 1

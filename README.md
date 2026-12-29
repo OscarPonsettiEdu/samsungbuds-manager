@@ -13,7 +13,7 @@ Check batteries, switch noise control and adjust nine-band EQ from the Mac menu 
 
 *Buds4 Pro in dark mode and Buds4 in light mode, shown with sample data. Liquid Glass is most visible in the live panel.*
 
-The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. When both buds report being docked, the panel shows their case. The opening animation respects **System Settings → Accessibility → Display → Reduce motion**.
+The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. The picture follows the real case: the lid closes with yours, and only the earbud you take out lifts. Black and white pairs each show their own photos. The animations respect **System Settings → Accessibility → Display → Reduce motion**.
 
 [Equalizer in dark mode](Docs/MyBuds-Equalizer-Dark.png) · [Equalizer in light mode](Docs/MyBuds-Equalizer.png) · [Earbud controls](Docs/MyBuds-Controls.png)
 
@@ -56,13 +56,15 @@ For everyday use, quit MyBuds and move the built app to your Applications folder
 
 1. Pair your Buds4 or Buds4 Pro in **System Settings → Bluetooth**.
 2. Open MyBuds and choose **Allow Bluetooth** if prompted. If access was denied, enable MyBuds under **System Settings → Privacy & Security → Bluetooth**.
-3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **All Settings** includes startup, menu bar and device options.
+3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **Settings** has four entries: Sound, Controls, Battery and General. The app is in English on every Mac.
+
+On a new Mac, a short welcome connects your earbuds, checks their fit on the Pro and helps you choose a sound. You can skip it. It does not appear if MyBuds already knows a pair.
 
 ### Updating an older installation
 
 **On 1.4.0 or earlier?** [Install 1.4.1](https://mybuds-mac.vercel.app/#install) to get future update notices. Earlier copies cannot receive them.
 
-Starting in 1.4.1, the quick panel shows a notice when a newer stable release is ready. **View update** opens GitHub. Dismiss the notice to skip just that version. **All Settings → About** lets you check manually or turn off daily checks. MyBuds never installs updates automatically.
+Starting in 1.4.1, the quick panel shows a notice when a newer stable release is ready. **View update** opens GitHub. Dismiss the notice to skip just that version. **Settings → General → About** lets you check manually or turn off daily checks. MyBuds never installs updates automatically.
 
 
 Quit the old app, then replace `BudsPanel.app` in Applications with `MyBuds.app`. Don’t keep both copies installed. The bundle ID, signing IDs, preference keys, and background-service label stay the same so settings and existing automation references can carry over. An ad-hoc rebuild can still trigger a new Bluetooth prompt. If a saved **Open App** action or Login Item points at the old filename, reselect **MyBuds** after replacing it.
@@ -71,7 +73,7 @@ Quit the old app, then replace `BudsPanel.app` in Applications with `MyBuds.app`
 
 ### Open when Buds connect
 
-On **macOS 26 Tahoe or later**, use Apple’s Shortcuts app. Open the MyBuds menu and choose **Open on connection…** when disconnected, or **All Settings → Mac preferences → Open on connection** when connected. The guide opens Shortcuts; you choose the paired earbuds and create the automation on that Mac.
+On **macOS 26 Tahoe or later**, use Apple’s Shortcuts app. Open the MyBuds menu and choose **Open on connection…** when disconnected, or **Settings → General → Open on connection** when connected. The guide opens Shortcuts; you choose the paired earbuds and create the automation on that Mac.
 
 1. Create a shortcut in **Shortcuts**, add **Open App**, and select **MyBuds**. If MyBuds isn’t listed, move it to Applications and open it once.
 2. Search the action library for **Bluetooth**. Add **Bluetooth** under **Automation**, not **Set Bluetooth**.
@@ -84,7 +86,7 @@ On **macOS 26 Tahoe or later**, use Apple’s Shortcuts app. Open the MyBuds men
 
 [Apple’s Shortcuts automation guide](https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac) has more details. This feature is separate from **Launch at login**, which does not wait for your earbuds.
 
-Apple-signed builds can use **All Settings → Mac preferences → Built-in connection watcher** instead. If macOS asks, authorize it in **System Settings → General → Login Items & Extensions**. Ad-hoc builds do not offer this switch; use Shortcuts instead of changing your security settings. Use either method, not both. To disable the built-in watcher when disconnected, right-click the MyBuds icon or use Login Items & Extensions.
+Apple-signed builds can use **Settings → General → Built-in connection watcher** instead. If macOS asks, authorize it in **System Settings → General → Login Items & Extensions**. Ad-hoc builds do not offer this switch; use Shortcuts instead of changing your security settings. Use either method, not both. To disable the built-in watcher when disconnected, right-click the MyBuds icon or use Login Items & Extensions.
 
 ### Bluetooth permission on macOS
 
@@ -94,9 +96,9 @@ For repeat builds, pass an existing, consistent Apple code-signing identity. Set
 
 ## Extra features
 
-The quick panel shows battery levels, noise control, strength and EQ. Open **All Settings** for playback gestures, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar and battery alert options.
+The quick panel shows battery levels, noise control, strength and EQ. **Find** plays a sound on a missing earbud. Open **Settings** for sound, gestures and battery details. **General** groups launch, menu bar and alert options, Mac & Galaxy phone, About and Quit.
 
-Turn on **All Settings → Extra features** for quick shortcuts, app-specific EQ, motion, experimental gaming and head gestures, advanced sound and call controls, and **About → Copy diagnostics**. [See the switch](Docs/MyBuds-Extras.png).
+Turn on **Settings → General → Extra features** for quick shortcuts, app-specific EQ, motion, experimental gaming and head gestures, advanced sound and call controls, and **About → Copy diagnostics**. [See the switch](Docs/MyBuds-Extras.png).
 
 The switch starts off, including after an upgrade. Saved EQ rules pause until you enable it. Turning it off again ends temporary motion, gesture and gaming sessions and pauses app presets. Your rules, earbud settings and Mac & Galaxy phone preferences are preserved.
 
@@ -106,21 +108,24 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 
 | Area | Controls and behavior |
 | --- | --- |
-| Power | Left, right and case levels, charging indicators and wearing status. Battery and charging update automatically while connected, even with the panel closed. The panel uses updates pushed by the Buds and checks for fresh readings in the background when none arrive. Click the refresh arrow beside **Connected** to send one immediate request if a reading looks stuck. **Requested** means the request was sent, not that a new level has arrived. When neither earbud is docked the case may repeat an old percentage, labeled Last reported. Open the lid with an earbud inside to get a fresh case reading. A dash means no level is available. |
+| Power | Left, right and case levels, charging indicators and wearing status. Battery and charging update automatically while connected, even with the panel closed. The panel uses updates pushed by the Buds and checks for fresh readings in the background when none arrive. Click the refresh arrow beside **Connected** to send one immediate request if a reading looks stuck. **Requested** means the request was sent, not that a new level has arrived. The case has no link of its own, so a docked earbud reports its level. With none docked, the panel shows the last docked reading and its age, or Last reported when the age is unknown. That reading is kept for up to seven days on this Mac. An earbud that drops its link keeps its last level, marked with a clock. A dash means no level is available. |
+| Battery | **Settings → Battery** shows the three levels, whether the earbuds are in good shape and the time left. The estimate appears after at least 30 minutes of use and a 5% drop, and follows the lowest worn earbud. Only the average pace is stored on this Mac. **Details** has temperature, charge cycles, the main earbud and, on the Pro, case software. The formats come from GalaxyBudsClient's Buds4 Pro research and are covered by synthetic packets. |
 | Noise control | Off, Ambient, Adaptive and ANC. Drag the five-stop slider or use the step buttons. The Buds can reject modes while unworn. |
 | Sound | Presets, nine-band custom EQ, balance, adaptive EQ and volume, voice detect, siren detection, ambient customization and call settings. |
+| Find your sound | In **Equalizer**, five A/B choices with your own music build a custom EQ. The curves stay within ±4 dB and average zero, so neither choice is simply louder. Leaving early restores your previous sound, and MyBuds asks before replacing a saved custom EQ. |
+| Custom EQ recovery | If the Buds report a flat table while Custom is active, MyBuds sends your saved curve again, at most twice. A different curve set from a phone is left alone. |
 | App presets | In EQ, choose a running app and a preset. While that app is in front, the preset affects all Mac audio. The previous preset is restored on leaving unless manually changed. An abrupt disconnection can leave the last preset active. |
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
 | Motion | Start a local 60-second preview of relative rotation, recenter or stop. Leaving the page stops the stream. No motion history is saved. |
-| Low battery alerts | Optional macOS notifications for fresh, noncharging earbud or case readings at 15% or less. Enable in **All Settings → Mac preferences**. No alerts for last-reported case levels. |
-| Utilities | Local finder, fit test and firmware version. Remove both earbuds before using the finder. Its sound stops on exit or after 15 seconds. |
+| Battery alerts | Optional macOS notifications, off by default: 15% or less on a fresh, noncharging reading, earbuds fully charged, or one earbud out of the case and not worn for ten minutes. Each comes once. Enable in **Settings → General**. No alerts for last-reported case levels. |
+| Utilities | Local finder, fit test and firmware version. Remove both earbuds from your ears before using the finder. An earbud in the case is muted so only the missing one rings. Its sound stops on exit or after 15 seconds. |
 
 ## Mac and Galaxy phone
 
 **Buds4 Pro** can stay connected to a Mac and a Galaxy phone. Enable this in MyBuds if you use both devices. Samsung officially supports [Auto Switch on compatible Galaxy devices](https://www.samsung.com/us/support/answer/ANS10002627/). Spotify switching worked in a Mac and Galaxy phone test. Short clips were less reliable, and phone audio sometimes took time to return. Call handoff remains unverified.
 
 1. Pair the earbuds with both devices. Enable **Auto Switch** on the Galaxy phone.
-2. Connect the Buds to the Mac. In **All Settings → Mac & Galaxy phone**, enable **Seamless earbud connection** and **Keep both connected**. Setup may briefly interrupt audio.
+2. Connect the Buds to the Mac. In **Settings → General → Mac & Galaxy phone**, enable **Seamless earbud connection** and **Keep both connected**. Setup may briefly interrupt audio.
 3. If the phone disconnected, reconnect it. Check both Bluetooth menus. **Mac ready** means the Buds confirmed the Mac setup. It does not establish that both audio links stayed up.
 4. For automatic handoff, enable **Switch on Mac playback** and select the Buds as the Mac’s audio output. Test Mac playback, then phone media and a phone call. One source plays at a time.
 
@@ -144,12 +149,13 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
+- The live case picture, custom EQ recovery, Find your sound, time left, the charged and left-out alerts and the welcome are covered by offline tests and previews. They still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.
 - Adapt Sound is read-only. MyBuds can display the current setting but cannot create or edit the personalized profile.
 - Samsung Seamless Codec (24-bit/96 kHz), Galaxy Auto Switch, and Galaxy AI translation depend on supported Galaxy devices or services. The local ring tool is not the Samsung Find network. See [Samsung's feature and platform notes](https://www.samsung.com/us/audio-sound/galaxy-buds4-pro/).
-- For firmware updates, **All Settings → About** shows the installed version and links to [Samsung's update guide](https://www.samsung.com/in/support/mobile-devices/update-samsung-galaxy-buds-software/). MyBuds does not send firmware updates.
+- For firmware updates, **Settings → General → About** shows the installed version and links to [Samsung's update guide](https://www.samsung.com/in/support/mobile-devices/update-samsung-galaxy-buds-software/). MyBuds does not send firmware updates.
 
 ## Upcoming roadmap
 
@@ -187,7 +193,7 @@ For each release, update the versioned links, digest and byte count in `site/ind
 
 MyBuds is a modified version of [Budsy by Vedat Kılıç](https://github.com/vedatkilic/budsy/tree/c2b4ebb50638daa320a05261831a57be6744d37e). Its native menu bar architecture, Bluetooth transport, settings views and localization resources provided the starting point. The original copyright notice and [MIT license](LICENSE) are retained.
 
-Thank you to [Tim Schneeberger and the GalaxyBudsClient contributors](https://github.com/timschneeb/GalaxyBudsClient) for their public protocol research. The [extended status decoder](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient/Message/Decoder/ExtendedStatusUpdateDecoder.cs) and [Buds4 Pro fixtures](https://github.com/timschneeb/GalaxyBudsClient/tree/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient.Tests/Buds4Pro) helped cross-check the SM-R640 layout.
+Thank you to [Tim Schneeberger and the GalaxyBudsClient contributors](https://github.com/timschneeb/GalaxyBudsClient) for their public protocol research. The temperature, battery cycle and case formats follow its [self test](https://github.com/timschneeb/GalaxyBudsClient/pull/830) and [home page](https://github.com/timschneeb/GalaxyBudsClient/pull/831) work. The [extended status decoder](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient/Message/Decoder/ExtendedStatusUpdateDecoder.cs) and [Buds4 Pro fixtures](https://github.com/timschneeb/GalaxyBudsClient/tree/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient.Tests/Buds4Pro) helped cross-check the SM-R640 layout.
 
 The Mac and Galaxy phone feature draws on [id6917824’s multipoint research and device reports](https://github.com/timschneeb/GalaxyBudsClient/pull/729) and [hoshsadiq’s Buds4 Pro macOS focus experiments](https://github.com/hoshsadiq/buds4-pro-poc). MyBuds implements its own Swift session and playback policy.
 

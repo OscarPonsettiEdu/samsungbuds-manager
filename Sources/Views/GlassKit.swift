@@ -1,4 +1,16 @@
+import AppKit
 import SwiftUI
+
+extension Color {
+    /// The one accent, for text, lines and icons. Independent of the Mac's accent colour.
+    static let buds = Color(nsColor: NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.44, green: 0.76, blue: 1, alpha: 1)
+            : NSColor(srgbRed: 0.08, green: 0.32, blue: 0.82, alpha: 1)
+    })
+    /// The same blue, deep enough to carry white text.
+    static let budsFill = Color(red: 0.10, green: 0.37, blue: 0.87)
+}
 
 extension View {
     /// Use native Liquid Glass for interactive layers only.
@@ -32,7 +44,7 @@ struct PanelSwitch: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
             Capsule()
-                .fill(configuration.isOn ? Color(red: 0.1, green: 0.4, blue: 0.93) : Color.secondary.opacity(0.36))
+                .fill(configuration.isOn ? Color.budsFill : Color.secondary.opacity(0.36))
                 .frame(width: 38, height: 22)
                 .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                     Circle().fill(.white).frame(width: 18, height: 18)
@@ -73,7 +85,7 @@ struct DetailPage<Content: View>: View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
                 Button(action: onBack) {
-                    Image(systemName: "chevron.backward").foregroundStyle(Color.accentColor)
+                    Image(systemName: "chevron.backward").foregroundStyle(Color.buds)
                         .font(.system(size: 13, weight: .semibold))
                         .frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
                 }
@@ -213,7 +225,7 @@ struct GlassGlyph: View {
 struct GlassSegmented<Option: Hashable>: View {
     let options: [(value: Option, label: LocalizedStringKey)]
     let selection: Option
-    var tint: Color = .accentColor
+    var tint: Color = .budsFill
     let onSelect: (Option) -> Void
 
     var body: some View {
@@ -259,7 +271,7 @@ struct GlassFootnote: View {
 struct GlassActionButton: View {
     let title: LocalizedStringKey
     var icon: String?
-    var tint: Color = .accentColor
+    var tint: Color = .budsFill
     var prominent = true
     var enabled = true
     let action: () -> Void

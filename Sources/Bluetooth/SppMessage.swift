@@ -75,21 +75,29 @@ struct SppMessage: Sendable {
     }
 
     static func decode(_ data: Data) -> SppMessage? {
-        guard data.count >= 7 else { return nil }
+        guard isIntact(data) else { return nil }
+        let frame = [UInt8](data)
+        guard let id = MessageId(rawValue: frame[3]) else { return nil }
+        let legacy = frame[0] == 0xFE
+        let header = Int(frame[1]) | Int(frame[2]) << 8
+        return SppMessage(messageId: id, payload: Data(frame[4..<(frame.count - 3)]),
+                          isResponse: legacy ? frame[1] == 1 : header & 0x1000 != 0,
+                          isFragment: !legacy && header & 0x2000 != 0)
+    }
+
+    /// Markers, length and checksum, whether or not the message ID is known.
+    static func isIntact(_ data: Data) -> Bool {
+        guard data.count >= 7 else { return false }
         let frame = [UInt8](data)
         guard let end = [0xFD:0xDD, 0xFC:0xCC, 0xFE:0xEE][Int(frame[0])],
-              end == Int(frame.last!) else { return nil }
+              end == Int(frame.last!) else { return false }
         let legacy = frame[0] == 0xFE
         let header = Int(frame[1]) | Int(frame[2]) << 8
         let size = legacy ? Int(frame[2]) : header & 0x3ff
-        guard size >= 3, frame.count == size + 4,
-              let id = MessageId(rawValue: frame[3]) else { return nil }
+        guard size >= 3, frame.count == size + 4 else { return false }
         let cut = frame.count - 3
         let checksum = UInt16(frame[cut]) | UInt16(frame[cut + 1]) << 8
-        guard CRC16.ccitt(Data(frame[3..<cut])) == checksum else { return nil }
-        return SppMessage(messageId: id, payload: Data(frame[4..<cut]),
-                          isResponse: legacy ? frame[1] == 1 : header & 0x1000 != 0,
-                          isFragment: !legacy && header & 0x2000 != 0)
+        return CRC16.ccitt(Data(frame[3..<cut])) == checksum
     }
 }
 
@@ -98,6 +106,8 @@ struct SppMessage: Sendable {
 struct SppStream {
     private var pending = Data()
     var bufferedCount: Int { pending.count }
+    /// IDs of intact frames this app has no name for. No payload is kept.
+    private(set) var unknownIDs = Set<UInt8>()
 
     mutating func receive(_ bytes: Data) -> [SppMessage] {
         pending.append(bytes)
@@ -119,6 +129,9 @@ struct SppStream {
             guard end <= pending.endIndex else { break }
             if let message = SppMessage.decode(pending[index..<end]) {
                 result.append(message)
+            } else if MessageId(rawValue: pending[index + 3]) == nil,
+                      SppMessage.isIntact(pending[index..<end]) {
+                unknownIDs.insert(pending[index + 3])
             }
             index = end
         }

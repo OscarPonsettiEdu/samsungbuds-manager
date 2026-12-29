@@ -27,7 +27,7 @@ struct ShortcutsSetupView: View {
                     steps
                     HStack(spacing: 12) {
                         Button("Open Shortcuts", action: openShortcuts)
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.borderedProminent).tint(Color.budsFill)
                         appleGuide
                     }
                     if openFailed {

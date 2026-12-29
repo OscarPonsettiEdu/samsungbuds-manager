@@ -7,7 +7,7 @@ import SwiftUI
 struct ListenModePicker: View {
     let modes: [NoiseControlMode]
     let selection: NoiseControlMode
-    var tint: Color = .accentColor
+    var tint: Color = .buds
     let onSelect: (NoiseControlMode) -> Void
 
     var body: some View {
@@ -83,7 +83,7 @@ struct BatteryGlyphLine: View {
             if charging {
                 Image(systemName: "bolt.fill").font(.system(size: 8))
             }
-            Text(verbatim: "\(level)%").monospacedDigit()
+            Text(verbatim: "\(level)%").monospacedDigit().fixedSize()
         }
     }
 }

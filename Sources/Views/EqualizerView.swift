@@ -35,7 +35,7 @@ struct EqualizerView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var replaceCustom = false
     @State private var curveRequest: Bool?
-    private var tint: Color { scheme == .dark ? Color(red: 0.42, green: 0.73, blue: 1) : Color(red: 0.06, green: 0.35, blue: 0.85) }
+    private var tint: Color { .buds }
 
     private let frequencies = ["63", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"]
 
@@ -48,8 +48,33 @@ struct EqualizerView: View {
     private var isCustom: Bool { status.equalizerPreset == .custom }
 
 
+    @State private var findsSound = false
+
     var body: some View {
+        if findsSound {
+            SoundFinderView(bluetooth: bluetooth) { findsSound = false }
+        } else {
+            equalizer
+        }
+    }
+
+    private var equalizer: some View {
         DetailPage(title: "Equalizer", onBack: onBack) {
+            Button { findsSound = true } label: {
+                HStack(spacing: 11) {
+                    Image(systemName: "sparkles").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Color.budsFill.gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Find your sound").font(.system(size: 14, weight: .semibold))
+                        Text("Five quick choices with your own music").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                }.padding(11).contentShape(Rectangle())
+            }
+            .buttonStyle(GlassRowButtonStyle(radius: 17)).groupedSettings()
+            GlassDivider()
             presetSection
             GlassDivider()
             GlassSection(title: "Sound profile") {

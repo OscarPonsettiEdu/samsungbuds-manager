@@ -5,7 +5,7 @@ import SwiftUI
 struct AncStrengthStepper: View {
     let level: Int
     let count: Int
-    var tint: Color = .accentColor
+    var tint: Color = .buds
     var label: LocalizedStringKey = "ANC strength"
     let onChange: (Int) -> Void
 

@@ -3,15 +3,8 @@ import SwiftUI
 
 struct DashboardView: View {
     @Bindable var bluetooth: BluetoothManager
-    @State private var showMultipoint = false
-    @State private var showPreferences = false
-    @State private var showMotion = false
-    @State private var showSoundAnc = false
-    @State private var showEarbudControls = false
-    @State private var showEqualizer = false
-    @State private var showFindMyEarbuds = false
-    @State private var showAbout = false
-    @State private var showsShortcutsSetup = false
+    enum Page { case sound, controls, battery, general, phone, about, shortcuts }
+    @State var page: Page?
     var onBack: () -> Void = {}
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var batteryAlerts = LowBatteryAlerts.shared
@@ -24,49 +17,32 @@ struct DashboardView: View {
     private var status: BudsStatus { bluetooth.status }
 
     var body: some View {
-        if showsShortcutsSetup {
-            ShortcutsSetupView { showsShortcutsSetup = false }
-        } else if showPreferences {
-            DetailPage(title: "Mac preferences", onBack: { showPreferences = false }) {
-                VStack(spacing: 4) { appRows }.padding(6).groupedSettings()
-            }
-            .onAppear { connectionLaunch = ConnectionAutoLaunch.status }
-            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-                connectionLaunch = ConnectionAutoLaunch.status
-            }
-        } else if showMultipoint && bluetooth.connectedModel == .buds4Pro {
-            MultipointView(bluetooth: bluetooth) { showMultipoint = false }
-        } else if showMotion && bluetooth.extraFeatures {
-            MotionView(bluetooth: bluetooth) { showMotion = false }
-        } else if showSoundAnc {
-            SoundAncView(bluetooth: bluetooth) { showSoundAnc = false }
-        } else if showEarbudControls {
-            EarbudControlsView(bluetooth: bluetooth) { showEarbudControls = false }
-        } else if showEqualizer {
-            EqualizerView(bluetooth: bluetooth) { showEqualizer = false }
-        } else if showFindMyEarbuds {
-            FindMyEarbudsView(bluetooth: bluetooth) { showFindMyEarbuds = false }
-        } else if showAbout {
-            AboutView(bluetooth: bluetooth) { showAbout = false }
+        if page == .sound {
+            SoundAncView(bluetooth: bluetooth) { page = nil }
+        } else if page == .controls {
+            EarbudControlsView(bluetooth: bluetooth) { page = nil }
+        } else if page == .battery {
+            BatteryHealthView(bluetooth: bluetooth) { page = nil }
+        } else if page == .general {
+            general
+        } else if page == .phone && bluetooth.connectedModel == .buds4Pro {
+            MultipointView(bluetooth: bluetooth) { page = .general }
+        } else if page == .about {
+            AboutView(bluetooth: bluetooth) { page = .general }
+        } else if page == .shortcuts {
+            ShortcutsSetupView { page = .general }
         } else {
             VStack(alignment: .leading, spacing: 0) {
                 header
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        settingsGroup("Earbuds") { pageRows }
+                        settingsGroup("Earbuds") {
+                            pageRow("Sound", icon: "waveform", color: .indigo, value: status.equalizerPreset.displayName, curve: status.curve) { page = .sound }
+                            pageRow("Controls", icon: "hand.tap.fill", color: .blue) { page = .controls }
+                            pageRow("Battery", icon: "battery.75percent", color: .green, value: bluetooth.timeLeft) { page = .battery }
+                        }
                         settingsGroup("MyBuds") {
-                            pageRow("Mac preferences", icon: "menubar.rectangle", color: .blue) { showPreferences = true }
-                            pageRow("About", icon: "info", color: .gray, value: bluetooth.connectedModel?.modelNumber) { showAbout = true }
-                            Divider().padding(.horizontal, 10).padding(.vertical, 3)
-                            row("Extra features", subtitle: extraSummary, icon: "switch.2", color: .indigo) {
-                                Toggle("Extra features", isOn: Binding(
-                                    get: { bluetooth.extraFeatures },
-                                    set: { bluetooth.setExtraFeatures($0) }
-                                ))
-                                .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
-                                .accessibilityLabel("Extra features")
-                                .accessibilityHint(Text(extraSummary))
-                            }.padding(.vertical, 4)
+                            pageRow("General", icon: "gearshape.fill", color: .gray) { page = .general }
                         }
                     }
                     .padding(.horizontal, 5).padding(.vertical, 4)
@@ -94,7 +70,7 @@ struct DashboardView: View {
     private var header: some View {
         HStack(spacing: 10) {
             Button(action: onBack) {
-                Image(systemName: "chevron.backward").foregroundStyle(Color.accentColor).font(.headline).frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
+                Image(systemName: "chevron.backward").foregroundStyle(Color.buds).font(.headline).frame(width: 32, height: 32).budGlass(radius: 16, interactive: true)
             }.buttonStyle(.plain).help("Quick controls").accessibilityLabel("Back to quick controls")
             VStack(alignment: .leading, spacing: 2) {
                 Text("Settings").font(.system(size: 19, weight: .semibold, design: .rounded))
@@ -106,11 +82,12 @@ struct DashboardView: View {
                     showsCase: bluetooth.connectedModel?.supportsCaseBattery == true)
             }
             Spacer(minLength: 0)
-            BudsArt(model: bluetooth.artworkID, side: status.bothDocked ? .docked : .outer)
+            BudsArt(model: bluetooth.artworkID, side: .outer, scene: status.scene(connected: true))
                 .frame(width: 78, height: 56)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 4)
+        .padding(.top, 4)
+        .padding(.bottom, 10)
     }
 
     private func settingsGroup(_ title: LocalizedStringKey, @ViewBuilder rows: () -> some View) -> some View {
@@ -122,20 +99,34 @@ struct DashboardView: View {
         }
     }
 
-    @ViewBuilder
-    private var pageRows: some View {
-        pageRow("Sound & ANC", icon: "ear.badge.waveform", color: .blue, value: status.noiseControlMode.shortName) { showSoundAnc = true }
-        pageRow("Equalizer", icon: "slider.vertical.3", color: .indigo, value: status.equalizerPreset.displayName, curve: status.curve) { showEqualizer = true }
-        pageRow("Earbud controls", icon: "hand.tap.fill", color: .blue) { showEarbudControls = true }
-        if bluetooth.extraFeatures {
-            pageRow("Motion & gaming", icon: "person.wave.2.fill", color: .indigo) { showMotion = true }
+    private var general: some View {
+        DetailPage(title: "General", onBack: { page = nil }) {
+            VStack(spacing: 4) { appRows }.padding(6).groupedSettings()
+            GlassDivider()
+            VStack(spacing: 4) {
+                if bluetooth.connectedModel == .buds4Pro {
+                    pageRow("Mac & Galaxy phone", icon: "laptopcomputer.and.iphone", color: .teal,
+                            value: bluetooth.multipoint.settingsSummary) { page = .phone }
+                }
+                row("Extra features", subtitle: extraSummary, icon: "switch.2", color: .indigo) {
+                    Toggle("Extra features", isOn: Binding(
+                        get: { bluetooth.extraFeatures },
+                        set: { bluetooth.setExtraFeatures($0) }
+                    ))
+                    .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+                    .accessibilityLabel("Extra features")
+                    .accessibilityHint(Text(extraSummary))
+                }.padding(.vertical, 4)
+                pageRow("About", icon: "info", color: .gray) { page = .about }
+                Button { NSApplication.shared.terminate(nil) } label: {
+                    row("Quit MyBuds", icon: "power", color: .red) {}
+                }.buttonStyle(GlassRowButtonStyle())
+            }.padding(6).groupedSettings()
         }
-        if bluetooth.connectedModel == .buds4Pro {
-            pageRow("Mac & Galaxy phone", icon: "laptopcomputer.and.iphone", color: .teal,
-                    value: bluetooth.multipoint.settingsSummary) { showMultipoint = true }
+        .onAppear { connectionLaunch = ConnectionAutoLaunch.status }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            connectionLaunch = ConnectionAutoLaunch.status
         }
-        pageRow("Find earbuds", icon: "location.viewfinder", color: .green) { showFindMyEarbuds = true }
-
     }
 
     // MARK: - App
@@ -168,10 +159,10 @@ struct DashboardView: View {
             ))
             .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
         }
-        row("Low battery alerts",
-            subtitle: "15% or less",
+        row("Battery alerts",
+            subtitle: "Low battery, fully charged or an earbud left out",
             icon: "battery.25percent", color: .orange) {
-            Toggle("Low battery alerts", isOn: Binding(
+            Toggle("Battery alerts", isOn: Binding(
                 get: { batteryAlerts.enabled },
                 set: { batteryAlerts.setEnabled($0) }
             ))
@@ -181,7 +172,7 @@ struct DashboardView: View {
         if batteryAlerts.permissionDenied {
             GlassFootnote(text: "Allow MyBuds in System Settings → Notifications, then try again.")
         }
-        Button { showsShortcutsSetup = true } label: {
+        Button { page = .shortcuts } label: {
             HStack(spacing: 10) {
                 glyph("bolt.fill", color: .blue)
                 VStack(alignment: .leading, spacing: 2) {
@@ -220,7 +211,7 @@ struct DashboardView: View {
                 GlassFootnote(text: "The background item is unavailable. Open MyBuds from Applications and try again.")
             }
         }
-        row("Launch at login", icon: "power", color: .gray) {
+        row("Launch at login", icon: "arrow.right.circle.fill", color: .gray) {
             Toggle("Launch at login", isOn: Binding(
                 get: { launchAtLogin },
                 set: { launchAtLogin = $0; LaunchAtLogin.set($0) }
@@ -258,7 +249,7 @@ struct DashboardView: View {
         Button(action: action) {
             row(title, icon: icon, color: color) {
                 if let curve {
-                    EQLine(bands: curve).stroke(Color.accentColor, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+                    EQLine(bands: curve).stroke(Color.buds, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
                         .frame(width: 48, height: 22).accessibilityHidden(true)
                 }
                 if let value { Text(verbatim: value).font(.callout).foregroundStyle(.secondary).lineLimit(1) }

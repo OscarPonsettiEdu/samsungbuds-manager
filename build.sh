@@ -25,7 +25,9 @@ swiftc -parse-as-library \
   Sources/Models/LevelScale.swift \
   Sources/Models/LowBatteryAlertPolicy.swift \
   Sources/Models/Buds4Settings.swift \
-  Sources/Models/BudsStatus.swift \
+  Sources/Models/BudsStatus.swift Sources/Models/CaseScene.swift \
+  Sources/Models/CustomEQGuard.swift Sources/Models/SoundFinder.swift Sources/Models/BatteryEstimate.swift \
+  Sources/Models/BudsHealth.swift \
   Sources/Models/NoiseControlMode.swift \
   Sources/Models/FocusEQ.swift \
   Sources/Models/EqualizerPreset.swift \
@@ -50,9 +52,11 @@ swiftc -parse-as-library \
   Sources/Views/ConnectToastView.swift \
   Sources/Views/DashboardView.swift \
   Sources/Views/SoundAncView.swift \
-  Sources/Views/EqualizerView.swift \
+  Sources/Views/EqualizerView.swift Sources/Views/SoundFinderView.swift \
+  Sources/Views/FitTestView.swift Sources/Views/WelcomeView.swift \
   Sources/Views/EarbudControlsView.swift \
   Sources/Views/FindMyEarbudsView.swift \
+  Sources/Views/BatteryHealthView.swift \
   Sources/Views/AboutView.swift \
   Sources/Views/PopoverView.swift \
   Sources/App/ConnectionAutoLaunch.swift \
@@ -89,10 +93,13 @@ for art in .build/samsung-artwork/Buds-*.png .build/local-icons/{MyBuds.icns,Bud
   if [ -f "$art" ]; then cp "$art" "$APP_BUNDLE/Contents/Resources/"; fi
 done
 
-# Copy localization bundles (*.lproj) so the app follows the Mac's language.
-for lproj in Sources/Resources/*.lproj; do
-  [ -d "$lproj" ] && cp -R "$lproj" "$APP_BUNDLE/Contents/Resources/"
-done
+if ! ls "$APP_BUNDLE"/Contents/Resources/Buds-*-open.png >/dev/null 2>&1; then
+  echo "WARNING: no product photos. This build shows a plain drawing instead of the real"
+  echo "earbuds and case. Run 'bash Tools/samsung-artwork.sh', then build again."
+fi
+
+# The interface is English only, whatever the Mac's language.
+cp -R Sources/Resources/en.lproj "$APP_BUNDLE/Contents/Resources/"
 
 # Prefer a stable signing identity when supplied. An ad-hoc signature is
 # tied to one build, so macOS can ask again when a new executable replaces it.

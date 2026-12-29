@@ -17,6 +17,16 @@ enum NoiseControlMode: Int, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// One plain line under the active mode.
+    var summary: String {
+        switch self {
+        case .off: "Noise control is off"
+        case .anc: "Blocks outside sound"
+        case .ambient: "Lets outside sound in"
+        case .adaptive: "Adjusts to what’s around you"
+        }
+    }
+
     var iconName: String {
         switch self {
         case .off: "speaker.slash"

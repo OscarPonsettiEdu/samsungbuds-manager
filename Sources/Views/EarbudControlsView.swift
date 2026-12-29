@@ -4,11 +4,21 @@ struct EarbudControlsView: View {
     @Bindable var bluetooth: BluetoothManager
     let onBack: () -> Void
 
+    @State private var showsMotion = false
+
     private var status: BudsStatus { bluetooth.status }
-    private var tint: Color { .accentColor }
+    private var tint: Color { .budsFill }
 
     var body: some View {
-        DetailPage(title: "Earbud controls", onBack: onBack) {
+        if showsMotion && bluetooth.extraFeatures {
+            MotionView(bluetooth: bluetooth) { showsMotion = false }
+        } else {
+            settings
+        }
+    }
+
+    private var settings: some View {
+        DetailPage(title: "Controls", onBack: onBack) {
             GlassSection(title: "Playback") {
                 gesture(.single)
                 gesture(.double)
@@ -22,6 +32,14 @@ struct EarbudControlsView: View {
             holdSection
             if bluetooth.extraFeatures {
                 GlassDivider()
+                GlassSection {
+                    Button { showsMotion = true } label: {
+                        GlassRow(title: "Motion & gaming", icon: "person.wave.2.fill") {
+                            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                        }
+                    }.buttonStyle(GlassRowButtonStyle())
+                }
+                GlassDivider()
                 GlassSection(title: "Calls") {
                     gesture(.answer)
                     gesture(.decline)
@@ -29,13 +47,20 @@ struct EarbudControlsView: View {
                 if bluetooth.connectedModel == .buds4Pro {
                     GlassDivider()
                     GlassSection {
-                        GlassToggleRow(title: "Earbud voice commands", subtitle: "Uses the language set on your earbuds", isOn: status.settings.voice) {
+                        GlassToggleRow(title: "Earbud voice commands", subtitle: voiceSubtitle, isOn: status.settings.voice) {
                             bluetooth.setOption(.voiceCommands, $0)
                         }
                     }
                 }
             }
         }
+    }
+
+    private var voiceSubtitle: LocalizedStringKey {
+        guard let language = VoiceCommandLanguage.name(status.settings.voiceLanguage) else {
+            return "Uses the language set on your earbuds"
+        }
+        return "Language on your earbuds: \(language)"
     }
 
     private func gesture(_ item: Buds4Settings.Gesture) -> some View {

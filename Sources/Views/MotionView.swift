@@ -24,7 +24,7 @@ struct MotionView: View {
                     HStack {
                         Button(bluetooth.motionActive ? "Stop" : "Start preview") {
                             if bluetooth.motionActive { bluetooth.stopMotion() } else { bluetooth.startMotion() }
-                        }.buttonStyle(.borderedProminent)
+                        }.buttonStyle(.borderedProminent).tint(Color.budsFill)
                         if bluetooth.motionActive { Button("Recenter") { bluetooth.centerMotion() } }
                     }
                 }

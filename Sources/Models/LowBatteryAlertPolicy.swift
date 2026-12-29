@@ -1,3 +1,5 @@
+import Foundation
+
 /// Evaluates fresh device readings only; absent values cannot arm or rearm an alert.
 struct LowBatteryAlertPolicy {
     enum Part: Hashable {
@@ -22,5 +24,40 @@ struct LowBatteryAlertPolicy {
             guard !reading.charging, reading.percent <= Self.lowLevel else { return false }
             return alerted.insert(reading.part).inserted
         }
+    }
+}
+
+/// Two friendly reminders: both earbuds are charged, or one was left out of the
+/// case. Each comes once, and only from what was seen during this session.
+struct EarbudReminderPolicy {
+    enum Reminder: Equatable { case charged, leftOut(left: Bool) }
+
+    static let patience: TimeInterval = 10 * 60
+    private var sawCharging = false
+    private var loose: (left: Bool, since: Date, told: Bool)?
+
+    mutating func evaluate(_ status: BudsStatus, now: Date = Date()) -> Reminder? {
+        if status.isLeftCharging && (1..<100).contains(status.batteryLeft)
+            || status.isRightCharging && (1..<100).contains(status.batteryRight) { sawCharging = true }
+        if !status.docked { sawCharging = false }
+
+        let left = status.placementLeft, right = status.placementRight
+        if left == .notWearing && right.isInCase { track(left: true, now) }
+        else if right == .notWearing && left.isInCase { track(left: false, now) }
+        else { loose = nil }
+
+        if sawCharging, status.bothDocked, status.batteryLeft == 100, status.batteryRight == 100 {
+            sawCharging = false
+            return .charged
+        }
+        if let current = loose, !current.told, now.timeIntervalSince(current.since) >= Self.patience {
+            loose?.told = true
+            return .leftOut(left: current.left)
+        }
+        return nil
+    }
+
+    private mutating func track(left: Bool, _ now: Date) {
+        if loose?.left != left { loose = (left, now, false) }
     }
 }

@@ -62,6 +62,7 @@ struct PanelChrome: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) var reduceTransparency
     func body(content: Content) -> some View {
         content
+            .tint(Color.buds)
             .background {
                 if !reduceTransparency { PanelMaterial() }
                 LinearGradient(colors: scheme == .dark

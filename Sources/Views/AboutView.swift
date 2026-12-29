@@ -8,25 +8,20 @@ struct AboutView: View {
     var updates: AppUpdates = .shared
     let onBack: () -> Void
 
-    @State private var fitTestActive = false
     @State private var diagnosticsCopied = false
 
     private var status: BudsStatus { bluetooth.status }
 
-    private var tint: Color { .accentColor }
     private var supportsFitTest: Bool { bluetooth.connectedModel == .buds4Pro }
 
     var body: some View {
-        DetailPage(title: "About", onBack: {
-            if fitTestActive { bluetooth.setFitTest(active: false) }
-            onBack()
-        }) {
+        DetailPage(title: "About", onBack: onBack) {
             appSection
             GlassDivider()
             infoSection
             if supportsFitTest {
                 GlassDivider()
-                fitTestSection
+                FitTestView(bluetooth: bluetooth)
             }
             if bluetooth.extraFeatures {
                 GlassDivider()
@@ -34,7 +29,6 @@ struct AboutView: View {
             }
         }
         .onAppear { bluetooth.requestAboutInfo() }
-        .onDisappear { if fitTestActive { bluetooth.setFitTest(active: false) } }
     }
 
     private var infoSection: some View {
@@ -56,25 +50,6 @@ struct AboutView: View {
                     bluetooth.setSeamlessConnection($0)
                 }
             }
-        }
-    }
-
-    private var fitTestSection: some View {
-        GlassSection(title: "Earbud fit test") {
-            GlassFootnote(text: "Put both earbuds in and start the test to check the seal.")
-
-            HStack(spacing: 24) {
-                fitResult("Left", result: status.fitLeft)
-                fitResult("Right", result: status.fitRight)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 8)
-
-            GlassActionButton(
-                title: fitTestActive ? "Stop" : "Check earbud fit",
-                tint: tint, prominent: !fitTestActive,
-                enabled: fitTestActive || (status.isLeftWearing && status.isRightWearing), action: toggleFitTest
-            )
         }
     }
 
@@ -135,51 +110,6 @@ struct AboutView: View {
         Task {
             try? await Task.sleep(for: .seconds(2))
             diagnosticsCopied = false
-        }
-    }
-
-    private func fitResult(_ label: LocalizedStringKey, result: BudsStatus.FitResult) -> some View {
-        VStack(spacing: 4) {
-            Image(systemName: icon(result))
-                .font(.system(size: 26))
-                .foregroundStyle(color(result))
-            Text(text(result))
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(color(result))
-            Text(label).font(.system(size: 11)).foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func toggleFitTest() {
-        fitTestActive.toggle()
-        bluetooth.setFitTest(active: fitTestActive)
-    }
-
-    private func icon(_ r: BudsStatus.FitResult) -> String {
-        switch r {
-        case .good: "checkmark.circle.fill"
-        case .bad: "exclamationmark.triangle.fill"
-        case .failed: "xmark.circle.fill"
-        case .unknown: "circle.dashed"
-        }
-    }
-
-    private func color(_ r: BudsStatus.FitResult) -> Color {
-        switch r {
-        case .good: .green
-        case .bad: .orange
-        case .failed: .red
-        case .unknown: .secondary
-        }
-    }
-
-    private func text(_ r: BudsStatus.FitResult) -> LocalizedStringKey {
-        switch r {
-        case .good: "Good seal"
-        case .bad: "Adjust fit"
-        case .failed: "Test failed"
-        case .unknown: "—"
         }
     }
 
