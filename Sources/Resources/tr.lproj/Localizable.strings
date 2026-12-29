@@ -180,3 +180,8 @@
 "MyBuds %@ is available" = "MyBuds %@ yayında";
 "Download update" = "Güncellemeyi indir";
 "MyBuds is up to date." = "MyBuds güncel.";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Buds mikrofonu açıkken sesi duraklat";
+"Resumes afterwards and keeps your noise control mode." = "Sonra devam eder ve dinleme modunuzu korur.";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "Bir uygulama Buds’ı arama kalitesinde tutuyor. Müziğin dönmesi için uygulamadan çıkın.";

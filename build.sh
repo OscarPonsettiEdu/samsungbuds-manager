@@ -24,6 +24,8 @@ swiftc -parse-as-library \
   Sources/Models/BudsModel.swift \
   Sources/Models/LevelScale.swift \
   Sources/Models/LowBatteryAlertPolicy.swift \
+  Sources/Models/MicPausePolicy.swift \
+  Sources/Models/NoiseControlHold.swift \
   Sources/Models/Buds4Settings.swift \
   Sources/Models/BudsStatus.swift Sources/Models/CaseScene.swift \
   Sources/Models/CustomEQGuard.swift Sources/Models/SoundFinder.swift Sources/Models/BatteryEstimate.swift \
@@ -37,6 +39,7 @@ swiftc -parse-as-library \
   Sources/Bluetooth/MultipointSession.swift \
   Sources/Views/MultipointView.swift \
   Sources/Bluetooth/AudioRoute.swift \
+  Sources/Bluetooth/BudsMicrophone.swift \
   Sources/Bluetooth/CRC16.swift \
   Sources/Bluetooth/MessageId.swift \
   Sources/Bluetooth/SppMessage.swift \
@@ -64,6 +67,8 @@ swiftc -parse-as-library \
   Sources/App/AppUpdates.swift Sources/App/MenuBarPreferences.swift \
   Sources/App/StatusBarController.swift \
   Sources/App/LowBatteryAlerts.swift \
+  Sources/App/MediaPlayback.swift \
+  Sources/App/MicPause.swift \
   Sources/App/AppDelegate.swift \
   Sources/App/MyBudsApp.swift \
   -o "$APP_NAME"

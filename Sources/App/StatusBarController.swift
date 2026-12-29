@@ -517,21 +517,19 @@ final class StatusBarController {
         if item.isVisible == hide { item.isVisible = !hide }
 
         let text = lastConnected ? batteryText(for: lastStatus) : ""
-        if lastConnected {
-            let level = batteryText(for: lastStatus)
-            button.toolTip = ["MyBuds", lastStatus.noiseControlMode.displayName,
-                              lastStatus.equalizerPreset.displayName, level].filter { !$0.isEmpty }.joined(separator: " · ")
-        } else {
-            button.toolTip = "MyBuds · Right-click for quick controls"
-        }
-        if button.image != nil {
-            // The menu glyph is always visible; show battery beside it when connected.
-            button.title = text.isEmpty ? "" : " \(text)"
-        } else {
-            // No symbol available on this OS — keep a text label at all times so the
-            // variable-length item never collapses to zero width and vanishes.
-            button.title = text.isEmpty ? "Buds" : "Buds \(text)"
-        }
+        let toolTip = lastConnected
+            ? ["MyBuds", lastStatus.noiseControlMode.displayName,
+               lastStatus.equalizerPreset.displayName, text].filter { !$0.isEmpty }.joined(separator: " · ")
+            : "MyBuds · Right-click for quick controls"
+        // The menu glyph is always visible; show battery beside it when connected.
+        // Without a symbol on this OS, keep a text label at all times so the
+        // variable-length item never collapses to zero width and vanishes.
+        let title = button.image != nil
+            ? (text.isEmpty ? "" : " \(text)")
+            : (text.isEmpty ? "Buds" : "Buds \(text)")
+        // Setting either one redraws the menu bar, even with the same value.
+        if button.toolTip != toolTip { button.toolTip = toolTip }
+        if button.title != title { button.title = title }
     }
 
     private func batteryText(for status: BudsStatus) -> String {

@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// In-memory ring buffer of timestamped diagnostic lines, exported by the About
 /// page's "Copy diagnostics" button.
@@ -7,6 +8,7 @@ import Foundation
 /// Threads on the connection path and main actor share this bounded log.
 final class DiagnosticsLog: @unchecked Sendable {
     static let shared = DiagnosticsLog()
+    private static let system = Logger(subsystem: "local.ryanfernandes.budspanel", category: "diagnostics")
 
     /// Keeps the buffer bounded; a connect attempt logs ~20 lines, so this holds
     /// many sessions' worth without growing unbounded over days of uptime.
@@ -29,6 +31,8 @@ final class DiagnosticsLog: @unchecked Sendable {
             print(text)
             fflush(stdout)
         }
+        // Also kept in the Mac's own log, to line up with system audio events.
+        if Bundle.main.bundleIdentifier != nil { Self.system.notice("\(text, privacy: .public)") }
         let line = "[\(formatter.string(from: Date()))] \(text)"
         lock.lock()
         lines.append(line)

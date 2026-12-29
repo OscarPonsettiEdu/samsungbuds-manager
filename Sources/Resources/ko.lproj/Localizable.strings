@@ -180,3 +180,8 @@
 "MyBuds %@ is available" = "MyBuds %@ 사용 가능";
 "Download update" = "업데이트 다운로드";
 "MyBuds is up to date." = "MyBuds가 최신 버전입니다.";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Buds 마이크 사용 중 오디오 일시 정지";
+"Resumes afterwards and keeps your noise control mode." = "끝나면 다시 재생하고 선택한 듣기 모드를 유지합니다.";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "앱이 Buds를 통화 음질로 유지하고 있습니다. 앱을 종료하면 음악이 다시 재생됩니다.";

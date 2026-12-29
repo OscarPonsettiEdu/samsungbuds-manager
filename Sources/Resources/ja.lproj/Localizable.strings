@@ -180,3 +180,8 @@
 "MyBuds %@ is available" = "MyBuds %@ が利用可能です";
 "Download update" = "アップデートをダウンロード";
 "MyBuds is up to date." = "MyBuds は最新です。";
+
+/* Pause audio while the Buds microphone is in use */
+"Pause audio while the Buds mic is on" = "Budsのマイク使用中はオーディオを一時停止";
+"Resumes afterwards and keeps your noise control mode." = "終了後に再開し、選択中のリスニングモードを維持します。";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "アプリがBudsを通話品質のままにしています。終了すると音楽が再開します。";

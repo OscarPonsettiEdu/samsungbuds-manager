@@ -1,0 +1,117 @@
+import Foundation
+
+/// Bluetooth drops the Buds to call quality while their microphone is in use.
+/// This pauses Mac audio for that time, then resumes what it paused.
+@Observable
+@MainActor
+final class MicPause {
+    static let shared = MicPause()
+    private static let preferenceKey = "pauseAudioWhileMicActive"
+
+    private(set) var enabled = UserDefaults.standard.bool(forKey: preferenceKey)
+    @ObservationIgnored private var microphone: BudsMicrophone?
+    /// Also called with false when the option itself changes.
+    @ObservationIgnored var onMicrophone: (@MainActor (Bool) -> Void)?
+    /// True if an app keeps the Buds in call quality without recording.
+    @ObservationIgnored var onHeld: (@MainActor (Bool) -> Void)?
+
+    func startIfEnabled() {
+        guard enabled, microphone == nil else { return }
+        let microphone = BudsMicrophone()
+        self.microphone = microphone
+        let changes = microphone.changes
+        Task.detached(priority: .userInitiated) {
+            let session = MicPauseSession()
+            for await change in changes {
+                await session.handle(change)
+                if case .playback = change { continue }
+                await MicPause.shared.onHeld?(change == .held)
+                if change == .held { continue }
+                await MicPause.shared.onMicrophone?(change == .on)
+            }
+            await session.cancel()
+        }
+        microphone.start()
+    }
+
+    func setEnabled(_ value: Bool) {
+        guard value != enabled else { return }
+        enabled = value
+        UserDefaults.standard.set(value, forKey: Self.preferenceKey)
+        if value {
+            startIfEnabled()
+        } else {
+            microphone?.stop()
+            microphone = nil
+        }
+        onMicrophone?(false)
+    }
+}
+
+/// Kept off the main actor so that a busy interface never delays the pause.
+actor MicPauseSession {
+    private static let recheckDelay: Duration = .milliseconds(400)
+
+    private var policy = MicPausePolicy()
+    private var task: Task<Void, Never>?
+    private var recording = false
+    private var listening = false
+
+    func handle(_ change: BudsMicrophone.Change) {
+        switch change {
+        case .on: recording = true
+        case .off: recording = false
+        case .playback(let playing): listening = playing
+        case .held: return
+        case .disconnected:
+            task?.cancel()
+            policy = MicPausePolicy()
+            recording = false
+            return
+        }
+        // Listening back to a recording keeps other audio paused, like the microphone.
+        switch policy.microphone(active: recording || listening, at: .now) {
+        case .none: return
+        case .inspect:
+            task?.cancel()
+            task = Task { await pausePlayback() }
+        case .pauseAgain:
+            task?.cancel()
+            MediaPlayback.send(.pause)
+            DiagnosticsLog.shared.log("microphone in use: pause sent, playback was still resuming")
+            task = Task { await pausePlayback() }
+        case .settle:
+            task?.cancel()
+            task = Task { await resumePlayback() }
+        }
+    }
+
+    func cancel() { task?.cancel() }
+
+    /// Check again after pausing: a second app may take over as the current one.
+    private func pausePlayback() async {
+        for attempt in 0..<3 {
+            if attempt > 0 { try? await Task.sleep(for: Self.recheckDelay) }
+            let playback = await MediaPlayback.current()
+            guard !Task.isCancelled, let command = policy.inspected(playback) else { return }
+            let sent = MediaPlayback.send(command)
+            DiagnosticsLog.shared.log("microphone in use: pause \(sent ? "sent" : "unavailable")")
+            if playback == nil { return }
+        }
+    }
+
+    private func resumePlayback() async {
+        // The player can take a moment to answer while its audio output changes.
+        var playback: MicPausePolicy.Playback?
+        for _ in 0..<3 where playback == nil && !Task.isCancelled {
+            playback = await MediaPlayback.current()
+        }
+        guard !Task.isCancelled else { return }
+        guard let command = policy.settled(playback, at: .now) else {
+            DiagnosticsLog.shared.log("microphone released: nothing to resume")
+            return
+        }
+        let sent = MediaPlayback.send(command)
+        DiagnosticsLog.shared.log("microphone released: resume \(sent ? "sent" : "unavailable")")
+    }
+}
