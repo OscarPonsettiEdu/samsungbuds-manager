@@ -432,6 +432,17 @@ do {
     // Listening with one earbud is normal.
     policy = EarbudReminderPolicy()
     precondition(at(80, 90, 80, 0x13) == nil && at(120, 90, 80, 0x13) == nil)
+    // Closing the lid silences the earbud inside, as real Buds do. The other one is still out.
+    policy = EarbudReminderPolicy()
+    let closing = BudsStatus()
+    func after(_ minute: Double, _ placement: UInt8) -> EarbudReminderPolicy.Reminder? {
+        closing.updatePower(left: 90, right: 80, placement: placement, caseLevel: 60, flags: 0)
+        return policy.evaluate(closing, now: begin.addingTimeInterval(minute * 60))
+    }
+    precondition(after(0, 0x32) == nil && after(0.1, 0x42) == nil && after(0.2, 0x02) == nil && after(9, 0x02) == nil)
+    precondition(after(10, 0x02) == .leftOut(left: false) && after(30, 0x02) == nil)
+    // Worn again in the meantime: nothing to say.
+    precondition(after(31, 0x32) == nil && after(32, 0x02) == nil && after(35, 0x01) == nil && after(50, 0x01) == nil)
 }
 print("PASS · charged and left-out reminders come once and never while one earbud is worn")
 

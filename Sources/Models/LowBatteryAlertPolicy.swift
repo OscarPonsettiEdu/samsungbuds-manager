@@ -41,7 +41,8 @@ struct EarbudReminderPolicy {
             || status.isRightCharging && (1..<100).contains(status.batteryRight) { sawCharging = true }
         if !status.docked { sawCharging = false }
 
-        let left = status.placementLeft, right = status.placementRight
+        // Closing the lid silences the earbud inside; it is still there.
+        let left = status.placement(left: true), right = status.placement(left: false)
         if left == .notWearing && right.isInCase { track(left: true, now) }
         else if right == .notWearing && left.isInCase { track(left: false, now) }
         else { loose = nil }
