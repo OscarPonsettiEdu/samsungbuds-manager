@@ -22,6 +22,8 @@ struct BudsArt: View {
     /// Plays the earbuds leaving the case. Only for the moment they connect:
     /// reopening the panel is not a new connection.
     var opensCase = false
+    /// The scene to move from, when this replaces art already on screen.
+    var from: CaseScene?
     enum Side: String { case outer, inner, docked = "case", open, empty }
     @Environment(\.budsPresentation) private var presentation
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,7 +32,7 @@ struct BudsArt: View {
         let id = model == 0 ? 360 : model
         Group {
             if let scene {
-                LiveCase(model: id, side: side, scene: scene, start: reduceMotion || !opensCase ? nil : presentation)
+                LiveCase(model: id, side: side, scene: scene, from: reduceMotion ? nil : opensCase && isNew ? .closed : from)
                     .id(presentation)
             } else {
                 BudsPhoto(model: id, side: side)
@@ -39,6 +41,8 @@ struct BudsArt: View {
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: side)
         .accessibilityHidden(true)
     }
+
+    private var isNew: Bool { presentation.map { $0.timeIntervalSinceNow > -0.5 } ?? false }
 
     /// The light behind the art picks up the finish.
     static func glow(for model: Int) -> Color {
@@ -55,25 +59,23 @@ private struct LiveCase: View {
     let model: Int
     let side: BudsArt.Side
     let scene: CaseScene
-    let start: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var lid: Double
     @State private var left: Double
     @State private var right: Double
     @State private var settled: Bool
 
-    init(model: Int, side: BudsArt.Side, scene: CaseScene, start: Date?) {
+    init(model: Int, side: BudsArt.Side, scene: CaseScene, from: CaseScene?) {
         self.model = model
         self.side = side
         self.scene = scene
-        self.start = start
         // A new connection starts from the case. Anything else shows the
         // current scene at once.
-        let opening = start.map { $0.timeIntervalSinceNow > -0.5 } ?? false
-        _lid = State(initialValue: opening ? 0 : scene.lid)
-        _left = State(initialValue: opening ? 0 : scene.leftOut)
-        _right = State(initialValue: opening ? 0 : scene.rightOut)
-        _settled = State(initialValue: !opening)
+        let first = from ?? scene
+        _lid = State(initialValue: first.lid)
+        _left = State(initialValue: first.leftOut)
+        _right = State(initialValue: first.rightOut)
+        _settled = State(initialValue: first == scene)
     }
 
     var body: some View {

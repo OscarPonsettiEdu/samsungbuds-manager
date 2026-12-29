@@ -16,6 +16,7 @@ struct MenuPopoverView: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     /// Set while the panel is open.
     @Environment(\.budsPresentation) private var presentation
+    @State private var shown = ShownCase()
     private enum Page { case equalizer, sound, controls, motion, find }
     private var showsProgress: Bool { bluetooth.isConnecting || bluetooth.access == .checking || bluetooth.access == .awaiting }
     @Namespace private var modeSelection
@@ -140,11 +141,11 @@ struct MenuPopoverView: View {
                 .font(.callout.weight(.medium)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            let scene = status.scene(connected: true)
+            // Closed until the first status says where the earbuds are.
+            let scene = status.settings.hasStatus ? status.scene(connected: true) : .closed
             let canTurn = scene == .out && NSImage(named: "Buds-\(status.settings.modelID)-inner") != nil
             Button { showOuter.toggle() } label: {
-                BudsArt(model: bluetooth.artworkID, side: showOuter ? .outer : .inner, scene: scene)
-                    .id(status.settings.hasStatus) // the first status is not a movement
+                liveArt(showOuter ? .outer : .inner, scene, connected: true)
                     .frame(width: 110, height: 80)
                     .contentShape(Rectangle())
             }
@@ -474,9 +475,17 @@ struct MenuPopoverView: View {
         .padding(.vertical, 14)
     }
 
+    private func liveArt(_ side: BudsArt.Side, _ scene: CaseScene, connected: Bool) -> some View {
+        BudsArt(model: bluetooth.artworkID, side: side, scene: scene,
+                from: shown.start(for: scene, connected: connected, panel: presentation))
+            .onChange(of: scene, initial: true) { _, next in shown.show(next, connected: connected, panel: presentation) }
+            .onChange(of: presentation) { _, panel in shown.show(scene, connected: connected, panel: panel) }
+    }
+
     private var disconnected: some View {
         VStack(spacing: 12) {
-            BudsArt(model: bluetooth.artworkID, side: .inner, scene: status.scene(connected: false))
+            liveArt(.inner, shown.waiting(status.scene(connected: false), known: status.placementLeft != .unknown || status.placementRight != .unknown,
+                                          panel: presentation), connected: false)
                 .frame(width: 150, height: 110)
             Text(connectionCopy.title).font(.system(size: 19, weight: .bold, design: .rounded))
             if !showsProgress || bluetooth.access == .awaiting {
