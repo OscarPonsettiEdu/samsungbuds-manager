@@ -90,6 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         MicPause.shared.onMicrophone = { [weak self] in self?.bluetooth.microphoneChanged(active: $0) }
+        MicPause.shared.onHeld = { [weak self] in self?.bluetooth.callQualityHeld($0) }
         MicPause.shared.startIfEnabled()
         AppUpdates.shared.check()
         let updatesTimer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in
@@ -132,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func startObservingStatus() {
-        Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
+        let timer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.bluetooth.pollAutoConnect()
@@ -143,5 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 )
             }
         }
+        // Lets macOS wake the Mac once for several timers.
+        timer.tolerance = 0.5
     }
 }

@@ -184,3 +184,4 @@
 /* Pause audio while the Buds microphone is in use */
 "Pause audio while the Buds mic is on" = "Pausar o áudio com o microfone dos Buds ativo";
 "Resumes afterwards and keeps your noise control mode." = "Depois é retomado e mantém o seu modo de escuta.";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "Um app mantém os Buds em qualidade de chamada. Encerre-o para retomar a música.";

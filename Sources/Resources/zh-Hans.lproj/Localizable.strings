@@ -184,3 +184,4 @@
 /* Pause audio while the Buds microphone is in use */
 "Pause audio while the Buds mic is on" = "使用 Buds 麦克风时暂停音频";
 "Resumes afterwards and keeps your noise control mode." = "结束后恢复播放，并保持所选的聆听模式。";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "有 App 使 Buds 保持通话音质。退出该 App 即可恢复音乐。";

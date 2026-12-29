@@ -872,6 +872,17 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
     }
 
+    /// Explains why paused audio has not come back.
+    func callQualityHeld(_ held: Bool) {
+        let note = "An app is keeping the Buds in call quality. Quit it to get your music back."
+        if held {
+            feedback = note
+            DiagnosticsLog.shared.log("microphone released, but an app keeps the call profile")
+        } else if feedback == note {
+            feedback = nil
+        }
+    }
+
     private func noiseControlReported(_ mode: NoiseControlMode, source: String) {
         status.noiseControlMode = mode
         noiseHistory.report(mode, at: .now)

@@ -12,6 +12,8 @@ final class MicPause {
     @ObservationIgnored private var microphone: BudsMicrophone?
     /// Also called with false when the option itself changes.
     @ObservationIgnored var onMicrophone: (@MainActor (Bool) -> Void)?
+    /// True if an app keeps the Buds in call quality without recording.
+    @ObservationIgnored var onHeld: (@MainActor (Bool) -> Void)?
 
     func startIfEnabled() {
         guard enabled, microphone == nil else { return }
@@ -22,6 +24,9 @@ final class MicPause {
             let session = MicPauseSession()
             for await change in changes {
                 await session.handle(change)
+                if case .playback = change { continue }
+                await MicPause.shared.onHeld?(change == .held)
+                if change == .held { continue }
                 await MicPause.shared.onMicrophone?(change == .on)
             }
             await session.cancel()
@@ -49,14 +54,23 @@ actor MicPauseSession {
 
     private var policy = MicPausePolicy()
     private var task: Task<Void, Never>?
+    private var recording = false
+    private var listening = false
 
     func handle(_ change: BudsMicrophone.Change) {
-        if change == .disconnected {
+        switch change {
+        case .on: recording = true
+        case .off: recording = false
+        case .playback(let playing): listening = playing
+        case .held: return
+        case .disconnected:
             task?.cancel()
             policy = MicPausePolicy()
+            recording = false
             return
         }
-        switch policy.microphone(active: change == .on, at: .now) {
+        // Listening back to a recording keeps other audio paused, like the microphone.
+        switch policy.microphone(active: recording || listening, at: .now) {
         case .none: return
         case .inspect:
             task?.cancel()

@@ -52,6 +52,9 @@ struct MicPausePolicy {
 /// - an app starts recording: seen at once, but its end is not reported reliably;
 /// - the Buds input runs: seen up to 4 seconds late, but its end is seen at once.
 /// So either one can start a use, and only the input ends it.
+///
+/// Some apps, such as Voice Memos, keep the Buds in the call profile before and
+/// after recording. Use then lasts until the profile itself is back to music.
 struct MicUsage {
     /// macOS restores the music profile 2.3 to 2.6 seconds after recording ends.
     static let releaseDelay: Duration = .milliseconds(2600)
@@ -71,6 +74,9 @@ struct MicUsage {
     private static let repeats: Duration = .milliseconds(500)
 
     private(set) var active = false
+    /// Recording is over, but an app keeps the Buds in the call profile.
+    private(set) var held = false
+    private var callProfile = false
     private var began: ContinuousClock.Instant?
     private var ended: ContinuousClock.Instant?
     private var inputRunning = false
@@ -84,6 +90,7 @@ struct MicUsage {
     /// read, a new recording has just been interrupted by the profile change.
     mutating func input(running: Bool, changed: Bool = false, at now: ContinuousClock.Instant) -> Check? {
         inputRunning = running
+        if running { held = false }
         // Another dictation can start before the last one is released.
         let restarted = ended.map { running || (changed && now - $0 > Self.repeats) } ?? false
         if restarted || (!active && (running || changed)) { return begin(at: now) }
@@ -94,9 +101,21 @@ struct MicUsage {
         return next(Self.releaseDelay)
     }
 
+    /// The profile in use, from the sample rate of the Buds output. Only a change
+    /// starts a use, so music started by hand in the call profile is left alone.
+    mutating func profile(call: Bool, at now: ContinuousClock.Instant) -> Check? {
+        let entered = call && !callProfile
+        callProfile = call
+        if entered && !active { return begin(at: now) }
+        if !call && held { release() }
+        return nil
+    }
+
     /// The Buds are gone.
     mutating func reset() {
         active = false
+        held = false
+        callProfile = false
         ended = nil
         inputRunning = false
         latest += 1
@@ -104,21 +123,62 @@ struct MicUsage {
 
     private mutating func begin(at now: ContinuousClock.Instant) -> Check {
         active = true
+        held = false
         began = now
         ended = nil
         return next(Self.confirmDelay)
     }
 
-    /// Must not depend on a new Core Audio reading. Those block until about four
-    /// seconds after a recording ends, long after the music profile is back.
-    mutating func check(_ check: Check) {
+    /// `call` is the profile read just now, or nil if Core Audio did not answer in
+    /// time. The answer then arrives late, through `profile`. After a recording, go
+    /// ahead. Before one, wait: a slow answer means that the profile is changing.
+    mutating func check(_ check: Check, call: Bool?) {
         guard active, check.id == latest, !inputRunning else { return }
+        callProfile = call ?? false
+        if callProfile || (call == nil && ended == nil) { held = true } else { release() }
+    }
+
+    private mutating func release() {
         active = false
+        held = false
         ended = nil
     }
 
     private mutating func next(_ delay: Duration) -> Check {
         latest += 1
         return Check(id: latest, delay: delay)
+    }
+}
+
+/// Listening back to a recording, for example in Voice Memos. The app that used the
+/// microphone starts playing, so other audio should not resume on top of it.
+struct RecorderPlayback {
+    /// macOS interrupts playback for up to two seconds as it changes profile.
+    private static let quiet: Duration = .seconds(3)
+    /// After this long, playback in that app has little to do with the recording.
+    private static let relevance: Duration = .seconds(60)
+
+    private(set) var playing = false
+    /// Apps that recorded. False for those that already had audio output open, as
+    /// some keep it open all the time without playing anything.
+    private var apps: [UInt32: Bool] = [:]
+    private var lastUse: ContinuousClock.Instant?
+    private var lastSound: ContinuousClock.Instant?
+
+    /// The apps whose audio output is worth following.
+    var watched: [UInt32] { Array(apps.keys) }
+
+    mutating func recording(_ app: UInt32, outputOpen: Bool, at now: ContinuousClock.Instant) {
+        if apps[app] == nil { apps[app] = !outputOpen }
+        lastUse = now
+    }
+
+    mutating func update(outputOpen: Set<UInt32>, microphoneActive: Bool, at now: ContinuousClock.Instant) {
+        for app in apps.keys where !outputOpen.contains(app) { apps[app] = true }
+        let sounding = outputOpen.contains { apps[$0] == true }
+        if sounding { lastSound = now }
+        if sounding || microphoneActive { lastUse = now }
+        playing = lastSound.map { now - $0 < Self.quiet } ?? false
+        if let lastUse, now - lastUse > Self.relevance { self = RecorderPlayback() }
     }
 }
