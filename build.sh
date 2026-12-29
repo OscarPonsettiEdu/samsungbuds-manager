@@ -12,7 +12,7 @@ SDK_PATH=$(xcrun --show-sdk-path)
 echo "Building $APP_NAME..."
 
 swiftc -parse-as-library \
-  -module-cache-path "$PWD/.build/cache" -j 4 -O \
+  -module-cache-path "$PWD/.build/cache" -j 4 -O -whole-module-optimization \
   -target arm64-apple-macosx14.0 \
   -sdk "$SDK_PATH" \
   -framework IOBluetooth \

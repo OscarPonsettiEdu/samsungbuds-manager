@@ -17,6 +17,8 @@ struct Control {
     var role: String { read("accessibilityRole") as? String ?? "" }
     var label: String { read("accessibilityLabel") as? String ?? "" }
     var value: String { read("accessibilityValue").map { "\($0)" } ?? "" }
+    /// Where a plain element, such as a battery cell, keeps its spoken value.
+    var spoken: String { [read("accessibilityValue"), read("accessibilityValueDescription")].compactMap { $0 }.map { "\($0)" }.joined(separator: " ") }
     var enabled: Bool { node.value(forKey: "accessibilityEnabled") as? Bool ?? true }
     var children: [Control] { (read("accessibilityChildren") as? [NSObject] ?? []).map { Control(node: $0) } }
     var all: [Control] { children.flatMap { [$0] + $0.all } }

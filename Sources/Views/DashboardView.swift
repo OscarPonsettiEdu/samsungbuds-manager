@@ -6,7 +6,8 @@ struct DashboardView: View {
     enum Page { case sound, controls, battery, general, phone, about, shortcuts }
     @State var page: Page?
     var onBack: () -> Void = {}
-    @State private var launchAtLogin = LaunchAtLogin.isEnabled
+    // Read when needed: asking macOS takes about 10 ms, and this view is made often.
+    @State private var launchAtLogin = false
     @State private var batteryAlerts = LowBatteryAlerts.shared
     @State private var micPause = MicPause.shared
     // Keep the gated watcher hidden until the current signing status is known.
@@ -43,7 +44,10 @@ struct DashboardView: View {
                             pageRow("Battery", icon: "battery.75percent", color: .green, value: bluetooth.timeLeft) { page = .battery }
                         }
                         settingsGroup("MyBuds") {
-                            pageRow("General", icon: "gearshape.fill", color: .gray) { page = .general }
+                            pageRow("General", icon: "gearshape.fill", color: .gray) {
+                            launchAtLogin = LaunchAtLogin.isEnabled
+                            page = .general
+                        }
                         }
                     }
                     .padding(.horizontal, 5).padding(.vertical, 4)
@@ -122,7 +126,10 @@ struct DashboardView: View {
                 }.buttonStyle(GlassRowButtonStyle())
             }.padding(6).groupedSettings()
         }
-        .onAppear { connectionLaunch = ConnectionAutoLaunch.status }
+        .onAppear {
+            connectionLaunch = ConnectionAutoLaunch.status
+            launchAtLogin = LaunchAtLogin.isEnabled
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             connectionLaunch = ConnectionAutoLaunch.status
         }

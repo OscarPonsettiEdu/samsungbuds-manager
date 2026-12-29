@@ -17,8 +17,10 @@ struct BatteryHealthView: View {
                          note: place(status.placementLeft))
                     ring("Right", level: status.displayedLevel(left: false), charging: status.isRightCharging,
                          note: place(status.placementRight))
-                    ring("Case", level: (status.displayedCaseLevel, status.caseLive), charging: status.caseCharging,
-                         note: status.caseLabel)
+                    TimelineView(.everyMinute) { _ in
+                        ring("Case", level: (status.displayedCaseLevel, status.caseLive), charging: status.caseCharging,
+                             note: status.caseLabel)
+                    }
                 }.padding(.vertical, 6)
                 if let time = bluetooth.timeLeft {
                     Text(time).font(.callout.weight(.medium)).frame(maxWidth: .infinity).padding(.bottom, 4)

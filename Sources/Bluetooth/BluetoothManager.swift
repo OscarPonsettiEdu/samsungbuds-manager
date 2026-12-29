@@ -622,7 +622,11 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         isConnected = true
     }
 
-    /// Polled (~every 2s) by the app: connects to an already-connected paired
+    /// Whether the app has anything to look at every two seconds: earbuds to
+    /// connect to, or the app in front when some apps have their own preset.
+    var needsPolling: Bool { !isConnected || !bluetoothReady || (extraFeatures && !appPresets.isEmpty) }
+
+    /// Polled (~every 2s) while disconnected: connects to an already-connected paired
     /// Galaxy Buds. More reliable than IOBluetooth connect notifications, which
     /// don't fire dependably on all macOS versions.
     func pollAutoConnect() {
@@ -640,7 +644,6 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
                     : "channel still open")
             return
         }
-        notePollSkip(nil)
         // Core Audio can confirm an active pair when isConnected() is stale.
         if let last = lastAutoAttempt, Date().timeIntervalSince(last) < autoConnectCooldown {
             return
@@ -655,6 +658,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             return
         }
 
+        notePollSkip(nil)
         lastAutoAttempt = Date()
         autoConnectShouldNotify = true
         guard let model = BudsModel.detect(from: device.name ?? ""), model.isSupported else { return }
@@ -804,7 +808,6 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
 
     func refreshFocus(ending: Bool = false) {
-        // Don't switch presets in the middle of an A or B comparison.
         guard canControl, rfcommChannel != nil else { return }
         let front = ending || !extraFeatures || appPresets.isEmpty ? nil : NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         guard let preset = focusEQ.change(to: front, rules: appPresets, current: status.equalizerPreset) else { return }
@@ -1242,7 +1245,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         // This belongs to the open session, not to any particular window.
         batteryRefreshTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
-                do { try await Task.sleep(for: BatteryRefreshSchedule.tick) }
+                do { try await Task.sleep(for: BatteryRefreshSchedule.tick, tolerance: .seconds(3)) }
                 catch { return }
                 guard !Task.isCancelled, let self, self.isConnected,
                       self.rfcommChannel != nil else { return }
@@ -1268,11 +1271,13 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
     }
 
-    private var estimate = BatteryEstimate()
+    @ObservationIgnored private var estimate = BatteryEstimate()
+    /// Kept apart, so views redraw only when the text itself changes.
+    private var estimateLabel: String?
     /// "About 3 h left", once there is enough to go on.
     var timeLeft: String? {
         guard isConnected, status.isLeftWearing || status.isRightWearing else { return nil }
-        return demoTimeLeft ?? estimate.label
+        return demoTimeLeft ?? estimateLabel
     }
     @ObservationIgnored var demoTimeLeft: String?
 
@@ -1285,6 +1290,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         LastCase.remember(status)
         estimate.record(left: status.batteryLeft, right: status.batteryRight,
                         wornLeft: status.isLeftWearing, wornRight: status.isRightWearing)
+        estimateLabel = estimate.label
         onPowerStatus?(status)
         guard status.docked, !wasDocked else { return }
         caseFollowUp?.cancel()

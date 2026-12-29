@@ -10,8 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// holding the single RFCOMM channel (for example, as a stale login item).
     private static let legacyBundleIdentifiers = ["com.nivorbit.budsapp", "com.nivorbit.galaxybuds"]
 
-    private var statusBarController: StatusBarController?
-    private let bluetooth = BluetoothManager()
+    var statusBarController: StatusBarController?
+    let bluetooth = BluetoothManager()
 
     func applicationWillTerminate(_ notification: Notification) { bluetooth.endSession() }
 
@@ -132,19 +132,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.mainMenu = mainMenu
     }
 
-    private func startObservingStatus() {
+    private(set) var pollTimer: Timer?
+
+    /// Updates the menu bar as soon as something it shows changes, and keeps the
+    /// two-second timer only for as long as there is something to look for.
+    func startObservingStatus() {
+        withObservationTracking {
+            let status = bluetooth.status
+            // Everything the item can show, whichever battery style is selected.
+            _ = (bluetooth.isConnected, bluetooth.needsPolling)
+            _ = (status.batteryLeft, status.batteryRight, status.batteryCase)
+            _ = (status.isLeftCharging, status.isRightCharging, status.caseCharging)
+            _ = (status.noiseControlMode, status.equalizerPreset)
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.startObservingStatus() }
+        }
+        updateIcon()
+        guard bluetooth.needsPolling else {
+            pollTimer?.invalidate()
+            pollTimer = nil
+            return
+        }
+        guard pollTimer == nil else { return }
         let timer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.bluetooth.pollAutoConnect()
                 self.bluetooth.refreshFocus()
-                self.statusBarController?.updateIcon(
-                    connected: self.bluetooth.isConnected,
-                    status: self.bluetooth.status
-                )
+                self.updateIcon()
             }
         }
         // Lets macOS wake the Mac once for several timers.
         timer.tolerance = 0.5
+        pollTimer = timer
+    }
+
+    private func updateIcon() {
+        statusBarController?.updateIcon(connected: bluetooth.isConnected, status: bluetooth.status)
     }
 }

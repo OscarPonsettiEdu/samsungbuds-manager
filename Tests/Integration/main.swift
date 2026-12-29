@@ -255,6 +255,61 @@ let flat = [Int](repeating: 0, count: 9)
     print("PASS · hiding the menu bar icon while disconnected")
 }
 
+/// What the app may skip, and what it must not.
+@MainActor func quietWork() async {
+    let (app, buds) = setUp()
+    final class Count: @unchecked Sendable { var value = 0 }
+    let redraws = Count()
+    func watch() {
+        withObservationTracking { _ = (app.status.settings, app.timeLeft, app.status.batteryLeft, app.status.caseLabel) } onChange: { redraws.value += 1 }
+    }
+    watch(); buds.sendStatus(); check(redraws.value == 0, "the same status again redraws nothing")
+    buds.levels.left = 79; buds.sendStatus(); check(redraws.value == 1, "a new level does")
+
+    // The age of the case reading is right each time the panel opens.
+    app.status.restoreCaseReading(percent: 60, date: Date().addingTimeInterval(-57))
+    let opening = Opening()
+    let panel = await Screen(OpeningView(app: app, opening: opening))
+    func age() -> Bool { panel.controls.contains { $0.spoken.contains(String(localized: "\(1) min ago")) } }
+    check(panel.find("Case")?.spoken.contains("60%") == true && !age(), "less than a minute old")
+    await pause(3.2)
+    opening.at = .now; await pause(0.3)
+    check(age(), "a minute old by the time the panel opens: \(panel.controls.map { $0.label + " " + $0.spoken })")
+    panel.close()
+
+    // The menu bar follows the earbuds without the two-second timer.
+    clean()
+    UserDefaults.standard.set("lowest", forKey: "menuBarDisplay")
+    let delegate = AppDelegate(), pair = FakeBuds()
+    delegate.bluetooth.bluetoothReady = true
+    delegate.statusBarController = StatusBarController(bluetooth: delegate.bluetooth)
+    delegate.startObservingStatus()
+    func title() -> String { delegate.statusBarController?.statusItem?.button?.title ?? "" }
+    check(delegate.pollTimer != nil && title().isEmpty, "looks for earbuds while disconnected")
+    pair.connect(delegate.bluetooth); await pause(0.1)
+    check(delegate.pollTimer == nil, "and stops once they are connected")
+    check(title().contains("78%"), "the menu bar shows the lower earbud: \(title())")
+    pair.levels.right = 41; pair.sendStatus(); await pause(0.1)
+    check(title().contains("41%"), "and follows it at once: \(title())")
+    pair.change(mode: 2); await pause(0.1)
+    check(delegate.statusBarController?.statusItem?.button?.toolTip?.contains(NoiseControlMode.ambient.displayName) == true, "the tooltip follows the mode")
+    delegate.bluetooth.setExtraFeatures(true)
+    delegate.bluetooth.assignPreset(.bassBoost, to: "com.apple.finder"); await pause(0.1)
+    check(delegate.pollTimer != nil, "apps with their own preset need the timer")
+    delegate.bluetooth.assignPreset(nil, to: "com.apple.finder"); await pause(0.1)
+    check(delegate.pollTimer == nil, "and no longer without them")
+    pair.disconnect(); await pause(0.1)
+    check(delegate.pollTimer != nil && title().isEmpty, "a lost link starts looking again")
+    pair.connect(delegate.bluetooth); await pause(0.1)
+    check(delegate.pollTimer == nil && title().contains("41%"), "and a new one stops it")
+    print("PASS · no work for unchanged status, menu bar without polling")
+}
+@Observable @MainActor final class Opening { var at: Date? }
+struct OpeningView: View {
+    let app: BluetoothManager, opening: Opening
+    var body: some View { MenuPopoverView(bluetooth: app, welcome: Welcome(defaults: nil)) {}.environment(\.budsPresentation, opening.at) }
+}
+
 let application = NSApplication.shared
 application.setActivationPolicy(.accessory)
 Task { @MainActor in
@@ -262,7 +317,7 @@ Task { @MainActor in
     // test.sh runs the parts side by side, each under its own name and preferences.
     let parts: [String: @MainActor () async -> Void] = [
         "eq": { await customEqualizer(); await microphone() },
-        "rest": { await caseAndPlacement(); await findAndFit(); firstLaunch(); await menuBarIcon() },
+        "rest": { await caseAndPlacement(); await findAndFit(); firstLaunch(); await menuBarIcon(); await quietWork() },
         "panel": { await quickPanel(); await rightClickMenu() },
         "mouse": { await clickAreas() },
         "settings": { await settingsPages() },

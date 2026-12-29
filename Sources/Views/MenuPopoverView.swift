@@ -14,6 +14,8 @@ struct MenuPopoverView: View {
     @State private var refreshFeedback: RefreshFeedback = .ready
     @Environment(\.colorScheme) var scheme
     @Environment(\.accessibilityReduceMotion) var reduceMotion
+    /// Set while the panel is open.
+    @Environment(\.budsPresentation) private var presentation
     private enum Page { case equalizer, sound, controls, motion, find }
     private var showsProgress: Bool { bluetooth.isConnecting || bluetooth.access == .checking || bluetooth.access == .awaiting }
     @Namespace private var modeSelection
@@ -173,12 +175,17 @@ struct MenuPopoverView: View {
             batteryCell("Right", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
                         state: placement(status.placementRight), historical: !status.displayedLevel(left: false).live)
             Divider()
-            batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
-                        state: status.caseLabel, historical: !status.caseLive)
-                .help(status.caseHint)
+            // "5 min ago" has to move on by itself, but only while someone can see it.
+            if presentation == nil { caseCell } else { TimelineView(.everyMinute) { _ in caseCell } }
         }.fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 14).padding(.vertical, 13)
         .background(surface, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+
+    private var caseCell: some View {
+        batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
+                    state: status.caseLabel, historical: !status.caseLive)
+            .help(status.caseHint)
     }
 
     private var refreshButton: some View {
