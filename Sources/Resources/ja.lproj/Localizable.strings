@@ -264,6 +264,7 @@
 "Requested" = "リクエスト済み";
 "Requires macOS 26 Tahoe or later." = "macOS 26 Tahoe以降が必要です。";
 "Reset to flat" = "フラットに戻す";
+"Restore my custom EQ" = "カスタムEQを復元";
 "Retry Mac setup" = "Macの設定を再試行";
 "Right" = "右";
 "Right battery" = "右のバッテリー";
@@ -277,6 +278,7 @@
 "Search for Bluetooth in the action library. Choose **Bluetooth** under **Automation**, not Set Bluetooth." = "アクションライブラリでBluetoothを検索します。「Bluetoothを設定」ではなく、**オートメーション**の**Bluetooth**を選びます。";
 "Select only your paired Galaxy Buds and set the trigger to **Connected**. Expand the trigger and leave **Enabled** on and **Confirm Before Run** off. Close the editor." = "ペアリング済みのGalaxy Budsだけを選び、トリガーを**接続時**にします。展開して**有効**をオン、**実行前に確認**をオフにし、エディタを閉じます。";
 "Select your Buds as the Mac sound output." = "Macのサウンド出力でBudsを選んでください。";
+"Sends your curve again if the Buds lose it. This can also replace a flat curve set on a phone." = "Budsがカーブを失った場合に再送信します。スマートフォンで設定したフラットなカーブも置き換えることがあります。";
 "Set it up once in Shortcuts by choosing your own paired earbuds. MyBuds does not create or turn on the automation for you." = "ショートカットで自分のイヤホンを選び、一度だけ設定します。MyBudsがオートメーションを作成したり有効にしたりすることはありません。";
 "Set up" = "設定する";
 "Set up in Shortcuts" = "ショートカットで設定";

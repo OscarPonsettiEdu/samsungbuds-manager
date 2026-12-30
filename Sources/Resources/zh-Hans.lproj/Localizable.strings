@@ -264,6 +264,7 @@
 "Requested" = "已请求";
 "Requires macOS 26 Tahoe or later." = "需要 macOS 26 Tahoe 或更高版本。";
 "Reset to flat" = "重置为平坦";
+"Restore my custom EQ" = "恢复我的自定义均衡器";
 "Retry Mac setup" = "重试 Mac 设置";
 "Right" = "右";
 "Right battery" = "右耳电量";
@@ -277,6 +278,7 @@
 "Search for Bluetooth in the action library. Choose **Bluetooth** under **Automation**, not Set Bluetooth." = "在操作资源库中搜索“蓝牙”。选择**自动化**下的**蓝牙**，而不是“设定蓝牙”。";
 "Select only your paired Galaxy Buds and set the trigger to **Connected**. Expand the trigger and leave **Enabled** on and **Confirm Before Run** off. Close the editor." = "仅选择你已配对的 Galaxy Buds，并将触发条件设为**已连接**。展开后保持**已启用**打开、**运行前确认**关闭，然后关闭编辑器。";
 "Select your Buds as the Mac sound output." = "请将 Buds 选为 Mac 的声音输出。";
+"Sends your curve again if the Buds lose it. This can also replace a flat curve set on a phone." = "当 Buds 丢失曲线时重新发送。这也可能替换在手机上设置的平坦曲线。";
 "Set it up once in Shortcuts by choosing your own paired earbuds. MyBuds does not create or turn on the automation for you." = "在“快捷指令”中选择你自己的耳机，设置一次即可。MyBuds 不会替你创建或打开自动化。";
 "Set up" = "设置";
 "Set up in Shortcuts" = "在“快捷指令”中设置";

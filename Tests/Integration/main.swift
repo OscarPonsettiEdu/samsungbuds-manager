@@ -4,7 +4,7 @@ import SwiftUI
 // Runs the real app code against simulated earbuds. No Bluetooth, no hardware.
 // The process has its own preferences, cleared at the start and at the end.
 
-/// Behaves like Buds4 Pro as far as the app can tell.
+/// Behaves like Buds4 Pro as far as the app can tell, including their bad habits.
 @MainActor
 final class FakeBuds {
     var modelID = 359
@@ -16,6 +16,10 @@ final class FakeBuds {
     var levels: (left: UInt8, right: UInt8, box: UInt8) = (80, 78, 60)
     /// Lost link: nothing arrives.
     var unreachable = false
+    /// Buds4 Pro can forget the custom table when the noise mode changes.
+    var dropsTable = false
+    /// Or answer with an empty table while playing the right one.
+    var reportsFlat = false
     private(set) var sent: [SppMessage] = []
     private weak var app: BluetoothManager?
 
@@ -46,7 +50,8 @@ final class FakeBuds {
         case .noiseControls: change(mode: p[0], echo: false)
         case .customEqualizeRecv:
             let bass: [Int] = [5, 5, 4, 1, 0, 0, 0, 0, 0]
-            reply(.customEqualizeRecv, [2, 9] + (bass + table).map { UInt8(bitPattern: Int8($0)) })
+            let custom = reportsFlat ? [Int](repeating: 0, count: 9) : table
+            reply(.customEqualizeRecv, [2, 9] + (bass + custom).map { UInt8(bitPattern: Int8($0)) })
         case .setSeamlessConnection: seamless = p[0]
         case .extendedStatusUpdated: sendStatus()
         default: break
@@ -69,6 +74,7 @@ final class FakeBuds {
     /// Someone pinched an earbud.
     func change(mode: UInt8, echo: Bool = true) {
         self.mode = mode
+        if dropsTable { table = [Int](repeating: 0, count: 9) }
         if echo { reply(.noiseControlsUpdate, [mode]) }
     }
 
@@ -130,6 +136,65 @@ let flat = [Int](repeating: 0, count: 9)
     buds.disconnect(); buds.connect(app)
     check(app.status.customEqualizerBands == mine, "and is back after a reconnection")
     print("PASS · live packets, presets and the custom curve")
+}
+
+@MainActor func customEqualizer() async {
+    let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
+    do { // Off unless asked for.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        check(!app.restoresCustomEqualizer, "recovery starts off")
+        buds.table = flat // chosen on the phone
+        app.requestPresetCurves()
+        buds.change(mode: 2)
+        await pause(1.1)
+        check(buds.count(.customEqualize) == 0 && buds.table == flat, "a flat curve set on the phone is left alone")
+        check(app.status.customEqualizerBands == flat && savedCurve() == mine, "and shown, without losing the saved one")
+        app.setRestoresCustomEqualizer(true)
+        await pause(1.1)
+        check(buds.table == mine, "switching recovery on brings the saved curve back")
+        check(BluetoothManager().restoresCustomEqualizer, "and the choice is remembered")
+    }
+    do {
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        app.setRestoresCustomEqualizer(true)
+        await pause(1.1)
+        buds.dropsTable = true
+        app.setNoiseControl(.ambient)
+        buds.change(mode: 2)
+        check(buds.table == flat, "the simulated earbuds forgot the curve")
+        await pause(1.1)
+        check(buds.table == mine && buds.preset == 7, "the curve is back after a mode change")
+        buds.dropsTable = false
+        buds.disconnect()
+        buds.table = flat // forgotten while powered off
+        buds.connect(app)
+        await pause(1.1)
+        check(buds.table == mine, "the curve is back after a reconnection")
+    }
+    do { // Earbuds that always answer flat.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        buds.reportsFlat = true
+        app.setRestoresCustomEqualizer(true)
+        for _ in 0..<6 { app.requestPresetCurves() }
+        check(buds.count(.customEqualize) <= 2, "no endless resending")
+        check(app.status.customEqualizerBands == mine && savedCurve() == mine, "a false flat answer never empties the EQ on screen")
+    }
+    do { // Changed on the phone.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        let phone = [0, 0, 1, 2, 3, 2, 1, 0, 0]
+        app.setRestoresCustomEqualizer(true)
+        buds.table = phone
+        app.requestPresetCurves()
+        check(savedCurve() == phone && buds.count(.customEqualize) == 0, "a curve set on the phone wins")
+    }
+    do { // Presets aren't touched.
+        let (app, buds) = setUp(saved: mine, preset: 3)
+        app.setRestoresCustomEqualizer(true)
+        buds.change(mode: 2)
+        await pause(1.1)
+        check(buds.preset == 3 && buds.count(.customEqualize) == 0 && app.status.equalizerPreset == .dynamic, "other presets are left alone")
+    }
+    print("PASS · custom EQ survives mode changes, power off and false flat answers")
 }
 
 @MainActor func caseAndPlacement() async {
@@ -205,6 +270,7 @@ Task { @MainActor in
     // test.sh runs the parts side by side, each under its own name and preferences.
     let parts: [String: @MainActor () async -> Void] = [
         "panel": { await packets(); await quickPanel() },
+        "eq": { await customEqualizer() },
         "case": { await caseAndPlacement(); await caseAge() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }
