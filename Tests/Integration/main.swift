@@ -257,6 +257,86 @@ let flat = [Int](repeating: 0, count: 9)
     panel.close()
     print("PASS · the age of the case reading is current when the panel opens")
 }
+@MainActor func microphone() async {
+    let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
+    let (app, buds) = setUp(saved: mine, preset: 7)
+    app.setRestoresCustomEqualizer(true)
+    await pause(1.1)
+    buds.dropsTable = true
+    app.microphoneChanged(active: true)
+    buds.change(mode: 2) // opening the microphone switches to ambient
+    check(buds.mode == 1, "the mode is put back during dictation")
+    app.microphoneChanged(active: false)
+    await pause(1.2)
+    check(buds.table == mine && buds.preset == 7, "dictation doesn't cost the custom EQ")
+    print("PASS · dictation keeps the listening mode and the custom EQ")
+}
+
+/// Stands in for Spotify or Music.
+final class FakePlayer: @unchecked Sendable {
+    private let lock = NSLock()
+    private var state = true
+    /// How long the player takes to answer.
+    var delay: Duration = .zero
+    var playing: Bool { get { lock.withLock { state } } set { lock.withLock { state = newValue } } }
+    var session: MicPauseSession {
+        MicPauseSession(current: { try? await Task.sleep(for: self.delay); return .init(app: "music#1", playing: self.playing) },
+                        send: { self.playing = $0 == .play; return true })
+    }
+}
+
+@MainActor func pausedMusic() async {
+    let player = FakePlayer()
+    var session = player.session
+    await session.handle(.on); await pause(0.2)
+    check(!player.playing, "music pauses for the microphone")
+    await session.finish()
+    check(player.playing, "switching the option off during a recording gives the music back")
+    session = player.session
+    await session.handle(.on); await pause(0.2); await session.handle(.off); await pause(0.2)
+    check(player.playing, "so does the end of the recording")
+    player.playing = false // paused by hand
+    await session.finish()
+    check(!player.playing, "music paused by hand stays paused")
+    session = player.session
+    await session.handle(.on); await pause(0.2); await session.finish()
+    check(!player.playing, "even when a recording was on")
+    // Quitting. The main thread is blocked meanwhile, like in the real app.
+    func quit(_ session: MicPauseSession, _ delegate: AppDelegate? = nil) {
+        let app = delegate ?? AppDelegate()
+        MicPause.shared.session = session
+        app.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        MicPause.shared.session = nil
+    }
+    player.playing = true; player.delay = .milliseconds(150)
+    session = player.session
+    await session.handle(.on); await pause(0.3)
+    check(!player.playing, "paused again")
+    quit(session); check(player.playing, "quitting during a recording gives the music back")
+    session = player.session
+    await session.handle(.on); await pause(0.3); await session.handle(.off)
+    check(!player.playing, "the recording has just ended")
+    quit(session); check(player.playing, "quitting while the music is coming back doesn't lose it")
+    session = player.session
+    await session.handle(.on); await pause(0.3); await session.handle(.disconnected)
+    quit(session); check(!player.playing, "music stays paused once the Buds are gone")
+    player.delay = .seconds(30)
+    session = player.session
+    await session.handle(.on)
+    let start = Date()
+    quit(session); check(Date().timeIntervalSince(start) < 4, "a player that doesn't answer can't hold up quitting")
+
+    let delegate = AppDelegate(), buds = FakeBuds()
+    buds.connect(delegate.bluetooth)
+    delegate.bluetooth.setDetectConversations(true); await pause(0.1)
+    delegate.bluetooth.microphoneChanged(active: true); await pause(0.1)
+    check(buds.payloads(.setDetectConversations).last == [0], "voice detect is suspended during a recording")
+    quit(player.session, delegate)
+    check(buds.payloads(.setDetectConversations).last == [1], "and back on when MyBuds quits")
+    buds.unreachable = true
+    print("PASS · paused music comes back when the option is switched off or MyBuds quits")
+}
+
 @Observable @MainActor final class Opening { var at: Date? }
 struct OpeningView: View {
     let app: BluetoothManager, opening: Opening
@@ -271,6 +351,7 @@ Task { @MainActor in
     let parts: [String: @MainActor () async -> Void] = [
         "panel": { await packets(); await quickPanel() },
         "eq": { await customEqualizer() },
+        "mic": { await microphone(); await pausedMusic() },
         "case": { await caseAndPlacement(); await caseAge() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }

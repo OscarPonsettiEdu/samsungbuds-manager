@@ -94,7 +94,7 @@ For repeat builds, pass an existing, consistent Apple code-signing identity. Set
 
 ## Extra features
 
-The quick panel shows battery levels, where each earbud is, noise control, strength and EQ. After enough listening, it also shows about how many hours are left. Open **All Settings** for playback gestures, battery details, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar and battery alert options.
+The quick panel shows battery levels, where each earbud is, noise control, strength and EQ. After enough listening, it also shows about how many hours are left. Open **All Settings** for playback gestures, battery details, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar, battery alert and microphone pause options.
 
 Turn on **All Settings → Extra features** for quick shortcuts, app-specific EQ, motion, experimental gaming and head gestures, advanced sound and call controls, and **About → Copy diagnostics**. [See the switch](Docs/MyBuds-Extras.png).
 
@@ -115,6 +115,7 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
 | Motion | Start a local 60-second preview of relative rotation, recenter or stop. Leaving the page stops the stream. No motion history is saved. |
 | Battery alerts | Optional macOS notifications, off by default: 15% or less on a fresh, noncharging reading, earbuds fully charged, or one earbud out of the case and not worn for ten minutes. Each comes once. Enable in **All Settings → Mac preferences**. No alerts for last-reported case levels. |
+| Pause for microphone | Bluetooth lowers audio to call quality while the Buds microphone is on. Enable **Pause audio while the Buds mic is on** in **All Settings → Mac preferences** to pause the current player during dictation and calls, then resume it. Quitting MyBuds during a recording resumes it too. Expect about five seconds, most of it macOS returning the Buds to music quality. Apps such as Voice Memos can keep the Buds in call quality while they are open; your music then stays paused until you quit them. Music also stays paused while you listen back to a recording in the app that made it. Playback that you paused or restarted yourself is left alone. Your noise control mode is kept too, although the Buds briefly switch to ambient when the microphone opens: voice detect is suspended during each recording, and ambient sound during calls stays off, including for calls on a phone, until you turn this option off. Only the app macOS shows as Now Playing can be paused, so game sounds and a second player may continue. Uses a private macOS framework that a system update could change. |
 | Utilities | Local finder, fit test and firmware version. Remove both earbuds before using the finder. Its sound stops on exit or after 15 seconds. |
 
 ## Mac and Galaxy phone
@@ -146,7 +147,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
-- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
+- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts, the battery details and resuming paused music when MyBuds quits are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.

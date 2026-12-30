@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "Ambient sound during calls";
 "Ambient volume" = "Ambient volume";
 "An alternative to Shortcuts" = "An alternative to Shortcuts";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "An app is keeping the Buds in call quality. Quit it to get your music back.";
 "ANC" = "ANC";
 "ANC strength" = "ANC strength";
 "Answer or end calls" = "Answer or end calls";
@@ -231,6 +232,7 @@
 "Opens the panel" = "Opens the panel";
 "Out of ear" = "Out of ear";
 "Pair your Buds in Bluetooth settings first." = "Pair your Buds in Bluetooth settings first.";
+"Pause audio while the Buds mic is on" = "Pause audio while the Buds mic is on";
 "Pause when an earbud is removed" = "Pause when an earbud is removed";
 "Pinch and hold" = "Pinch and hold";
 "Pinch to play or pause" = "Pinch to play or pause";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "Requires macOS 26 Tahoe or later.";
 "Reset to flat" = "Reset to flat";
 "Restore my custom EQ" = "Restore my custom EQ";
+"Resumes afterwards and keeps your noise control mode." = "Resumes afterwards and keeps your noise control mode.";
 "Retry Mac setup" = "Retry Mac setup";
 "Right" = "Right";
 "Right battery" = "Right battery";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "Sound & ANC";
 "Sound profile" = "Sound profile";
 "Start preview" = "Start preview";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "Stays off while “Pause audio while the Buds mic is on” is enabled.";
 "Stereo balance" = "Stereo balance";
 "Stop" = "Stop";
 "Swipe to adjust volume" = "Swipe to adjust volume";

@@ -203,9 +203,16 @@ final class Screen {
     await open("Mac & Galaxy phone", expects: "Keep both connected"); await goBack(to: "Mac preferences")
 
     await open("Mac preferences", expects: "Hide icon while disconnected")
-    let hides = MenuBarPreferences.hidesWhenDisconnected
+    let mic = MicPause.shared.enabled, hides = MenuBarPreferences.hidesWhenDisconnected
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected != hides, "hide icon is stored")
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected == hides, "and undone")
+    await s.act("Pause audio while the Buds mic is on"); check(MicPause.shared.enabled != mic, "microphone pause switches")
+    if !mic {
+        let sound = await Screen(SoundAncView(bluetooth: app) {})
+        check(sound.find("Ambient sound during calls")?.enabled == false, "it holds ambient sound during calls off, and shows it")
+        sound.close()
+    }
+    await s.act("Pause audio while the Buds mic is on"); check(MicPause.shared.enabled == mic, "and back")
     check(s.find("Battery alerts")?.enabled == true && s.find("Launch at login")?.enabled == true, "alerts and launch at login are offered")
     await open("Open on connection", expects: "Open Shortcuts"); await goBack(to: "Launch at login")
     await goBack(to: "About")

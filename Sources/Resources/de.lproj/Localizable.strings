@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "Umgebungston bei Anrufen";
 "Ambient volume" = "Umgebungslautstärke";
 "An alternative to Shortcuts" = "Eine Alternative zu Kurzbefehlen";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "Eine App hält die Buds in Anrufqualität. Beende sie, damit die Musik weiterläuft.";
 "ANC" = "ANC";
 "ANC strength" = "ANC-Stärke";
 "Answer or end calls" = "Anrufe annehmen oder beenden";
@@ -231,6 +232,7 @@
 "Opens the panel" = "Öffnet das Menü";
 "Out of ear" = "Nicht im Ohr";
 "Pair your Buds in Bluetooth settings first." = "Kopple deine Buds zuerst in den Bluetooth-Einstellungen.";
+"Pause audio while the Buds mic is on" = "Audio pausieren, wenn das Buds-Mikrofon aktiv ist";
 "Pause when an earbud is removed" = "Pause beim Herausnehmen";
 "Pinch and hold" = "Drücken und halten";
 "Pinch to play or pause" = "Drücken für Wiedergabe oder Pause";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "Erfordert macOS 26 Tahoe oder neuer.";
 "Reset to flat" = "Auf neutral zurücksetzen";
 "Restore my custom EQ" = "Meinen eigenen EQ wiederherstellen";
+"Resumes afterwards and keeps your noise control mode." = "Danach geht es weiter. Dein Hörmodus bleibt erhalten.";
 "Retry Mac setup" = "Mac-Einrichtung wiederholen";
 "Right" = "Rechts";
 "Right battery" = "Akku rechts";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "Sound & ANC";
 "Sound profile" = "Klangprofil";
 "Start preview" = "Vorschau starten";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "Bleibt aus, solange „Audio pausieren, wenn das Buds-Mikrofon aktiv ist“ aktiviert ist.";
 "Stereo balance" = "Stereobalance";
 "Stop" = "Stopp";
 "Swipe to adjust volume" = "Wischen, um die Lautstärke zu ändern";

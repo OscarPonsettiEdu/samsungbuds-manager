@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "통화 중 주변 소리";
 "Ambient volume" = "주변 소리 볼륨";
 "An alternative to Shortcuts" = "단축어 대신 사용할 수 있습니다";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "앱이 Buds를 통화 음질로 유지하고 있습니다. 앱을 종료하면 음악이 다시 재생됩니다.";
 "ANC" = "ANC";
 "ANC strength" = "ANC 강도";
 "Answer or end calls" = "전화 받기 또는 끊기";
@@ -231,6 +232,7 @@
 "Opens the panel" = "패널을 엽니다";
 "Out of ear" = "미착용";
 "Pair your Buds in Bluetooth settings first." = "먼저 Bluetooth 설정에서 Buds를 페어링하세요.";
+"Pause audio while the Buds mic is on" = "Buds 마이크 사용 중 오디오 일시 정지";
 "Pause when an earbud is removed" = "이어버드를 빼면 일시 정지";
 "Pinch and hold" = "꼬집고 길게 누르기";
 "Pinch to play or pause" = "꼬집어 재생 또는 일시 정지";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "macOS 26 Tahoe 이상이 필요합니다.";
 "Reset to flat" = "평탄하게 초기화";
 "Restore my custom EQ" = "내 사용자 지정 EQ 복원";
+"Resumes afterwards and keeps your noise control mode." = "끝나면 다시 재생하고 선택한 듣기 모드를 유지합니다.";
 "Retry Mac setup" = "Mac 설정 다시 시도";
 "Right" = "오른쪽";
 "Right battery" = "오른쪽 배터리";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "사운드 및 ANC";
 "Sound profile" = "사운드 프로필";
 "Start preview" = "미리보기 시작";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "‘Buds 마이크 사용 중 오디오 일시 정지’이(가) 켜져 있는 동안에는 꺼진 상태로 유지됩니다.";
 "Stereo balance" = "스테레오 밸런스";
 "Stop" = "중지";
 "Swipe to adjust volume" = "쓸어 넘겨 음량 조절";
