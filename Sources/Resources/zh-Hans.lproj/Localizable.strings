@@ -275,6 +275,7 @@
 "Switching to Mac…" = "正在切换到 Mac…";
 "Take both earbuds out of your ears and the case before playing a sound." = "播放声音前，请将两只耳机从耳中和充电盒中取出。";
 "Test failed" = "测试失败";
+"Thanks to contributors: %@" = "感谢贡献者：%@";
 "The active app sets EQ for all Mac audio." = "当前 App 决定所有 Mac 音频的均衡器。";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "后台项目不可用。请从“应用程序”打开 MyBuds 后重试。";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds 会存储这些偏好设置，对 Mac 音频的效果可能有所不同。";

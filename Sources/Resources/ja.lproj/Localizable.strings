@@ -275,6 +275,7 @@
 "Switching to Mac…" = "Macに切り替え中…";
 "Take both earbuds out of your ears and the case before playing a sound." = "サウンドを再生する前に、両方のイヤホンを耳とケースから取り出してください。";
 "Test failed" = "テスト失敗";
+"Thanks to contributors: %@" = "貢献者の皆さんに感謝：%@";
 "The active app sets EQ for all Mac audio." = "使用中のアプリがMac全体のEQを決めます。";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "バックグラウンド項目を利用できません。アプリケーションからMyBudsを開いて、もう一度お試しください。";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "設定はBudsに保存されます。Macの音声への効果は異なる場合があります。";
