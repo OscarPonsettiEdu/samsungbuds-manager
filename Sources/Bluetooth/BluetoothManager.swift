@@ -1662,13 +1662,13 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// domain and the user's curve would silently reset without this.
     private let legacyDomains = ["com.nivorbit.galaxybuds", "com.nivorbit.budsapp"]
 
-    /// Loads the saved custom EQ bands into `status`, if any. Called once on
-    /// startup so the user's last custom curve survives reconnects/restarts.
     private func savedCustomEqualizer() -> [Int]? {
         guard let saved = UserDefaults.standard.array(forKey: customEQKey) as? [Int], saved.count == 9 else { return nil }
         return saved
     }
 
+    /// Loads the saved custom EQ bands into `status`, if any. Called once on
+    /// startup so the user's last custom curve survives reconnects/restarts.
     private func loadCustomEqualizer() {
         if let saved = savedCustomEqualizer() {
             status.customEqualizerBands = saved
