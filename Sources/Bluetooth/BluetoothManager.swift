@@ -536,15 +536,24 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// connected" and never reconnects.
     func prepareForSleep() {
         endSession()
-        DiagnosticsLog.shared.log("system will sleep: closing control channel")
+        dropLink("system will sleep: closing control channel")
+    }
+
+    /// Clears a session whose link is gone, so the panel stops showing it as
+    /// connected and auto-connect can open a new one. Forgets the channel first:
+    /// ending the session must not write to a dead link.
+    private func dropLink(_ reason: String) {
+        DiagnosticsLog.shared.log(reason)
         connectGeneration &+= 1
         cancelAttemptTimeout()
-        rfcommChannel?.close()
+        let channel = rfcommChannel
         rfcommChannel = nil
         isConnected = false
         isConnecting = false
         silentConnect = false
         preferFreshSDP = true
+        endSession()
+        channel?.close()
     }
 
     /// Reconnects shortly after wake. The Bluetooth stack needs a few seconds to
@@ -557,8 +566,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         // we slept would still read as connected here. Drop it if the channel
         // isn't actually open any more.
         if rfcommChannel != nil, rfcommChannel?.isOpen() != true {
-            DiagnosticsLog.shared.log("channel did not survive sleep")
-            prepareForSleep()
+            dropLink("channel did not survive sleep")
         }
         preferFreshSDP = true
         lastAutoAttempt = Date().addingTimeInterval(5 - autoConnectCooldown)
@@ -566,8 +574,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     /// Pretends a Buds4 series device is connected, with plausible status, so every
     /// screen can be shown without hardware — App Review has no Galaxy Buds,
-    /// and the previews are rendered from the same state. Controls update the
-    /// local status as usual; with no channel open nothing is sent. Auto-
+    /// and the previews are rendered from the same state. With no channel open
+    /// nothing is sent, so controls keep the sample values. Auto-
     /// connect stays out of the way because `isConnected` is true, and
     /// `disconnect()` leaves demo mode like any other disconnect.
     func enterDemoMode(model: BudsModel = .buds4Pro, extras: Bool = false) {
@@ -685,14 +693,18 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         experimentalControls = true
     }
 
+    private static let writeFailure = String(localized: "Couldn’t send setting. Reconnect to refresh.")
+
     @discardableResult
     func sendMessage(_ message: SppMessage, reportFailure: Bool = true) -> Bool {
         guard message.messageId != .smep, simulatedLink != nil || rfcommChannel != nil else { return false }
+        var isSetting = false
         switch message.messageId {
         case .resp, .managerInfo, .debugGetAllData, .customEqualizeRecv, .extendedStatusUpdated, .batteryCycles: break
         // The standard Buds4 don't answer this one.
         case .caseInfo where connectedModel == .buds4Pro: break
         default:
+            isSetting = reportFailure
             guard status.settings.permits(message.messageId, connected: connectedModel, experimental: experimentalControls) else { return false }
         }
 
@@ -707,7 +719,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         // length field either way.
         let limit = max(1, Int(channel.getMTU()))
 
-        return encoded.withUnsafeMutableBytes { ptr -> Bool in
+        let sent = encoded.withUnsafeMutableBytes { ptr -> Bool in
             guard let baseAddress = ptr.baseAddress else { return false }
             var offset = 0
             while offset < ptr.count {
@@ -716,14 +728,19 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
                     baseAddress.advanced(by: offset).assumingMemoryBound(to: UInt8.self),
                     length: UInt16(size)
                 )
-                if result != kIOReturnSuccess {
-                    if reportFailure { feedback = String(localized: "Couldn’t send setting. Reconnect to refresh.") }
-                    return false
-                }
+                if result != kIOReturnSuccess { return false }
                 offset += size
             }
             return true
         }
+        if sent {
+            if isSetting, feedback == Self.writeFailure { feedback = nil }
+        } else if !channel.isOpen() {
+            dropLink("channel was closed when sending")
+        } else if reportFailure {
+            feedback = Self.writeFailure
+        }
+        return sent
     }
 
     private(set) var gaming = false
@@ -961,26 +978,32 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         let count = model.ancLevelCount
         let clamped = max(0, min(count - 1, level))
         DiagnosticsLog.shared.log("ANC strength: sending step \(clamped) of \(count)")
-        sendMessage(SppMessage(messageId: .noiseReductionLevel, payload: Data([UInt8(clamped)])))
-        status.ancLevel = clamped
+        if sendMessage(SppMessage(messageId: .noiseReductionLevel, payload: Data([UInt8(clamped)]))) {
+            status.ancLevel = clamped
+        }
     }
 
     func setNoiseControlWithOneEarbud(_ enabled: Bool) {
-        sendMessage(SppMessage(messageId: .setAncWithOneEarbud, payload: Data([enabled ? 1 : 0])))
-        status.ncWithOneEarbud = enabled
+        if sendMessage(SppMessage(messageId: .setAncWithOneEarbud, payload: Data([enabled ? 1 : 0]))) {
+            status.ncWithOneEarbud = enabled
+        }
     }
 
-    func setCustomAmbient(enabled: Bool, left: Int, right: Int) {
-        let payload = status.settings.ambient(enabled, left, right)
-        sendMessage(SppMessage(messageId: .customizeAmbientSound, payload: payload))
+    func setCustomAmbient(enabled: Bool, left: Int, right: Int, boost: Bool? = nil, reduction: Int? = nil) {
+        var next = status.settings
+        next.boost = boost ?? next.boost
+        next.reduction = reduction ?? next.reduction
+        let payload = next.ambient(enabled, left, right)
+        guard sendMessage(SppMessage(messageId: .customizeAmbientSound, payload: payload)) else { return }
+        status.settings = next
         status.ambientCustomEnabled = enabled
         status.ambientCustomLeft = left
         status.ambientCustomRight = right
     }
 
-    func updateAmbient() {
+    func updateAmbient(boost: Bool? = nil, reduction: Int? = nil) {
         setCustomAmbient(enabled: status.ambientCustomEnabled, left: status.ambientCustomLeft,
-                         right: status.ambientCustomRight)
+                         right: status.ambientCustomRight, boost: boost, reduction: reduction)
     }
 
     var feedback: String?
@@ -988,22 +1011,23 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         let value: UInt8 = on ? 1 : 0
         var data = Data([value])
         switch id {
-        case .adaptiveVolume, .autoPause, .siren: break
-        // R640XXU0AZD2 persists this without replying. Confirmed on reconnect.
-        case .adaptiveEQ: status.settings.adaptiveEQ = on
+        case .adaptiveVolume, .autoPause, .siren, .adaptiveEQ: break
         case .voiceCommands: data = Data([1,value])
         case .noiseMonitor:
             guard let params = status.settings.monitor(on) else { return }
             data = params
         default: return
         }
-        sendMessage(SppMessage(messageId: id, payload: data))
+        let sent = sendMessage(SppMessage(messageId: id, payload: data))
+        // R640XXU0AZD2 persists this without replying. Confirmed on reconnect.
+        if sent, id == .adaptiveEQ { status.settings.adaptiveEQ = on }
     }
 
     func setBalance(_ level: Int) {
         let value = max(0,min(32,level))
-        sendMessage(SppMessage(messageId: .balance, payload: Data([UInt8(value)])))
-        status.settings.balance = value
+        if sendMessage(SppMessage(messageId: .balance, payload: Data([UInt8(value)]))) {
+            status.settings.balance = value
+        }
     }
 
     func setGesture(_ gesture: Buds4Settings.Gesture, _ on: Bool) {
@@ -1069,8 +1093,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
 
     func setDetectConversations(_ enabled: Bool) {
+        guard sendVoiceDetect(enabled) else { return }
         suspended.remove("voice")
-        sendVoiceDetect(enabled)
         status.detectConversations = enabled
     }
 
@@ -1081,20 +1105,22 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     /// Conversation-detect timeout: 0 = 5s, 1 = 10s, 2 = 15s.
     func setDetectConversationsDuration(_ duration: Int) {
-        sendMessage(SppMessage(
-            messageId: .setDetectConversationsDuration, payload: Data([UInt8(duration)])))
-        status.detectConversationsDuration = duration
+        if sendMessage(SppMessage(
+            messageId: .setDetectConversationsDuration, payload: Data([UInt8(duration)]))) {
+            status.detectConversationsDuration = duration
+        }
     }
 
     func setSidetone(_ enabled: Bool) {
-        sendMessage(SppMessage(messageId: .setSidetone, payload: Data([enabled ? 1 : 0])))
-        status.sidetone = enabled
+        if sendMessage(SppMessage(messageId: .setSidetone, payload: Data([enabled ? 1 : 0]))) {
+            status.sidetone = enabled
+        }
     }
 
     /// Ambient sound during calls. The wire value is inverted: enabled → 0.
     func setAmbientDuringCalls(_ enabled: Bool) {
+        guard sendAmbientDuringCalls(enabled) else { return }
         suspended.remove("calls")
-        sendAmbientDuringCalls(enabled)
         status.ambientDuringCalls = enabled
     }
 
@@ -1189,7 +1215,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// Sets the touch-and-hold action per earbud (id 146, payload [left, right]).
     func setTouchHoldActions(left: TouchHoldAction, right: TouchHoldAction) {
         let payload = Data([UInt8(left.rawValue), UInt8(right.rawValue)])
-        sendMessage(SppMessage(messageId: .setTouchpadOption, payload: payload))
+        guard sendMessage(SppMessage(messageId: .setTouchpadOption, payload: payload)) else { return }
         status.touchHoldLeft = left
         status.touchHoldRight = right
     }
@@ -1198,7 +1224,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// (id 121, payload [leftMask, rightMask]).
     func setNoiseControlCycle(left: NoiseControlCycle, right: NoiseControlCycle) {
         let payload = Data([UInt8(left.rawValue), UInt8(right.rawValue)])
-        sendMessage(SppMessage(messageId: .setTouchAndHoldNoiseControls, payload: payload))
+        guard sendMessage(SppMessage(messageId: .setTouchAndHoldNoiseControls, payload: payload)) else { return }
         status.noiseCycleLeft = left
         status.noiseCycleRight = right
     }
@@ -1244,12 +1270,19 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
         // This belongs to the open session, not to any particular window.
         batteryRefreshTask = Task { @MainActor [weak self] in
+            var link = LinkWatch()
+            _ = link.isLost(open: self?.rfcommChannel?.isOpen() == true)
             while !Task.isCancelled {
                 do { try await Task.sleep(for: BatteryRefreshSchedule.tick, tolerance: .seconds(3)) }
                 catch { return }
                 guard !Task.isCancelled, let self, self.isConnected,
-                      self.rfcommChannel != nil else { return }
-                guard self.bluetoothReady, self.rfcommChannel?.isOpen() == true,
+                      let channel = self.rfcommChannel else { return }
+                let open = channel.isOpen()
+                if link.isLost(open: open) {
+                    self.dropLink("channel closed without a callback")
+                    return
+                }
+                guard self.bluetoothReady, open,
                       self.batteryRefresh.shouldPoll(at: .now, docked: self.status.docked)
                 else { continue }
                 self.requestStatusUpdate(reportFailure: false)
@@ -1746,6 +1779,7 @@ extension BluetoothManager: CBCentralManagerDelegate {
             case .unauthorized:
                 self.access = .denied
                 self.bluetoothReady = false
+                if self.rfcommChannel != nil || self.isConnecting { self.dropLink("Bluetooth access removed") }
                 self.isScanning = false
                 self.pendingScan = false
                 self.connectionError = String(
@@ -1753,6 +1787,7 @@ extension BluetoothManager: CBCentralManagerDelegate {
             case .poweredOff:
                 self.access = .poweredOff
                 self.bluetoothReady = false
+                if self.rfcommChannel != nil || self.isConnecting { self.dropLink("Bluetooth turned off") }
                 self.isScanning = false
                 self.connectionError = String(localized: "Bluetooth is off. Please turn it on.")
             default:

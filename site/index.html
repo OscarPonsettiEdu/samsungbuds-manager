@@ -8,93 +8,97 @@
   <meta name="theme-color" content="#eff6ff">
   <meta property="og:title" content="MyBuds for Mac">
   <meta property="og:description" content="Galaxy Buds controls in your Mac menu bar. Download the free macOS app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mybuds-mac.vercel.app/">
+  <meta property="og:image" content="https://mybuds-mac.vercel.app/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The MyBuds panel open under the earbuds icon in the Mac menu bar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://mybuds-mac.vercel.app/">
   <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
   <script src="equalizer.js" defer></script>
 </head>
 <body id="top">
+<a class="skip" href="#content">Skip to content</a>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="sound" viewBox="0 0 24 24"><path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
-  <symbol id="switch" viewBox="0 0 24 24"><rect x="14.5" y="7" width="7" height="13" rx="1.5"/><path d="M4 15V6a1 1 0 0 1 1-1h7M2 17h9m6 0h2"/></symbol>
-  <symbol id="pinch" viewBox="0 0 24 24"><path d="M8 12V5a1.8 1.8 0 1 1 3.6 0v6-2a1.8 1.8 0 1 1 3.6 0v2a1.8 1.8 0 0 1 3.6 0v3c0 5-2 7-6 7h-1c-2 0-3-.7-4.4-2.4l-4-5a1.8 1.8 0 0 1 2.6-2.4l2 1.5"/></symbol>
 </svg>
-<main>
-<div class="sky">
 <header class="wrap">
   <a class="brand" href="#top"><img width="43" height="43" src="img/icon.png" alt="">MyBuds</a>
   <nav aria-label="Main">
     <a href="#features">Features</a><a class="nav-models" href="#models">Compatibility</a><a href="#install">Install</a>
-    <a class="source" href="https://github.com/ryanfer123/samsungbuds-manager">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="nav-source" href="https://github.com/ryanfer123/samsungbuds-manager">GitHub</a>
   </nav>
 </header>
-<section class="hero wrap" aria-labelledby="intro">
+<main id="content" tabindex="-1">
+<div class="sky">
+<div class="hero wrap">
   <div class="pitch">
-    <a class="release" href="https://github.com/ryanfer123/samsungbuds-manager/releases/tag/v1.4.1"><i aria-hidden="true"></i> MyBuds 1.4.1 <span></span> Release notes <svg aria-hidden="true"><use href="#external"/></svg></a>
-    <h1 id="intro">Galaxy Buds.<br>Meet your Mac.</h1>
-    <p>Check batteries, adjust noise cancellation and tune your sound from the Mac menu bar.</p>
+    <h1>Galaxy Buds.<br>Meet your Mac.</h1>
+    <p class="lead">Check batteries, adjust noise cancellation and tune your sound from the Mac menu bar. Made for Galaxy Buds4 Pro, with Buds4 in preview.</p>
     <div class="actions">
-      <a class="primary" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.1/MyBuds-1.4.1-macOS-arm64.dmg"><svg aria-hidden="true"><use href="#download"/></svg> Download for Mac</a>
-      <a class="help" href="#install">How to install <svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      <a class="primary" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.2/MyBuds-1.4.2-macOS-arm64.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+      <a class="text-link" href="#install">How to install</a>
     </div>
-    <div class="requires">Free · DMG · 4.2 MB · Apple silicon · macOS 14+</div>
-    <a class="upgrade" href="#install">On 1.4.0 or earlier? Update to get release alerts <svg aria-hidden="true"><use href="#chevron"/></svg></a>
-    <a class="models" href="#models">Galaxy Buds4 Pro <span>and</span> Buds4 preview <svg aria-hidden="true"><use href="#chevron"/></svg></a>
+    <p class="small">Free, 4.3 MB. Needs Apple silicon and macOS 14 or later.<br><a href="https://github.com/ryanfer123/samsungbuds-manager/releases/tag/v1.4.2">What’s new in 1.4.2</a></p>
   </div>
   <div class="preview">
-    <div class="ear ear-left" aria-hidden="true"></div>
-    <div class="ear ear-right" aria-hidden="true"></div>
-    <div class="panel">
-      <img src="img/panel.webp" width="748" height="984" alt="MyBuds panel with sample battery levels, five ANC levels and equalizer controls" fetchpriority="high">
+    <div class="menubar" aria-hidden="true">
+      <span class="here"><svg viewBox="0 0 24 24"><path d="M10 6.5a3.5 3.5 0 1 0-4.7 3.3V18a1.7 1.7 0 0 0 3.4 0V9.4A3.5 3.5 0 0 0 10 6.500ZM14 6.500a3.500 3.500 0 1 1 4.700 3.300V18a1.700 1.700 0 0 1-3.400 0V9.400A3.500 3.500 0 0 1 14 6.500Z"/></svg>70%</span>
+      <svg viewBox="0 0 28 24"><rect x="2" y="7" width="21" height="11" rx="3.200"/><path d="M5 10h11v5H5zM25.500 11v3"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.300 13a8.200 8.200 0 0 1 11.400 0M9.600 16.400a3.500 3.500 0 0 1 4.800 0"/></svg>
+      <span id="clock">9:41</span>
+    </div>
+    <div class="panel" data-ui>
+      <img src="img/panel.webp" width="748" height="984" alt="The MyBuds panel: sample battery levels for both earbuds and the case, noise control set to ANC at level 5 of 5, and the equalizer on Bass Boost" fetchpriority="high">
       <img src="img/day.webp" width="748" height="984" alt="" aria-hidden="true">
+      <div class="ear ear-left" aria-hidden="true"></div>
+      <div class="ear ear-right" aria-hidden="true"></div>
     </div>
     <div class="appearance" hidden role="group" aria-label="Preview appearance">
-      <button type="button" aria-label="Light preview" aria-pressed="false">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-      <button type="button" aria-label="Dark preview" aria-pressed="true">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 1 1 10.5 3 7.5 7.5 0 0 0 21 13.5Z"/></svg>
-      </button>
+      <button type="button" aria-pressed="false">Light</button>
+      <button type="button" aria-pressed="true">Dark</button>
     </div>
   </div>
-</section>
 </div>
-<section id="features" class="wrap tour" aria-labelledby="tour-title">
-  <div class="details">
-    <h2 id="tour-title">Inside MyBuds</h2>
-    <details name="tour" open data-image="equalizer">
-      <summary><svg aria-hidden="true"><use href="#sound"/></svg>Nine-band equalizer</summary>
-      <p>Pick a preset or adjust each frequency. Turn on Extra features to save a preset for a specific Mac app. <a class="demo-link" hidden href="#demo">Try the EQ ↓</a></p>
-    </details>
-    <details name="tour" data-image="switch">
-      <summary><svg aria-hidden="true"><use href="#switch"/></svg>Mac &amp; Galaxy phone</summary>
-      <p>Keep your Buds4 Pro connected to both devices. Turn on Auto Switch on your Galaxy, then open All Settings → Mac &amp; Galaxy phone. Audio plays from one device at a time.</p>
-    </details>
-    <details name="tour" data-image="battery">
-      <summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="3"/><path d="M23 10v4m-11-5-3 3h4l-3 3"/></svg>Battery &amp; charging</summary>
-      <p>Check the left bud, right bud and case separately. Older case readings are marked as last reported. Open the case with a bud inside for a fresh check.</p>
-    </details>
-    <details name="tour" data-image="controls">
-      <summary><svg aria-hidden="true"><use href="#pinch"/></svg>Earbud controls</summary>
-      <p>Choose what a pinch or a long press does on each earbud, adjust swipe controls and set how playback behaves when you take a bud out.</p>
-    </details>
-  </div>
-  <div class="stage">
-    <img data-shot="equalizer" loading="lazy" width="880" height="970" src="img/equalizer.webp" alt="Nine frequency bands, balance and adaptive EQ">
-    <img data-shot="switch" hidden loading="lazy" width="880" height="776" src="img/switch.webp" alt="Mac and Galaxy phone switching options">
-    <img data-shot="battery" hidden loading="lazy" width="748" height="860" src="img/charging.webp" alt="Charging indicators for both earbuds and case">
-    <img data-shot="controls" hidden loading="lazy" width="880" height="858" src="img/controls.webp" alt="Earbud gesture settings">
+</div>
+<section id="features" class="wrap" aria-labelledby="features-title">
+  <h2 id="features-title" data-rise>Your Buds, one click away</h2>
+  <div class="fields">
+    <article class="field noise" data-rise>
+      <div><h3>Noise control</h3>
+        <p>Switch between Off, Ambient, Adaptive and ANC. On Buds4 Pro, set ANC to any of five levels. Right-click the menu bar icon to switch modes without opening the panel.</p></div>
+      <img loading="lazy" width="748" height="346" src="img/noise.webp" alt="Noise control buttons with ANC selected and its strength slider at 5 of 5">
+    </article>
+    <article class="field battery" data-rise>
+      <div><h3>Battery and charging</h3>
+        <p>See the left bud, right bud and case separately. Older case readings are marked, so you know when a number is not live.</p></div>
+      <img loading="lazy" width="748" height="860" src="img/charging.webp" alt="Left bud at 82%, right bud at 85% and case at 74%, all charging">
+    </article>
+    <article class="field phone" data-rise>
+      <div><h3>Mac and Galaxy phone</h3>
+        <p>Keep Buds4 Pro connected to both. Turn on Auto Switch on your Galaxy, then set up the Mac once. Audio plays from one device at a time.</p></div>
+      <img loading="lazy" width="880" height="776" src="img/switch.webp" alt="Mac and Galaxy phone settings showing the Mac is ready">
+    </article>
+    <article class="field gestures" data-rise>
+      <img loading="lazy" width="880" height="858" src="img/controls.webp" alt="Switches for pinch, double pinch, triple pinch, swipe and pause on removal">
+      <div><h3>Earbud controls</h3>
+        <p>Choose what pinch and hold does on each earbud. Turn the other pinches and the volume swipe on or off, and decide if music pauses when you take a bud out.</p></div>
+    </article>
   </div>
 </section>
 <section id="demo" hidden aria-labelledby="demo-title">
-  <div class="wrap desk">
-    <div class="demo-title">
-      <h2 id="demo-title">Try the equalizer</h2>
-      <p>Pick a starting point or drag any of the nine bands. This visual demo leaves your audio unchanged.</p>
+  <div class="wrap">
+    <div class="demo-top">
+      <h2 id="demo-title" data-rise>Try the equalizer</h2>
+      <p data-rise>Pick a starting point or drag any of the nine bands. In the app you can also give a Mac app its own preset. This demo doesn’t change your audio.</p>
     </div>
-    <div class="console">
+    <div class="console" data-rise>
       <div role="group" aria-label="Demo EQ presets" class="presets">
         <button type="button" aria-pressed="true" data-curve="bass">Bass boost</button>
         <button type="button" aria-pressed="false" data-curve="vocal">Vocals</button>
@@ -103,82 +107,88 @@
       </div>
       <div class="plot" role="group" aria-label="Equalizer bands in decibels">
         <svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#43c9ff" stop-opacity=".45"/><stop offset="1" stop-color="#0066ff" stop-opacity=".01"/></linearGradient></defs>
-          <path class="fill" fill="url(#fill)" stroke="none"/>
-          <path class="curve" stroke="#71dfff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <path class="fill" stroke="none"/>
+          <path class="curve" stroke-width="3" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
     </div>
   </div>
 </section>
-<section id="models" class="wrap models-grid" aria-labelledby="models-title">
-  <div class="model-art">
-    <img src="img/pro.webp" width="600" height="450" loading="lazy" alt="Black Galaxy Buds4 Pro in their open charging case">
-    <img src="img/open.webp" hidden width="600" height="450" loading="lazy" alt="White Galaxy Buds4 in their open charging case">
-  </div>
-  <div class="model-info">
-    <h2 id="models-title">Which Buds <br>do you have?</h2>
-    <div class="selector" role="group" aria-label="Select your earbuds" hidden>
-      <button type="button" aria-pressed="true">Buds4 Pro</button>
-      <button type="button" aria-pressed="false">Buds4</button>
-    </div>
-    <div aria-live="polite">
-      <div class="spec"><h3>Galaxy Buds4 Pro · SM-R640</h3>
-        <p>Tested on hardware. Adjust noise control, tune the EQ and switch between a Mac and a Galaxy phone. Short clips may take time to switch. Call handoff is unverified.</p></div>
-      <div class="spec"><h3>Galaxy Buds4 · SM-R540</h3>
-        <p>Opens in battery-only mode. Select Try controls to preview supported sound and gesture settings for one connection. Hardware testing is pending. Dual-device switching is Pro only.</p></div>
-    </div>
+<section id="models" class="wrap" aria-labelledby="models-title">
+  <h2 id="models-title" data-rise>Which Buds do you have?</h2>
+  <table data-rise>
+    <thead><tr>
+      <td></td>
+      <th scope="col"><img src="img/pro.webp" width="600" height="450" loading="lazy" alt="">Buds4 Pro<span>SM-R640</span></th>
+      <th scope="col"><img src="img/open.webp" width="600" height="450" loading="lazy" alt="">Buds4<span>SM-R540, preview</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row">Tested on real earbuds</th><td>Yes</td><td>Not yet</td></tr>
+      <tr><th scope="row">Battery levels</th><td>Buds and case</td><td>Buds and case</td></tr>
+      <tr><th scope="row">Off, Ambient, Adaptive and ANC</th><td>Yes</td><td>In preview</td></tr>
+      <tr><th scope="row">ANC strength</th><td>Five levels</td><td>No</td></tr>
+      <tr><th scope="row">Ambient volume</th><td>Five levels</td><td>Three levels, in preview</td></tr>
+      <tr><th scope="row">Equalizer and gestures</th><td>Yes</td><td>In preview</td></tr>
+      <tr><th scope="row">Stay connected to a Mac and Galaxy phone</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Ear tip fit test</th><td>Yes</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <div class="model-notes">
+    <p><strong>Buds4 Pro.</strong> Short clips may take time to switch between devices. Call handoff is unverified.</p>
+    <p><strong>Buds4.</strong> Opens in battery-only mode. Select Try controls to use the preview controls for one connection.</p>
   </div>
 </section>
 <section id="install" aria-labelledby="install-title">
-  <div class="wrap install-grid">
-    <div>
-      <h2 id="install-title">Install on Mac</h2>
-      <p>Apple silicon · macOS 14 or later</p>
-      <a class="primary" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.1/MyBuds-1.4.1-macOS-arm64.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download the DMG</a>
-      <a class="checksum" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.1/MyBuds-1.4.1-macOS-arm64.dmg.sha256">SHA-256 checksum</a>
+  <div class="wrap">
+    <div class="install-top">
+      <h2 id="install-title" data-rise>Install on your Mac</h2>
+      <div data-rise>
+        <a class="primary" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.2/MyBuds-1.4.2-macOS-arm64.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download the DMG</a>
+        <a class="text-link" href="https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.2/MyBuds-1.4.2-macOS-arm64.dmg.sha256">SHA-256 checksum</a>
+      </div>
     </div>
-    <div>
-      <p class="update-note"><strong>Updating from 1.4.0 or earlier?</strong> Install 1.4.1 once to see future updates in MyBuds. Your preferences carry over.</p>
-      <ol>
-        <li>Quit any older copy. Open the DMG, drag MyBuds into Applications and eject the disk image.</li>
-        <li>Pair your Buds in System Settings → Bluetooth.</li>
-        <li>Open MyBuds from Applications and allow Bluetooth access. Click the earbuds in your menu bar.</li>
-      </ol>
-      <p class="notice">MyBuds is ad-hoc signed and has no Apple notarization. macOS may block the first launch. You can also <a href="https://github.com/ryanfer123/samsungbuds-manager/tree/v1.4.1#build-and-open">build from source</a>.</p>
-      <details id="verify">
-        <summary>Check your download</summary>
-        <p>Compare the DMG with the SHA-256 checksum for MyBuds 1.4.1. Your browser checks the file on this device. Nothing is uploaded.</p>
-        <code id="digest" data-bytes="4248017">87a3e0ac30e2fa0143eb4a4d5297779027fe41e91885fb1297d61f2c0cffc99d</code>
+    <ol>
+      <li data-rise><h3>Drag</h3><p>Quit any older copy. Open the DMG, drag MyBuds into Applications and eject the disk image.</p></li>
+      <li data-rise><h3>Pair</h3><p>Pair your Buds in System Settings → Bluetooth.</p></li>
+      <li data-rise><h3>Open</h3><p>Open MyBuds from Applications and allow Bluetooth access. Click the earbuds in your menu bar.</p></li>
+    </ol>
+    <div class="help">
+      <div class="check" id="verify" data-rise>
+        <h3>Check your download</h3>
+        <p>Compare the DMG with the SHA-256 checksum for MyBuds 1.4.2. Your browser checks the file on this device. Nothing is uploaded.</p>
         <div id="checker" hidden>
           <label for="local-file">Choose the downloaded DMG</label>
           <input id="local-file" type="file" accept=".dmg">
           <output id="result" for="local-file" role="status"></output>
         </div>
-        <p>A match confirms the file is identical to this release. It does not verify the publisher’s identity.</p>
-      </details>
-      <details>
-        <summary>Where are app presets and advanced controls?</summary>
-        <p>Open All Settings → Extra features to show shortcuts, per-app EQ, motion, gaming, advanced sound and call controls, and diagnostics. This switch starts off. Saved app presets resume when you turn it on. Mac &amp; Galaxy phone is always available on Buds4 Pro.</p>
-      </details>
-      <details>
-        <summary>What stays on my Mac?</summary>
-        <p>MyBuds uses your paired Bluetooth connection. Presets and preferences stay on your Mac. MyBuds checks GitHub daily for new releases without sending earbud details. You can turn off checks in All Settings → About. Copy diagnostics puts a report on the clipboard for you to review and share. Reports exclude Bluetooth names, local paths and raw device bytes.</p>
-      </details>
-      <details>
-        <summary>Why does Bluetooth ask again?</summary>
-        <p>macOS can ask again after an ad-hoc app update. Keep one copy of MyBuds in Applications. Check its permission in System Settings → Privacy &amp; Security → Bluetooth.</p>
-      </details>
+        <code id="digest" data-bytes="4251055">1ada03e7edf6e3e2da5a48e14859c32425b6d08b31f61ae86751fe018de91afb</code>
+        <p class="small">A match confirms the file is identical to this release. It does not verify the publisher’s identity.</p>
+      </div>
+      <div class="answers">
+        <div data-rise><h3>If macOS blocks the first launch</h3><p>MyBuds is ad-hoc signed and has no Apple notarization, so macOS may stop it. If you trust your download, open System Settings → Privacy &amp; Security and choose Open Anyway. You can also <a href="https://github.com/ryanfer123/samsungbuds-manager/tree/v1.4.2#build-and-open">build from source</a>.</p></div>
+        <div data-rise><h3>If Bluetooth asks again</h3><p>macOS can ask again after an ad-hoc app update. Keep one copy of MyBuds in Applications, and check its permission in System Settings → Privacy &amp; Security → Bluetooth.</p></div>
+        <div data-rise><h3>What stays on your Mac</h3><p>Your presets and preferences. MyBuds checks GitHub daily for new releases without sending earbud details, and you can turn that off in All Settings → About. Diagnostic reports are only copied when you ask, and exclude Bluetooth names, local paths and raw device bytes.</p></div>
+        <div data-rise><h3>Where the advanced controls are</h3><p>Open All Settings → Extra features to show shortcuts, per-app EQ, motion, gaming, extra sound and call controls, and diagnostics. The switch starts off.</p></div>
+        <div data-rise><h3>If you have 1.4.0 or earlier</h3><p>Install 1.4.2 once to see future updates in MyBuds. Your preferences carry over. <a class="upgrade" href="#install">Back to the download</a></p></div>
+      </div>
     </div>
   </div>
 </section>
 </main>
-<footer class="wrap">
-  <a class="brand" href="#top"><img width="34" height="34" src="img/icon.png" alt="">MyBuds</a>
-  <p>Independent open-source project by Ryan Fernandes. No Samsung affiliation.<br>Galaxy Buds and product photography belong to Samsung Electronics.</p>
-  <a href="https://github.com/ryanfer123/samsungbuds-manager/blob/main/CONTRIBUTING.md" id="contribute">Contribute</a>
-  <a href="https://github.com/ryanfer123/samsungbuds-manager#credits-and-license">Credits</a>
-  <a href="https://github.com/ryanfer123/samsungbuds-manager/issues">Support</a>
+<footer>
+  <div class="wrap">
+    <div class="close"><img width="112" height="112" src="img/icon.png" alt="" loading="lazy"><span>MyBuds</span></div>
+    <div class="credits">
+      <p class="maker">Created by <a href="https://github.com/ryanfer123">Ryan Fernandes</a></p>
+      <p class="small">Independent open-source project, not affiliated with Samsung. Galaxy Buds and product photography belong to Samsung Electronics.</p>
+    </div>
+    <nav aria-label="Project">
+      <a href="https://github.com/ryanfer123/samsungbuds-manager/blob/main/CONTRIBUTING.md" id="contribute">Contribute</a>
+      <a href="https://github.com/ryanfer123/samsungbuds-manager#credits-and-license">Credits</a>
+      <a href="https://github.com/ryanfer123/samsungbuds-manager/issues">Support</a>
+      <a href="https://github.com/ryanfer123/samsungbuds-manager">GitHub</a>
+    </nav>
+  </div>
 </footer>
 <aside id="invite" hidden popover="auto" aria-labelledby="invite-title">
   <button type="button" popovertarget="invite" popovertargetaction="hide" aria-label="Dismiss contributor invitation">

@@ -57,6 +57,8 @@ enum MyBudsRelease {
 @Observable @MainActor
 final class AppUpdates {
     static let shared = AppUpdates(defaults: CommandLine.arguments.contains("--preview") ? nil : .standard)
+    private static let interval: TimeInterval = 86400
+    private static let retry: TimeInterval = 1800
     private let defaults: UserDefaults?
     let installed: String
     private var latest: String?
@@ -99,7 +101,7 @@ final class AppUpdates {
     func due(at now: Date) -> Bool {
         guard automatic else { return false }
         guard let last = defaults?.object(forKey: "updates.attempt") as? Date else { return true }
-        return now < last || now.timeIntervalSince(last) >= 86400
+        return now < last || now.timeIntervalSince(last) >= Self.interval
     }
 
     func record(_ version: String) {
@@ -107,6 +109,12 @@ final class AppUpdates {
         defaults?.set(version, forKey: "updates.latest")
         checked = true
         failed = false
+    }
+
+    /// A Mac that is offline at launch should not wait a day for the next try.
+    func recordFailure(at now: Date) {
+        failed = true
+        defaults?.set(now.addingTimeInterval(Self.retry - Self.interval), forKey: "updates.attempt")
     }
 
     func check(manual: Bool = false) {
@@ -118,7 +126,7 @@ final class AppUpdates {
         Task {
             defer { checking = false }
             do { record(try await MyBudsRelease.fetch()) }
-            catch { failed = true }
+            catch { recordFailure(at: Date()) }
         }
     }
 }

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Three independent parts, run together: small rules, the whole app against
-# simulated earbuds, and the translations.
+# Independent parts, built and run side by side: small rules, failed writes, the
+# menu bar icon, the whole app against simulated earbuds, and the translations.
 set -euo pipefail
 cd "$(dirname "$0")"
 work=.build/tests
@@ -12,9 +12,18 @@ rules() {
 }
 
 # The same sources as the app, without its entry point.
+sources=$(sed -n '1,/-o "\$APP_NAME"/p' build.sh | grep -o 'Sources/[^ ]*\.swift' | grep -v MyBudsApp.swift | sort -u)
+
+# One program each, with its own preferences: session and menubar.
+check() {
+  # shellcheck disable=SC2086
+  swiftc -module-cache-path "$PWD/.build/cache" -target arm64-apple-macosx14.0 $sources "$1" -o "$work/$2" &&
+  "$work/$2"
+}
+session() { check Tests/Session/main.swift session-check; }
+menubar() { check Tests/MenuBar/main.swift menubar-check; }
+
 app() {
-  local sources
-  sources=$(sed -n '1,/-o "\$APP_NAME"/p' build.sh | grep -o 'Sources/[^ ]*\.swift' | grep -v MyBudsApp.swift | sort -u)
   # shellcheck disable=SC2086
   swiftc -module-cache-path "$PWD/.build/cache" -target arm64-apple-macosx14.0 \
     -emit-localized-strings -emit-localized-strings-path "$work/strings" \
@@ -30,10 +39,12 @@ app() {
   return $failed
 }
 
-rules > "$work/rules.log" 2>&1 & first=$!
-app > "$work/app.log" 2>&1 & second=$!
-failed=0
-wait $first || failed=1
-wait $second || failed=1
-cat "$work/rules.log" "$work/app.log"
+parts=(rules session menubar app) pids=() failed=0
+for part in "${parts[@]}"; do
+  "$part" > "$work/part-$part.log" 2>&1 & pids+=($!)
+done
+for i in "${!parts[@]}"; do
+  if ! wait "${pids[$i]}"; then failed=1; echo "FAIL · ${parts[$i]}"; fi
+  cat "$work/part-${parts[$i]}.log"
+done
 exit $failed

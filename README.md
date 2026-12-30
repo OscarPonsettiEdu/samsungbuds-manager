@@ -31,7 +31,7 @@ The connection screen shows the last pair MyBuds recognized. It remembers only t
 
 ## Download MyBuds
 
-[MyBuds website](https://mybuds-mac.vercel.app/) · [Download the 1.4.1 DMG](https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.1/MyBuds-1.4.1-macOS-arm64.dmg) · [Release notes and SHA-256](https://github.com/ryanfer123/samsungbuds-manager/releases/tag/v1.4.1)
+[MyBuds website](https://mybuds-mac.vercel.app/) · [Download the 1.4.2 DMG](https://github.com/ryanfer123/samsungbuds-manager/releases/download/v1.4.2/MyBuds-1.4.2-macOS-arm64.dmg) · [Release notes and SHA-256](https://github.com/ryanfer123/samsungbuds-manager/releases/tag/v1.4.2)
 
 For Apple silicon and macOS 14 or later. Quit any running copy, open the disk image and drag MyBuds into Applications. Eject the disk image, then open MyBuds from Applications. The app is ad-hoc signed and has no Apple notarization. macOS may block it on first launch. You can also build it locally below.
 
@@ -62,7 +62,7 @@ On a new Mac, a short welcome connects your earbuds and checks their fit on the 
 
 ### Updating an older installation
 
-**On 1.4.0 or earlier?** [Install 1.4.1](https://mybuds-mac.vercel.app/#install) to get future update notices. Earlier copies cannot receive them.
+**On 1.4.0 or earlier?** [Install 1.4.2](https://mybuds-mac.vercel.app/#install) to get future update notices. Earlier copies cannot receive them.
 
 Starting in 1.4.1, the quick panel shows a notice when a newer stable release is ready. **View update** opens GitHub. Dismiss the notice to skip just that version. **Settings → General → About** lets you check manually or turn off daily checks. MyBuds never installs updates automatically.
 
@@ -173,10 +173,10 @@ Have Buds3, Buds3 Pro or Buds4? [Volunteer to test or contribute code](CONTRIBUT
 
 ## Development and privacy
 
-- MyBuds checks GitHub’s public latest release endpoint once a day by default and when you click **Check for updates**. GitHub receives ordinary network information such as your IP address. The request contains no Bluetooth names, device settings, logs or account credentials. The last check time, release version and skipped version stay on your Mac.
+- MyBuds checks GitHub’s public latest release endpoint once a day by default, about 30 minutes after a failed check, and when you click **Check for updates**. GitHub receives ordinary network information such as your IP address. The request contains no Bluetooth names, device settings, logs or account credentials. The last check time, release version and skipped version stay on your Mac.
 
 - From 1.3.1, **Copy diagnostics** includes the model, firmware when recognized, app and macOS versions, and recent connection events. Bluetooth names, service names, installation paths, serial numbers and raw device bytes are excluded. The app keeps up to 400 events in memory and copies a report only on request. Review reports before sharing. Older builds can include private information.
-- The 1.4.1 app and helper use Hardened Runtime. Ad-hoc signing does not establish publisher identity. Check the release checksum against the DMG. In Terminal, run `shasum -a 256 ~/Downloads/MyBuds-1.4.1-macOS-arm64.dmg` and compare the result with the release’s SHA-256 file.
+- The 1.4.2 app and helper use Hardened Runtime. Ad-hoc signing does not establish publisher identity. Check the release checksum against the DMG. In Terminal, run `shasum -a 256 ~/Downloads/MyBuds-1.4.2-macOS-arm64.dmg` and compare the result with the release’s SHA-256 file.
 - `bash test.sh` runs offline packet, state, profile, battery refresh timing, charging, slider, preference and release-check tests. It also runs the whole app against simulated earbuds and checks that every text exists in all 11 languages.
 - `MyBuds.app/Contents/MacOS/MyBuds --preview .build/previews` renders sample screens without a Bluetooth session.
 - Quit a running copy before using `MyBuds.app/Contents/MacOS/MyBuds --probe` to inspect a paired device for ten seconds. Append `--capture .build/live` for live renders. Live captures may show your Bluetooth name and personal preferences. Review them before sharing.
@@ -187,9 +187,11 @@ Have Buds3, Buds3 Pro or Buds4? [Volunteer to test or contribute code](CONTRIBUT
 
 The static site in `site/` is served by Vercel. The preview and EQ demo run locally in the browser without device permissions. **Check your download** reads the selected file only if its size matches the release, then compares a SHA-256 digest locally. The site’s content security policy blocks script-initiated network connections. The website and GitHub still receive ordinary page and download requests.
 
-For each release, update the versioned links, digest and byte count in `site/index.html`, then run `node Tests/site.mjs path/to/MyBuds-1.4.1-macOS-arm64.dmg` on the downloaded release with Node 20 or later. Use the actual release filename.
+For each release, update the versioned links, digest and byte count in `site/index.html`, then run `node Tests/site.mjs path/to/MyBuds-1.4.2-macOS-arm64.dmg` on the downloaded release with Node 20 or later. Use the actual release filename.
 
 ## Credits and license
+
+MyBuds is created and maintained by [Ryan Fernandes](https://github.com/ryanfer123).
 
 MyBuds is a modified version of [Budsy by Vedat Kılıç](https://github.com/vedatkilic/budsy/tree/c2b4ebb50638daa320a05261831a57be6744d37e). Its native menu bar architecture, Bluetooth transport, settings views and localization resources provided the starting point. The original copyright notice and [MIT license](LICENSE) are retained.
 
@@ -199,6 +201,6 @@ The Mac and Galaxy phone feature draws on [id6917824’s multipoint research and
 
 The SM-R540 implementation references the [Buds4 device specification](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient/Model/Specifications/Buds4DeviceSpec.cs), the [shorter Buds4 status test](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient.Tests/Buds4Pro/ExtendedStatusUpdateTests.cs) and [Samsung’s feature matrix](https://image-us.samsung.com/us/wearables/galaxy-buds4/images/Buds4_Series_Available_Features_by_Device.pdf).
 
-Product photography included in the 1.4.1 download and shown in the UI previews and website belongs to Samsung Electronics. The optional script references Samsung’s [Buds4](https://www.samsung.com/us/audio-sound/galaxy-buds4/), [Buds4 Pro](https://www.samsung.com/us/audio-sound/galaxy-buds4-pro/) and [UK black Pro](https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds4-pro-black-sm-r640nzkaeub/) galleries. Samsung images are outside the project’s MIT license.
+Product photography included in the 1.4.2 download and shown in the UI previews and website belongs to Samsung Electronics. The optional script references Samsung’s [Buds4](https://www.samsung.com/us/audio-sound/galaxy-buds4/), [Buds4 Pro](https://www.samsung.com/us/audio-sound/galaxy-buds4-pro/) and [UK black Pro](https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds4-pro-black-sm-r640nzkaeub/) galleries. Samsung images are outside the project’s MIT license.
 
 Buds4 series interoperability work also drew on local analysis of Samsung Galaxy Wearable and the separate Galaxy Buds plugin (`com.samsung.accessory.budsunitemgr`, version 9.0.10.3700) using [JADX](https://github.com/skylot/jadx), plus tests on paired hardware. The repository contains the Swift implementation. Samsung and Galaxy Buds are trademarks of Samsung Electronics. This is an independent project with no Samsung affiliation or endorsement.

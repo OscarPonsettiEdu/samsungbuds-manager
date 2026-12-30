@@ -242,3 +242,15 @@ struct BatteryRefreshSchedule {
         return true
     }
 }
+
+/// Notices a control channel that closed without telling the app. Some macOS
+/// builds report an open channel as closed from the start, so only a channel
+/// that has been seen open can be lost.
+struct LinkWatch {
+    private var wasOpen = false
+
+    mutating func isLost(open: Bool) -> Bool {
+        if open { wasOpen = true }
+        return wasOpen && !open
+    }
+}

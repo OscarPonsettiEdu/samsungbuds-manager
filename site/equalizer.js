@@ -73,5 +73,4 @@
   }
   draw(current);
   document.querySelector('#demo').hidden = false;
-  document.querySelector('.demo-link').hidden = false;
 })();
