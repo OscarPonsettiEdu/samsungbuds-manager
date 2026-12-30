@@ -32,6 +32,7 @@ swiftc -parse-as-library \
   Sources/Models/NoiseControlMode.swift \
   Sources/Models/FocusEQ.swift \
   Sources/Models/EqualizerPreset.swift \
+  Sources/Models/CustomEQGuard.swift \
   Sources/Models/TouchControls.swift \
   Sources/Diagnostics/DiagnosticsLog.swift \
   Sources/Bluetooth/MultipointProtocol.swift \

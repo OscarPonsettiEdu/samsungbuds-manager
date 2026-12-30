@@ -835,6 +835,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     func endSession() {
         caseFollowUp?.cancel()
+        eqCheck?.cancel()
         multipoint.stop()
         batteryRefreshTask?.cancel()
         batteryRefreshTask = nil
@@ -862,6 +863,11 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         )
         sendMessage(msg)
         // Only show a new mode after an acknowledgement or a device push.
+    }
+
+    private func noiseControlReported(_ mode: NoiseControlMode) {
+        if status.noiseControlMode != mode { verifyCustomEqualizer() }
+        status.noiseControlMode = mode
     }
 
     func setAmbientSound(enabled: Bool) {
@@ -959,7 +965,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         case .soundEffects where p.count == 2:
             if let pair = Buds4Settings.Pair(value,p[1]) { status.settings.effects = pair }
         case .noiseControls:
-            if let mode = NoiseControlMode(rawValue: Int(value)) { status.noiseControlMode = mode }
+            if let mode = NoiseControlMode(rawValue: Int(value)) { noiseControlReported(mode) }
         case .noiseReductionLevel where value <= 4: status.ancLevel = Int(value)
         case .ambientVolume where Int(value) <= (connectedModel?.maxAmbientVolume ?? 0): status.ambientSoundVolume = Int(value)
         case .balance where value <= 32: status.settings.balance = Int(value)
@@ -1076,6 +1082,36 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.customEqualizerEnabled = true
         status.equalizerPreset = .custom
         saveCustomEqualizer(intBands)
+    }
+
+    // MARK: - Keeping the custom curve
+
+    private static let recoveryKey = "restoreCustomEqualizer"
+    /// Off unless asked for: a curve the earbuds lost looks the same as a flat one
+    /// chosen on a phone.
+    private(set) var restoresCustomEqualizer = UserDefaults.standard.bool(forKey: recoveryKey)
+
+    func setRestoresCustomEqualizer(_ enabled: Bool) {
+        restoresCustomEqualizer = enabled
+        UserDefaults.standard.set(enabled, forKey: Self.recoveryKey)
+        if enabled { verifyCustomEqualizer() } else { eqCheck?.cancel() }
+    }
+
+    @ObservationIgnored private var eqGuard = CustomEQGuard()
+    @ObservationIgnored private var eqCheck: Task<Void, Never>?
+
+    /// Reads the curve again after something that can make the earbuds drop it.
+    private func verifyCustomEqualizer() {
+        guard restoresCustomEqualizer, connectedModel?.supportsCustomEqualizer == true else { return }
+        eqGuard.reset()
+        eqCheck?.cancel()
+        eqCheck = Task { @MainActor [weak self] in
+            do { try await Task.sleep(for: CustomEQGuard.settle) } catch { return }
+            guard let self else { return }
+            if self.status.equalizerPreset == .custom {
+                self.requestPresetCurves()
+            }
+        }
     }
 
     /// Updates a single custom EQ band in-place and re-pushes the table.
@@ -1373,7 +1409,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             // Pushed when the user changes ANC on the earbud itself.
             if !message.payload.isEmpty,
                let mode = NoiseControlMode(rawValue: Int(message.payload[0])) {
-                status.noiseControlMode = mode
+                noiseControlReported(mode)
             }
             // The push also says which earbuds are worn. Placement stays the
             // authority, so a mismatch only asks for a fresh status.
@@ -1471,14 +1507,24 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         for i in 0..<bandCount {
             custom.append(Int(Int8(bitPattern: payload[customStart + i])))
         }
-        // Prefer the current earbud curve, including a flat one.
-        if custom.count == 9 {
-            // CUSTOM_EQUALIZE (send) and the EQ graph are both fixed at 9 bands,
-            // so normalise here rather than letting a different firmware band
-            // count reach the UI.
-            status.customEqualizerBands = (0..<9).map {
-                custom.indices.contains($0) ? custom[$0] : 0
-            }
+        // CUSTOM_EQUALIZE (send) and the EQ graph are both fixed at 9 bands, so
+        // a different firmware band count never reaches the UI.
+        guard custom.count == 9 else { return }
+        let active = status.equalizerPreset == .custom
+        guard restoresCustomEqualizer, CustomEQGuard.isFlat(custom), let saved = savedCustomEqualizer() else {
+            // The earbuds' own curve wins, including a flat one.
+            status.customEqualizerBands = custom
+            // One set on another device is the one to protect from now on.
+            if active && !CustomEQGuard.isFlat(custom) { saveCustomEqualizer(custom) }
+            return
+        }
+        if eqGuard.restores(reported: custom, saved: saved, customActive: active) {
+            DiagnosticsLog.shared.log("custom EQ was reported flat, sending the saved one again")
+            setCustomEqualizer(bands: saved)
+        } else {
+            // The Buds4 Pro can report a flat table for a curve they are playing,
+            // so an empty one never hides the saved curve.
+            status.customEqualizerBands = saved
         }
     }
 
@@ -1491,11 +1537,15 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// domain and the user's curve would silently reset without this.
     private let legacyDomains = ["com.nivorbit.galaxybuds", "com.nivorbit.budsapp"]
 
+    private func savedCustomEqualizer() -> [Int]? {
+        guard let saved = UserDefaults.standard.array(forKey: customEQKey) as? [Int], saved.count == 9 else { return nil }
+        return saved
+    }
+
     /// Loads the saved custom EQ bands into `status`, if any. Called once on
     /// startup so the user's last custom curve survives reconnects/restarts.
     private func loadCustomEqualizer() {
-        if let saved = UserDefaults.standard.array(forKey: customEQKey) as? [Int],
-           saved.count == 9 {
+        if let saved = savedCustomEqualizer() {
             status.customEqualizerBands = saved
             return
         }
@@ -1570,6 +1620,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.ambientCustomRight = min(4,Int(p[30] & 15))
         status.sidetone = p[33] == 1
         status.ambientDuringCalls = p[34] == 0
+        if firstStatus { verifyCustomEqualizer() }
         if CommandLine.arguments.contains("--probe") {
             if firstStatus { requestHealth() }
             print("Placement", status.placementLeft, status.placementRight, "case", p[7], "flags", p[43])

@@ -110,6 +110,7 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 | Battery | **All Settings → Battery** shows the three levels, the same **In ear**, **Out of ear** and **In case** labels, whether the earbuds are in good shape and the time left. The estimate appears after at least 30 minutes of use and a 5% drop, and follows the lowest worn earbud. Only the average pace is stored on this Mac. **Details** has temperature, charge cycles, the main earbud and, on the Pro, case software. The formats come from GalaxyBudsClient's Buds4 Pro research and are covered by synthetic packets. |
 | Noise control | Off, Ambient, Adaptive and ANC. Drag the five-stop slider or use the step buttons. The Buds can reject modes while unworn. |
 | Sound | Presets, nine-band custom EQ, balance, adaptive EQ and volume, voice detect, siren detection, ambient customization and call settings. |
+| Custom EQ recovery | Off by default, so a flat curve set on a phone is left alone. Turn on **Restore my custom EQ** on the **Equalizer** page if the Buds lose your curve: when they report a flat one while Custom is active, MyBuds sends your saved curve again, at most twice. This can also replace a flat curve set on a phone. |
 | App presets | In EQ, choose a running app and a preset. While that app is in front, the preset affects all Mac audio. The previous preset is restored on leaving unless manually changed. An abrupt disconnection can leave the last preset active. |
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
 | Motion | Start a local 60-second preview of relative rotation, recenter or stop. Leaving the page stops the stream. No motion history is saved. |
@@ -145,7 +146,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
-- The lid animation was seen working with a physical Buds4 Pro. Time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
+- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.

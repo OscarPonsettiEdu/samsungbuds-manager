@@ -352,6 +352,21 @@ do {
 }
 print("PASS · case artwork follows the lid, each earbud and a lost link")
 
+do {
+    let flat = [Int](repeating: 0, count: 9), mine = [3, 2, 1, 0, 0, 0, 0, -1, -2]
+    var guardian = CustomEQGuard()
+    precondition(!guardian.restores(reported: flat, saved: mine, customActive: false))
+    precondition(!guardian.restores(reported: flat, saved: nil, customActive: true))
+    precondition(!guardian.restores(reported: flat, saved: flat, customActive: true))
+    precondition(!guardian.restores(reported: [0, 0, 0, 0, 0, 0, 0, 0, 1], saved: mine, customActive: true)) // set on the phone
+    precondition(guardian.restores(reported: flat, saved: mine, customActive: true))
+    precondition(guardian.restores(reported: flat, saved: mine, customActive: true))
+    precondition(!guardian.restores(reported: flat, saved: mine, customActive: true)) // no endless resending
+    guardian.reset()
+    precondition(guardian.restores(reported: flat, saved: mine, customActive: true))
+}
+print("PASS · dropped custom EQ is restored, other curves and refusals are respected")
+
 func verifyEstimate() {
     let suite = "MyBuds.Tests." + UUID().uuidString
     let defaults = UserDefaults(suiteName: suite)!

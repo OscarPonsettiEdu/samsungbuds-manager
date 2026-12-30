@@ -6,12 +6,12 @@ cd "$(dirname "$0")"
 mkdir -p .build
 
 rules() {
-  swiftc -module-cache-path "$PWD/.build/cache" Sources/Models/{LevelScale,Buds4Settings,BudsLaunchPolicy,LowBatteryAlertPolicy,FocusEQ,EqualizerPreset,BudsStatus,CaseScene,BatteryEstimate,BudsHealth,BudsModel,NoiseControlMode,TouchControls}.swift Sources/App/AppUpdates.swift Sources/App/MenuBarPreferences.swift Sources/Diagnostics/DiagnosticsLog.swift Sources/Bluetooth/{CRC16,MessageId,SppMessage,MultipointProtocol}.swift Tests/main.swift -o .build/check &&
+  swiftc -module-cache-path "$PWD/.build/cache" Sources/Models/{LevelScale,Buds4Settings,BudsLaunchPolicy,LowBatteryAlertPolicy,FocusEQ,EqualizerPreset,BudsStatus,CaseScene,CustomEQGuard,BatteryEstimate,BudsHealth,BudsModel,NoiseControlMode,TouchControls}.swift Sources/App/AppUpdates.swift Sources/App/MenuBarPreferences.swift Sources/Diagnostics/DiagnosticsLog.swift Sources/Bluetooth/{CRC16,MessageId,SppMessage,MultipointProtocol}.swift Tests/main.swift -o .build/check &&
   .build/check
 }
 
 session() {
-  swiftc -module-cache-path "$PWD/.build/cache" Sources/Models/{LevelScale,Buds4Settings,FocusEQ,EqualizerPreset,BudsStatus,CaseScene,BatteryEstimate,BudsHealth,BudsModel,NoiseControlMode,TouchControls}.swift Sources/App/MenuBarPreferences.swift Sources/Diagnostics/DiagnosticsLog.swift Sources/Bluetooth/*.swift Tests/Session/main.swift -o .build/session-check &&
+  swiftc -module-cache-path "$PWD/.build/cache" Sources/Models/{LevelScale,Buds4Settings,FocusEQ,EqualizerPreset,BudsStatus,CaseScene,CustomEQGuard,BatteryEstimate,BudsHealth,BudsModel,NoiseControlMode,TouchControls}.swift Sources/App/MenuBarPreferences.swift Sources/Diagnostics/DiagnosticsLog.swift Sources/Bluetooth/*.swift Tests/Session/main.swift -o .build/session-check &&
   .build/session-check
 }
 
@@ -35,12 +35,12 @@ app() {
     -emit-localized-strings -emit-localized-strings-path "$work/strings" \
     $sources Tests/Integration/{main,menus}.swift -o "$work/integration" || return 1
   python3 Tests/localization.py "$work/strings" || failed=1
-  for part in panel case settings pages; do
+  for part in panel eq case settings pages; do
     cp "$work/integration" "$work/mybuds-test-$part"
     "$work/mybuds-test-$part" "$part" > "$work/$part.log" 2>&1 & pids+=($!)
   done
   for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-  cat "$work"/{panel,case,settings,pages}.log
+  cat "$work"/{panel,eq,case,settings,pages}.log
   return $failed
 }
 
