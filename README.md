@@ -139,13 +139,13 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 - Includes Off, Ambient, Adaptive and ANC modes, three ambient volume steps, EQ, balance and gesture settings.
 - Omits Pro-only controls including ANC strength, custom ambient levels, voice and siren detection, and the ear tip fit test.
-- The lid animation was seen working with a physical Buds4 Pro. Time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Verified with synthetic packets for black and white Buds4 and offline UI previews. Pairing, battery values, reconnects and command responses still need a physical SM-R540.
 
 ### Galaxy Buds4 Pro · SM-R640
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
+- The lid animation was seen working with a physical Buds4 Pro. Time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.

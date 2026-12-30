@@ -195,6 +195,7 @@ final class Screen {
     await open("Equalizer", expects: "Next preset"); await goBack(to: "Motion & gaming")
     await open("Motion & gaming", expects: "Start preview"); await goBack(to: "Find earbuds")
     await open("Battery", expects: "Details")
+    for battery in ["Left battery", "Right battery", "Case battery"] { check(s.has(battery), "VoiceOver names the \(battery) on its page") }
     check(buds.count(.batteryCycles) == 1 && buds.count(.caseInfo) == 1, "battery details are asked for only on this page")
     await s.act("Details"); check(s.find("Details")?.value != "Collapsed", "battery details open")
     await goBack(to: "Find earbuds")
