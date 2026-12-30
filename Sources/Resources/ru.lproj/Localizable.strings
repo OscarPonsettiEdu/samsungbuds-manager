@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "%lld дн. назад";
+"%lld h ago" = "%lld ч назад";
+"%lld min ago" = "%lld мин назад";
 "%lld of %lld" = "%lld из %lld";
 "10s" = "10 с";
-"15% or less" = "15% или меньше";
 "15s" = "15 с";
 "360 Audio" = "Аудио 360";
 "5s" = "5 с";
 "About" = "О наушниках";
+"About %@ h left" = "Осталось около %@ ч";
 "Adapt sound" = "Адаптация звука";
 "Adaptive" = "Адаптивный";
 "Adaptive EQ" = "Адаптивный эквалайзер";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "Снижение фонового шума";
 "Balance" = "Баланс";
 "Bass Boost" = "Усиление баса";
+"Battery" = "Аккумулятор";
+"Battery alerts" = "Уведомления о заряде";
 "Battery refresh could not be sent" = "Не удалось обновить заряд";
 "Battery refresh requested" = "Запрошено обновление заряда";
+"Battery wear is within the normal range." = "Износ аккумулятора в пределах нормы.";
 "Black" = "Чёрный";
 "Blue" = "Синий";
 "Bluetooth access is off" = "Доступ к Bluetooth выключен";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "Bluetooth недоступен";
 "Boost dialogue" = "Усиление диалогов";
 "Boost voices" = "Усиление голосов";
+"Both batteries have seen a lot of use" = "Оба аккумулятора много использовались";
 "Both earbuds" = "Оба наушника";
+"Both earbuds are at 100%." = "Оба наушника заряжены на 100 %.";
 "Built-in connection watcher" = "Встроенное отслеживание подключения";
 "Call in progress" = "Идёт вызов";
 "Calls" = "Вызовы";
@@ -62,6 +70,7 @@
 "Case" = "Футляр";
 "Case battery" = "Заряд футляра";
 "Case level reported by a docked earbud." = "Заряд футляра сообщил наушник, лежащий внутри.";
+"Case software" = "ПО футляра";
 "Center" = "По центру";
 "Charging" = "Зарядка";
 "Charging case" = "Зарядный футляр";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "Выберите другой пресет или измените свой.";
 "Choose your earbuds" = "Выберите наушники";
 "Clear" = "Чистый";
+"Collapsed" = "Свёрнуто";
 "Connect" = "Подключить";
 "Connect on Mac" = "Подключить к Mac";
 "Connect your Buds" = "Подключите Buds";
 "Connected" = "Подключено";
+"Connected. %@" = "Подключено. %@";
 "Connecting…" = "Подключение…";
 "Connection help" = "Помощь с подключением";
 "Controls" = "Управление";
@@ -96,10 +107,12 @@
 "Custom" = "Свой";
 "Customize ambient sound" = "Настроить окружающий звук";
 "Decline calls" = "Отклонение вызова";
+"Details" = "Подробнее";
 "Device" = "Устройство";
 "Diagnostics" = "Диагностика";
 "Disconnect" = "Отключить";
 "Disconnect from this Mac" = "Отключить от этого Mac";
+"Disconnected" = "Отключён";
 "Disconnected from Mac" = "Отключено от Mac";
 "Double pinch for next track" = "Двойное сжатие — следующий трек";
 "Drag to adjust" = "Перетащите для настройки";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "Голосовые команды наушников";
 "Earbuds" = "Наушники";
 "Earbuds and case" = "Наушники и футляр";
+"Earbuds charged" = "Наушники заряжены";
 "Edit a copy" = "Изменить копию";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "Включите MyBuds в разделе Конфиденциальность и безопасность → Bluetooth.";
 "Enabled for this connection only." = "Включено только для этого подключения.";
 "Equalizer" = "Эквалайзер";
 "Equalizer preset" = "Пресет эквалайзера";
+"Estimated from your recent listening" = "Оценка по недавнему прослушиванию";
+"Expanded" = "Развёрнуто";
 "Experimental controls" = "Экспериментальное управление";
 "Experimental · current connection" = "Экспериментально · текущее подключение";
 "Extra features" = "Дополнительные функции";
@@ -127,6 +143,7 @@
 "Full" = "Полный";
 "Galaxy Buds battery low" = "Galaxy Buds разряжаются";
 "Gaming mode" = "Игровой режим";
+"Give them a few minutes to cool down." = "Дайте им остыть несколько минут.";
 "Gold" = "Золотой";
 "Good seal" = "Хорошо прилегает";
 "Gray" = "Серый";
@@ -141,6 +158,7 @@
 "In ear" = "В ухе";
 "In range" = "Рядом";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "В «Быстрых командах» создайте команду. Добавьте **Открыть приложение** и выберите **MyBuds**.";
+"Just now" = "Только что";
 "Keep both connected" = "Не отключать оба устройства";
 "Last docked reading: %@." = "Последние данные из футляра: %@.";
 "Last gesture" = "Последний жест";
@@ -149,14 +167,19 @@
 "Launch at login" = "Запускать при входе";
 "Left" = "Левый";
 "Left battery" = "Заряд левого наушника";
+"Left charge cycles" = "Циклы зарядки, левый";
 "Left cycle" = "Левый цикл";
 "Left earbud" = "Левый наушник";
+"Left temperature" = "Температура, левый";
+"Less than 1 h left" = "Осталось меньше 1 ч";
 "Level unavailable" = "Уровень недоступен";
+"Lid closed" = "Крышка закрыта";
+"Listening time may be shorter than when new." = "Время работы может быть меньше, чем у новых.";
 "Looking for your paired Galaxy Buds." = "Поиск сопряжённых Galaxy Buds.";
 "Loudness normalization" = "Выравнивание громкости";
 "Low" = "Низкий";
 "Low battery" = "Низкий заряд";
-"Low battery alerts" = "Предупреждения о низком заряде";
+"Low battery, fully charged or an earbud left out" = "Низкий заряд, полная зарядка или забытый наушник";
 "Lowest battery" = "Наименьший заряд";
 "Mac & Galaxy phone" = "Mac и телефон Galaxy";
 "Mac has audio focus" = "Звук идёт с Mac";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Настройки для Mac";
 "Mac ready" = "Mac готов";
 "Mac setup declined" = "Настройка Mac отклонена";
+"Main earbud" = "Основной наушник";
 "Media playback" = "Воспроизведение";
 "Menu bar icon" = "Значок в строке меню";
 "Model" = "Модель";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "У вас последняя версия MyBuds.";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · Правый щелчок: режимы и эквалайзер";
 "MyBuds · Right-click for quick controls" = "MyBuds · Правый щелчок: быстрое управление";
+"Needs attention" = "Требует внимания";
 "Next preset" = "Следующий пресет";
 "No reading" = "Нет данных";
 "No reply from the Buds" = "Buds не отвечают";
@@ -220,6 +245,7 @@
 "Purple" = "Пурпурный";
 "Put an earbud inside and open the lid to check case charging." = "Положите наушник в футляр и откройте крышку, чтобы проверить заряд.";
 "Put both earbuds in and start the test to check the seal." = "Вставьте оба наушника и запустите тест, чтобы проверить прилегание.";
+"Put it back to keep it charged." = "Положите его обратно, чтобы он был заряжен.";
 "Quick controls" = "Быстрое управление";
 "Quit" = "Выход";
 "Quit MyBuds" = "Завершить MyBuds";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "Повторить настройку Mac";
 "Right" = "Правый";
 "Right battery" = "Заряд правого наушника";
+"Right charge cycles" = "Циклы зарядки, правый";
 "Right cycle" = "Правый цикл";
 "Right earbud" = "Правый наушник";
+"Right temperature" = "Температура, правый";
 "Rotation from your starting position" = "Поворот от начального положения";
 "Samsung’s firmware update guide" = "Руководство Samsung по обновлению прошивки";
 "Seamless earbud connection" = "Бесшовное подключение наушников";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "Фоновый объект недоступен. Откройте MyBuds из папки «Программы» и повторите.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds сохраняют эти параметры. Эффект для звука Mac может отличаться.";
 "The case reports external power." = "Футляр подключён к питанию.";
+"The left battery has seen a lot of use" = "Левый аккумулятор много использовался";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "Основной наушник держит связь Bluetooth и может разряжаться быстрее. Заряд футляра обновляется, когда внутри есть наушник.";
+"The right battery has seen a lot of use" = "Правый аккумулятор много использовался";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "Эти переключатели меняют параметры наушников. Для Аудио 360 от Samsung нужно совместимое устройство.";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "Для сброса выключите «Не отключать оба устройства» и закройте футляр с обоими наушниками.";
 "Treble Boost" = "Усиление высоких";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "Выключить открытие при подключении";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Включите Bluetooth, чтобы подключить Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Включите бесшовное подключение наушников";
-"Unavailable" = "Недоступно";
 "Unrecognized Buds status. Controls unavailable." = "Неизвестное состояние Buds. Управление недоступно.";
 "Use your Galaxy phone to check for and install earbud updates." = "Проверяйте и устанавливайте обновления наушников на телефоне Galaxy.";
 "Uses the language set on your earbuds" = "Используется язык, заданный в наушниках";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "Наденьте наушник для выбора";
 "Wear both earbuds for all modes." = "Для всех режимов наденьте оба наушника.";
 "White" = "Белый";
+"Your earbuds are in good shape" = "Наушники в хорошем состоянии";
+"Your earbuds are too warm. Let them cool down." = "Наушники слишком нагрелись. Дайте им остыть.";
+"Your earbuds are warm" = "Наушники нагрелись";
 "Your firmware may ignore these requests." = "Прошивка может игнорировать эти запросы.";
+"Your left earbud isn’t in the case" = "Левый наушник не в футляре";
+"Your right earbud isn’t in the case" = "Правый наушник не в футляре";

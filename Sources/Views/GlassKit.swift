@@ -1,4 +1,14 @@
+import AppKit
 import SwiftUI
+
+extension Color {
+    /// The panel's blue for text, lines and icons. Independent of the Mac's accent colour.
+    static let buds = Color(nsColor: NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.44, green: 0.76, blue: 1, alpha: 1)
+            : NSColor(srgbRed: 0.08, green: 0.32, blue: 0.82, alpha: 1)
+    })
+}
 
 extension View {
     /// Use native Liquid Glass for interactive layers only.
@@ -22,6 +32,38 @@ private struct SettingSurface: ViewModifier {
         content
             .background(scheme == .dark ? Color.white.opacity(0.075) : Color.white.opacity(0.70),
                         in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+}
+
+/// Where an earbud is: a filled blue ear when worn, an outlined ear when not, the case when inside.
+struct EarbudPlace: View {
+    let placement: BudsStatus.Placement
+
+    var text: String {
+        switch placement {
+        case .wearing: String(localized: "In ear")
+        case .notWearing: String(localized: "Out of ear")
+        case .inCase, .inClosedCase: String(localized: "In case")
+        case .unknown: String(localized: "Disconnected")
+        }
+    }
+    var symbol: String? {
+        switch placement {
+        case .wearing: "ear.fill"
+        case .notWearing: "ear"
+        case .inCase, .inClosedCase: "airpods.chargingcase.fill"
+        case .unknown: nil
+        }
+    }
+
+    var body: some View {
+        let worn = placement == .wearing
+        HStack(spacing: 3) {
+            if let symbol { Image(systemName: symbol).font(.system(size: 11, weight: .medium)) }
+            Text(verbatim: text).font(.caption.weight(worn ? .semibold : .medium))
+        }
+        .foregroundStyle(worn ? Color.buds : Color.secondary)
+        .lineLimit(1).minimumScaleFactor(0.85).frame(height: 14)
     }
 }
 

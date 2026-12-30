@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "%lld일 전";
+"%lld h ago" = "%lld시간 전";
+"%lld min ago" = "%lld분 전";
 "%lld of %lld" = "%lld / %lld";
 "10s" = "10초";
-"15% or less" = "15% 이하";
 "15s" = "15초";
 "360 Audio" = "360 오디오";
 "5s" = "5초";
 "About" = "정보";
+"About %@ h left" = "약 %@시간 남음";
 "Adapt sound" = "사운드 맞춤";
 "Adaptive" = "적응형";
 "Adaptive EQ" = "적응형 EQ";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "배경 소음 감소";
 "Balance" = "밸런스";
 "Bass Boost" = "베이스 부스트";
+"Battery" = "배터리";
+"Battery alerts" = "배터리 알림";
 "Battery refresh could not be sent" = "배터리를 새로 고칠 수 없음";
 "Battery refresh requested" = "배터리 새로 고침 요청됨";
+"Battery wear is within the normal range." = "배터리 마모가 정상 범위입니다.";
 "Black" = "블랙";
 "Blue" = "블루";
 "Bluetooth access is off" = "Bluetooth 접근이 꺼져 있음";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "Bluetooth를 사용할 수 없음";
 "Boost dialogue" = "대화 강조";
 "Boost voices" = "음성 강조";
+"Both batteries have seen a lot of use" = "양쪽 배터리를 많이 사용했습니다";
 "Both earbuds" = "양쪽 이어버드";
+"Both earbuds are at 100%." = "양쪽 이어버드가 100%입니다.";
 "Built-in connection watcher" = "내장 연결 감지";
 "Call in progress" = "통화 중";
 "Calls" = "통화";
@@ -62,6 +70,7 @@
 "Case" = "케이스";
 "Case battery" = "케이스 배터리";
 "Case level reported by a docked earbud." = "케이스에 넣은 이어버드가 알려 준 잔량입니다.";
+"Case software" = "케이스 소프트웨어";
 "Center" = "가운데";
 "Charging" = "충전 중";
 "Charging case" = "충전 케이스";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "다른 프리셋을 고르거나 사용자 설정을 편집하세요.";
 "Choose your earbuds" = "이어버드 선택";
 "Clear" = "선명하게";
+"Collapsed" = "접힘";
 "Connect" = "연결";
 "Connect on Mac" = "Mac에 연결";
 "Connect your Buds" = "Buds 연결";
 "Connected" = "연결됨";
+"Connected. %@" = "연결됨. %@";
 "Connecting…" = "연결 중…";
 "Connection help" = "연결 도움말";
 "Controls" = "제어";
@@ -96,10 +107,12 @@
 "Custom" = "사용자 설정";
 "Customize ambient sound" = "주변 소리 맞춤 설정";
 "Decline calls" = "전화 거절";
+"Details" = "세부사항";
 "Device" = "기기";
 "Diagnostics" = "진단";
 "Disconnect" = "연결 해제";
 "Disconnect from this Mac" = "이 Mac에서 연결 해제";
+"Disconnected" = "연결 안 됨";
 "Disconnected from Mac" = "Mac에서 연결 해제됨";
 "Double pinch for next track" = "두 번 꼬집어 다음 곡";
 "Drag to adjust" = "드래그하여 조절";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "이어버드 음성 명령";
 "Earbuds" = "이어버드";
 "Earbuds and case" = "이어버드와 케이스";
+"Earbuds charged" = "이어버드 충전 완료";
 "Edit a copy" = "사본 편집";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "개인정보 보호 및 보안 → Bluetooth에서 MyBuds를 켜세요.";
 "Enabled for this connection only." = "이번 연결에만 적용됩니다.";
 "Equalizer" = "이퀄라이저";
 "Equalizer preset" = "이퀄라이저 프리셋";
+"Estimated from your recent listening" = "최근 사용량을 기준으로 한 추정치";
+"Expanded" = "펼쳐짐";
 "Experimental controls" = "실험적 제어";
 "Experimental · current connection" = "실험적 기능 · 현재 연결";
 "Extra features" = "추가 기능";
@@ -127,6 +143,7 @@
 "Full" = "완충";
 "Galaxy Buds battery low" = "Galaxy Buds 배터리 부족";
 "Gaming mode" = "게임 모드";
+"Give them a few minutes to cool down." = "몇 분 동안 식히세요.";
 "Gold" = "골드";
 "Good seal" = "잘 맞음";
 "Gray" = "그레이";
@@ -141,6 +158,7 @@
 "In ear" = "착용 중";
 "In range" = "근처에 있음";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "단축어에서 새 단축어를 만드세요. **앱 열기**를 추가하고 **MyBuds**를 선택하세요.";
+"Just now" = "방금";
 "Keep both connected" = "둘 다 연결 유지";
 "Last docked reading: %@." = "케이스에서 마지막 측정: %@.";
 "Last gesture" = "마지막 제스처";
@@ -149,14 +167,19 @@
 "Launch at login" = "로그인 시 실행";
 "Left" = "왼쪽";
 "Left battery" = "왼쪽 배터리";
+"Left charge cycles" = "왼쪽 충전 횟수";
 "Left cycle" = "왼쪽 순환";
 "Left earbud" = "왼쪽 이어버드";
+"Left temperature" = "왼쪽 온도";
+"Less than 1 h left" = "1시간 미만 남음";
 "Level unavailable" = "잔량 확인 불가";
+"Lid closed" = "뚜껑 닫힘";
+"Listening time may be shorter than when new." = "새 제품일 때보다 사용 시간이 짧을 수 있습니다.";
 "Looking for your paired Galaxy Buds." = "페어링된 Galaxy Buds를 찾는 중입니다.";
 "Loudness normalization" = "음량 평준화";
 "Low" = "부족";
 "Low battery" = "배터리 부족";
-"Low battery alerts" = "배터리 부족 알림";
+"Low battery, fully charged or an earbud left out" = "배터리 부족, 완충 또는 두고 온 이어버드";
 "Lowest battery" = "가장 낮은 배터리";
 "Mac & Galaxy phone" = "Mac 및 Galaxy 휴대폰";
 "Mac has audio focus" = "Mac이 오디오 사용 중";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Mac 환경설정";
 "Mac ready" = "Mac 준비됨";
 "Mac setup declined" = "Mac 설정이 거부됨";
+"Main earbud" = "주 이어버드";
 "Media playback" = "미디어 재생";
 "Menu bar icon" = "메뉴 막대 아이콘";
 "Model" = "모델";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "MyBuds가 최신 버전입니다.";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · 오른쪽 클릭하여 듣기 모드 및 EQ";
 "MyBuds · Right-click for quick controls" = "MyBuds · 오른쪽 클릭하여 빠른 제어";
+"Needs attention" = "확인 필요";
 "Next preset" = "다음 프리셋";
 "No reading" = "데이터 없음";
 "No reply from the Buds" = "Buds가 응답하지 않음";
@@ -220,6 +245,7 @@
 "Purple" = "퍼플";
 "Put an earbud inside and open the lid to check case charging." = "케이스 충전 상태를 보려면 이어버드를 넣고 뚜껑을 여세요.";
 "Put both earbuds in and start the test to check the seal." = "양쪽 이어버드를 착용하고 테스트를 시작해 밀착도를 확인하세요.";
+"Put it back to keep it charged." = "충전 상태를 유지하려면 다시 넣으세요.";
 "Quick controls" = "빠른 제어";
 "Quit" = "종료";
 "Quit MyBuds" = "MyBuds 종료";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "Mac 설정 다시 시도";
 "Right" = "오른쪽";
 "Right battery" = "오른쪽 배터리";
+"Right charge cycles" = "오른쪽 충전 횟수";
 "Right cycle" = "오른쪽 순환";
 "Right earbud" = "오른쪽 이어버드";
+"Right temperature" = "오른쪽 온도";
 "Rotation from your starting position" = "시작 위치에서의 회전";
 "Samsung’s firmware update guide" = "Samsung 펌웨어 업데이트 안내";
 "Seamless earbud connection" = "끊김 없는 이어버드 연결";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "백그라운드 항목을 사용할 수 없습니다. 응용 프로그램에서 MyBuds를 열고 다시 시도하세요.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds가 이 설정을 저장합니다. Mac 오디오에 미치는 효과는 다를 수 있습니다.";
 "The case reports external power." = "케이스가 전원에 연결되어 있습니다.";
+"The left battery has seen a lot of use" = "왼쪽 배터리를 많이 사용했습니다";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "주 이어버드는 Bluetooth 연결을 유지하므로 더 빨리 닳을 수 있습니다. 케이스 잔량은 이어버드가 들어 있을 때 업데이트됩니다.";
+"The right battery has seen a lot of use" = "오른쪽 배터리를 많이 사용했습니다";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "이 스위치는 이어버드 설정을 바꿉니다. Samsung 360 오디오에는 호환 기기가 필요합니다.";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "재설정하려면 ‘둘 다 연결 유지’를 끄고 양쪽 이어버드를 넣은 채 케이스를 닫으세요.";
 "Treble Boost" = "트레블 부스트";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "연결 시 열기 끄기";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Galaxy Buds를 연결하려면 Bluetooth를 켜세요.";
 "Turn on Seamless earbud connection" = "끊김 없는 이어버드 연결을 켜세요";
-"Unavailable" = "사용할 수 없음";
 "Unrecognized Buds status. Controls unavailable." = "Buds 상태를 인식할 수 없습니다. 제어를 사용할 수 없습니다.";
 "Use your Galaxy phone to check for and install earbud updates." = "이어버드 업데이트는 Galaxy 휴대폰에서 확인하고 설치하세요.";
 "Uses the language set on your earbuds" = "이어버드에 설정된 언어를 사용합니다";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "전환하려면 이어버드를 착용하세요";
 "Wear both earbuds for all modes." = "모든 모드를 사용하려면 양쪽을 착용하세요.";
 "White" = "화이트";
+"Your earbuds are in good shape" = "이어버드 상태가 좋습니다";
+"Your earbuds are too warm. Let them cool down." = "이어버드가 너무 뜨겁습니다. 식히세요.";
+"Your earbuds are warm" = "이어버드가 따뜻합니다";
 "Your firmware may ignore these requests." = "펌웨어가 이 요청을 무시할 수 있습니다.";
+"Your left earbud isn’t in the case" = "왼쪽 이어버드가 케이스에 없습니다";
+"Your right earbud isn’t in the case" = "오른쪽 이어버드가 케이스에 없습니다";

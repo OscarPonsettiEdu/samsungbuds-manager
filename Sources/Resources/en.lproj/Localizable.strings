@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "%lld d ago";
+"%lld h ago" = "%lld h ago";
+"%lld min ago" = "%lld min ago";
 "%lld of %lld" = "%lld of %lld";
 "10s" = "10s";
-"15% or less" = "15% or less";
 "15s" = "15s";
 "360 Audio" = "360 Audio";
 "5s" = "5s";
 "About" = "About";
+"About %@ h left" = "About %@ h left";
 "Adapt sound" = "Adapt sound";
 "Adaptive" = "Adaptive";
 "Adaptive EQ" = "Adaptive EQ";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "Background noise reduction";
 "Balance" = "Balance";
 "Bass Boost" = "Bass Boost";
+"Battery" = "Battery";
+"Battery alerts" = "Battery alerts";
 "Battery refresh could not be sent" = "Battery refresh could not be sent";
 "Battery refresh requested" = "Battery refresh requested";
+"Battery wear is within the normal range." = "Battery wear is within the normal range.";
 "Black" = "Black";
 "Blue" = "Blue";
 "Bluetooth access is off" = "Bluetooth access is off";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "Bluetooth unavailable";
 "Boost dialogue" = "Boost dialogue";
 "Boost voices" = "Boost voices";
+"Both batteries have seen a lot of use" = "Both batteries have seen a lot of use";
 "Both earbuds" = "Both earbuds";
+"Both earbuds are at 100%." = "Both earbuds are at 100%.";
 "Built-in connection watcher" = "Built-in connection watcher";
 "Call in progress" = "Call in progress";
 "Calls" = "Calls";
@@ -62,6 +70,7 @@
 "Case" = "Case";
 "Case battery" = "Case battery";
 "Case level reported by a docked earbud." = "Case level reported by a docked earbud.";
+"Case software" = "Case software";
 "Center" = "Center";
 "Charging" = "Charging";
 "Charging case" = "Charging case";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "Choose another preset or edit Custom.";
 "Choose your earbuds" = "Choose your earbuds";
 "Clear" = "Clear";
+"Collapsed" = "Collapsed";
 "Connect" = "Connect";
 "Connect on Mac" = "Connect on Mac";
 "Connect your Buds" = "Connect your Buds";
 "Connected" = "Connected";
+"Connected. %@" = "Connected. %@";
 "Connecting…" = "Connecting…";
 "Connection help" = "Connection help";
 "Controls" = "Controls";
@@ -96,10 +107,12 @@
 "Custom" = "Custom";
 "Customize ambient sound" = "Customize ambient sound";
 "Decline calls" = "Decline calls";
+"Details" = "Details";
 "Device" = "Device";
 "Diagnostics" = "Diagnostics";
 "Disconnect" = "Disconnect";
 "Disconnect from this Mac" = "Disconnect from this Mac";
+"Disconnected" = "Disconnected";
 "Disconnected from Mac" = "Disconnected from Mac";
 "Double pinch for next track" = "Double pinch for next track";
 "Drag to adjust" = "Drag to adjust";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "Earbud voice commands";
 "Earbuds" = "Earbuds";
 "Earbuds and case" = "Earbuds and case";
+"Earbuds charged" = "Earbuds charged";
 "Edit a copy" = "Edit a copy";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "Enable MyBuds in Privacy & Security → Bluetooth.";
 "Enabled for this connection only." = "Enabled for this connection only.";
 "Equalizer" = "Equalizer";
 "Equalizer preset" = "Equalizer preset";
+"Estimated from your recent listening" = "Estimated from your recent listening";
+"Expanded" = "Expanded";
 "Experimental controls" = "Experimental controls";
 "Experimental · current connection" = "Experimental · current connection";
 "Extra features" = "Extra features";
@@ -127,6 +143,7 @@
 "Full" = "Full";
 "Galaxy Buds battery low" = "Galaxy Buds battery low";
 "Gaming mode" = "Gaming mode";
+"Give them a few minutes to cool down." = "Give them a few minutes to cool down.";
 "Gold" = "Gold";
 "Good seal" = "Good seal";
 "Gray" = "Gray";
@@ -141,6 +158,7 @@
 "In ear" = "In ear";
 "In range" = "In range";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**.";
+"Just now" = "Just now";
 "Keep both connected" = "Keep both connected";
 "Last docked reading: %@." = "Last docked reading: %@.";
 "Last gesture" = "Last gesture";
@@ -149,14 +167,19 @@
 "Launch at login" = "Launch at login";
 "Left" = "Left";
 "Left battery" = "Left battery";
+"Left charge cycles" = "Left charge cycles";
 "Left cycle" = "Left cycle";
 "Left earbud" = "Left earbud";
+"Left temperature" = "Left temperature";
+"Less than 1 h left" = "Less than 1 h left";
 "Level unavailable" = "Level unavailable";
+"Lid closed" = "Lid closed";
+"Listening time may be shorter than when new." = "Listening time may be shorter than when new.";
 "Looking for your paired Galaxy Buds." = "Looking for your paired Galaxy Buds.";
 "Loudness normalization" = "Loudness normalization";
 "Low" = "Low";
 "Low battery" = "Low battery";
-"Low battery alerts" = "Low battery alerts";
+"Low battery, fully charged or an earbud left out" = "Low battery, fully charged or an earbud left out";
 "Lowest battery" = "Lowest battery";
 "Mac & Galaxy phone" = "Mac & Galaxy phone";
 "Mac has audio focus" = "Mac has audio focus";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Mac preferences";
 "Mac ready" = "Mac ready";
 "Mac setup declined" = "Mac setup declined";
+"Main earbud" = "Main earbud";
 "Media playback" = "Media playback";
 "Menu bar icon" = "Menu bar icon";
 "Model" = "Model";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "MyBuds is up to date.";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · Right-click for listening modes and EQ";
 "MyBuds · Right-click for quick controls" = "MyBuds · Right-click for quick controls";
+"Needs attention" = "Needs attention";
 "Next preset" = "Next preset";
 "No reading" = "No reading";
 "No reply from the Buds" = "No reply from the Buds";
@@ -220,6 +245,7 @@
 "Purple" = "Purple";
 "Put an earbud inside and open the lid to check case charging." = "Put an earbud inside and open the lid to check case charging.";
 "Put both earbuds in and start the test to check the seal." = "Put both earbuds in and start the test to check the seal.";
+"Put it back to keep it charged." = "Put it back to keep it charged.";
 "Quick controls" = "Quick controls";
 "Quit" = "Quit";
 "Quit MyBuds" = "Quit MyBuds";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "Retry Mac setup";
 "Right" = "Right";
 "Right battery" = "Right battery";
+"Right charge cycles" = "Right charge cycles";
 "Right cycle" = "Right cycle";
 "Right earbud" = "Right earbud";
+"Right temperature" = "Right temperature";
 "Rotation from your starting position" = "Rotation from your starting position";
 "Samsung’s firmware update guide" = "Samsung’s firmware update guide";
 "Seamless earbud connection" = "Seamless earbud connection";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "The background item is unavailable. Open MyBuds from Applications and try again.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "The Buds save these preferences. Their effect on Mac audio may vary.";
 "The case reports external power." = "The case reports external power.";
+"The left battery has seen a lot of use" = "The left battery has seen a lot of use";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside.";
+"The right battery has seen a lot of use" = "The right battery has seen a lot of use";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device.";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "To reset, turn off Keep both connected and close the case with both buds inside.";
 "Treble Boost" = "Treble Boost";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "Turn off open on connection";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Turn on Bluetooth to connect your Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Turn on Seamless earbud connection";
-"Unavailable" = "Unavailable";
 "Unrecognized Buds status. Controls unavailable." = "Unrecognized Buds status. Controls unavailable.";
 "Use your Galaxy phone to check for and install earbud updates." = "Use your Galaxy phone to check for and install earbud updates.";
 "Uses the language set on your earbuds" = "Uses the language set on your earbuds";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "Wear an earbud to switch";
 "Wear both earbuds for all modes." = "Wear both earbuds for all modes.";
 "White" = "White";
+"Your earbuds are in good shape" = "Your earbuds are in good shape";
+"Your earbuds are too warm. Let them cool down." = "Your earbuds are too warm. Let them cool down.";
+"Your earbuds are warm" = "Your earbuds are warm";
 "Your firmware may ignore these requests." = "Your firmware may ignore these requests.";
+"Your left earbud isn’t in the case" = "Your left earbud isn’t in the case";
+"Your right earbud isn’t in the case" = "Your right earbud isn’t in the case";

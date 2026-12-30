@@ -132,6 +132,72 @@ let flat = [Int](repeating: 0, count: 9)
     print("PASS · live packets, presets and the custom curve")
 }
 
+@MainActor func caseAndPlacement() async {
+    let (app, buds) = setUp()
+    func scene() -> CaseScene { app.status.scene(connected: app.isConnected) }
+    check(scene() == .out && app.status.isLeftWearing, "worn")
+    buds.move(0x31); check(scene() == .open(left: true, right: false), "left one back in the case")
+    buds.move(0x33); check(scene() == .open(left: true, right: true), "both in, lid open")
+    buds.move(0x44); check(scene() == .closed, "lid closed")
+    buds.move(0x33); buds.disconnect(); check(scene() == .closed, "closing the lid ends the link")
+    buds.connect(app)
+    buds.move(0x13); check(scene() == .open(left: false, right: true), "left one taken out alone")
+    buds.move(0x14); check(scene() == .shut(left: false, right: true), "lid closed over the other one")
+    buds.move(0x13); check(scene() == .open(left: false, right: true), "and opened again")
+    buds.move(0x10); check(scene() == .shut(left: false, right: true), "the one inside goes quiet as the lid closes")
+    buds.move(0x10); check(scene() == .shut(left: false, right: true), "and stays there")
+    buds.move(0x13); check(scene() == .open(left: false, right: true), "until the lid opens")
+    buds.move(0x11); buds.move(0x10); check(scene() == .out, "an earbud lost while worn is not in the case")
+    buds.move(0x33); buds.move(0x30); check(scene() == .open(left: true, right: true), "one of two going quiet leaves the lid open")
+    buds.move(0x31); buds.move(0x01); check(scene() == .shut(left: true, right: false), "the same on the left")
+    let rim = CaseHinge.outline.map { CaseHinge.point(CaseHinge.lid($0.x, $0.y, 0, angle: 0)) }
+    check(rim.allSatisfy { CaseHinge.bodyPath.boundingRect.insetBy(dx: -4, dy: -4).contains($0) }, "a closed lid sits on the case")
+    let front = [0.0, 0.4, 0.9, CaseHinge.openAngle].map { CaseHinge.point(CaseHinge.lid(0, 1, 0, angle: $0)).y }
+    check(front == front.sorted(by: >), "the front of the lid only rises while it opens: \(front)")
+    let still = CaseHinge.lid(0.4, -0.94, 0, angle: 1.7), start = CaseHinge.lid(0.4, -0.94, 0, angle: 0.6)
+    check(abs(still.y - start.y) < 0.001 && abs(still.z - start.z) < 0.001, "the hinge itself stays put")
+    let shown = ShownCase(), open = CaseScene.open(left: true, right: true), panel = Date(), t = Date()
+    shown.show(.closed, connected: false, panel: panel, now: t)
+    check(shown.waiting(.out, known: false, panel: panel) == .closed, "the case stays closed while connecting")
+    check(shown.start(for: open, connected: true, panel: panel, now: t) == .closed, "with the panel open, a new connection opens the lid")
+    shown.show(open, connected: true, panel: panel, now: t)
+    check(shown.start(for: open, connected: true, panel: panel, now: t) == nil, "but only once")
+    check(shown.start(for: .closed, connected: false, panel: panel, now: t) == open, "a lost link closes it")
+    shown.show(.closed, connected: true, panel: panel, now: t + 1)
+    check(shown.start(for: .closed, connected: false, panel: panel, now: t + 1.3) == open, "a lid still closing finishes")
+    check(shown.start(for: .closed, connected: false, panel: panel, now: t + 3) == nil, "a closed one stays")
+    check(shown.start(for: open, connected: false, panel: nil) == nil && shown.start(for: .closed, connected: false, panel: panel + 9) == nil, "reopening the panel plays nothing")
+    check(BudsArt.glow(for: 359) != BudsArt.glow(for: 360), "black and white have their own light")
+    for (id, color) in [(359, BudsStatus.DeviceColor.black), (360, .white), (355, .black), (356, .white)] {
+        let app = BluetoothManager(), buds = FakeBuds()
+        buds.modelID = id
+        guard id >= 359 else { continue }
+        buds.connect(app)
+        check(app.status.deviceColor == color && app.artworkID == id, "finish \(id) is recognised")
+    }
+    print("PASS · case, single earbuds and black or white from live packets")
+}
+
+@MainActor func caseAge() async {
+    let (app, _) = setUp()
+    // The age of the case reading is right each time the panel opens.
+    app.status.restoreCaseReading(percent: 60, date: Date().addingTimeInterval(-57))
+    let opening = Opening()
+    let panel = await Screen(OpeningView(app: app, opening: opening))
+    func age() -> Bool { panel.controls.contains { $0.spoken.contains(String(localized: "\(1) min ago")) } }
+    check(panel.find("Case battery")?.spoken.contains("60%") == true && !age(), "less than a minute old")
+    await pause(3.2)
+    opening.at = .now; await pause(0.3)
+    check(age(), "a minute old by the time the panel opens: \(panel.controls.map { $0.label + " " + $0.spoken })")
+    panel.close()
+    print("PASS · the age of the case reading is current when the panel opens")
+}
+@Observable @MainActor final class Opening { var at: Date? }
+struct OpeningView: View {
+    let app: BluetoothManager, opening: Opening
+    var body: some View { MenuPopoverView(bluetooth: app) {}.environment(\.budsPresentation, opening.at) }
+}
+
 let application = NSApplication.shared
 application.setActivationPolicy(.accessory)
 Task { @MainActor in
@@ -139,6 +205,7 @@ Task { @MainActor in
     // test.sh runs the parts side by side, each under its own name and preferences.
     let parts: [String: @MainActor () async -> Void] = [
         "panel": { await packets(); await quickPanel() },
+        "case": { await caseAndPlacement(); await caseAge() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }
     ]

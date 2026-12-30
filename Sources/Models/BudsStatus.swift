@@ -10,21 +10,59 @@ final class BudsStatus: @unchecked Sendable {
     private(set) var isLeftCharging = false
     private(set) var isRightCharging = false
     var settings = Buds4Settings()
+    var health = BudsHealth()
+    var overheating = false
+    /// Last levels from an earbud that has since dropped its link, for example in a closed case.
+    private(set) var lastLeft: Int?
+    private(set) var lastRight: Int?
+    private var caseReadingIsRestored = false
+    /// Closing the lid turns off an earbud inside, which then reports nothing.
+    private var wentQuietLeft = false
+    private var wentQuietRight = false
+
+    /// Where an earbud is, including one that went quiet inside the case.
+    func placement(left: Bool) -> Placement {
+        (left ? wentQuietLeft : wentQuietRight) ? .inClosedCase : left ? placementLeft : placementRight
+    }
 
     var bothDocked: Bool { placementLeft.isInCase && placementRight.isInCase }
     var docked: Bool { placementLeft.isInCase || placementRight.isInCase }
     var caseLive: Bool { docked && (batteryCase > 0 || caseCharging) }
     var displayedCaseLevel: Int { caseLive ? batteryCase : lastCaseReading?.percent ?? 0 }
-    var caseLabel: String {
+    var lidClosed: Bool { placementLeft == .inClosedCase || placementRight == .inClosedCase }
+    var caseLabel: String { caseLabel(now: Date()) }
+    func caseLabel(now: Date) -> String {
         if caseCharging { return String(localized: "Charging") }
-        if caseLive { return batteryCase == 100 ? String(localized: "Full") : String(localized: "In range") }
-        return lastCaseReading == nil ? String(localized: "No reading") : String(localized: "Last reported")
+        if caseLive { return batteryCase == 100 ? String(localized: "Full") : lidClosed ? String(localized: "Lid closed") : String(localized: "In range") }
+        guard let reading = lastCaseReading else { return String(localized: "No reading") }
+        guard let date = reading.date else { return String(localized: "Last reported") }
+        let minutes = max(0, Int(now.timeIntervalSince(date) / 60))
+        if minutes < 1 { return String(localized: "Just now") }
+        if minutes < 60 { return String(localized: "\(minutes) min ago") }
+        return minutes < 1440 ? String(localized: "\(minutes / 60) h ago") : String(localized: "\(minutes / 1440) d ago")
+    }
+    /// A disconnected earbud reports no level, so fall back to its last one.
+    func displayedLevel(left: Bool) -> (percent: Int, live: Bool) {
+        let level = left ? batteryLeft : batteryRight
+        let known = left ? lastLeft : lastRight
+        if (left ? placementLeft : placementRight) == .unknown, let known { return (known, false) }
+        return (level, true)
+    }
+
+    /// Bring back the reading saved by an earlier session. An undated copy with
+    /// the same percentage is that reading; a different one is newer.
+    func restoreCaseReading(percent: Int, date: Date) {
+        guard !docked else { return }
+        if let current = lastCaseReading, current.date != nil || current.percent != percent { return }
+        lastCaseReading = (percent, date)
+        caseReadingIsRestored = true
     }
     var caseHint: String {
         if caseLive { return caseCharging ? String(localized: "The case reports external power.") : String(localized: "Case level reported by a docked earbud.") }
         let hint = String(localized: "Put an earbud inside and open the lid to check case charging.")
         guard let date = lastCaseReading?.date else { return hint }
-        return String(localized: "Last docked reading: \(date.formatted(date: .omitted, time: .shortened)).") + " " + hint
+        let day: Date.FormatStyle.DateStyle = Calendar.current.isDateInToday(date) ? .omitted : .abbreviated
+        return String(localized: "Last docked reading: \(date.formatted(date: day, time: .shortened)).") + " " + hint
     }
 
     /// A worn earbud can repeat the case percentage it saw before removal.
@@ -33,8 +71,13 @@ final class BudsStatus: @unchecked Sendable {
                      now: Date = Date()) {
         batteryLeft = left <= 100 ? Int(left) : 0
         batteryRight = right <= 100 ? Int(right) : 0
+        let before = (left: self.placement(left: true), right: self.placement(left: false))
         placementLeft = Placement(rawValue: Int(placement >> 4)) ?? .unknown
         placementRight = Placement(rawValue: Int(placement & 15)) ?? .unknown
+        wentQuietLeft = placementLeft == .unknown && before.left.isInCase
+        wentQuietRight = placementRight == .unknown && before.right.isInCase
+        if placementLeft != .unknown && batteryLeft > 0 { lastLeft = batteryLeft }
+        if placementRight != .unknown && batteryRight > 0 { lastRight = batteryRight }
         isLeftWearing = placementLeft == .wearing
         isRightWearing = placementRight == .wearing
         isLeftCharging = flags & 16 != 0 && !isLeftWearing
@@ -42,9 +85,18 @@ final class BudsStatus: @unchecked Sendable {
         caseCharging = docked && flags & 1 != 0
         let level = (1...100).contains(caseLevel) ? Int(caseLevel) : 0
         batteryCase = docked ? level : 0
-        if level > 0 && (docked || lastCaseReading == nil) {
+        // The case was used elsewhere since the saved reading if a worn earbud disagrees with it.
+        let outdated = caseReadingIsRestored && lastCaseReading?.percent != level
+        if level > 0 && (docked || lastCaseReading == nil || outdated) {
             lastCaseReading = (level, docked ? now : nil)
+            caseReadingIsRestored = false
         }
+    }
+
+    /// Wear bits sent with a noise control change: 16 left, 1 right.
+    func disagreesWithWear(_ bits: UInt8) -> Bool {
+        guard bits & ~17 == 0 else { return false }
+        return (bits & 16 != 0) != isLeftWearing || (bits & 1 != 0) != isRightWearing
     }
 
     var isLeftWearing: Bool = false

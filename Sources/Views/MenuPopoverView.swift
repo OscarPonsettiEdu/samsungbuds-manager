@@ -13,10 +13,13 @@ struct MenuPopoverView: View {
     @State private var refreshFeedback: RefreshFeedback = .ready
     @Environment(\.colorScheme) var scheme
     @Environment(\.accessibilityReduceMotion) var reduceMotion
+    /// Set while the panel is open.
+    @Environment(\.budsPresentation) private var presentation
+    @State private var shown = ShownCase()
     private enum Page { case equalizer, sound, controls, motion, find }
     private var showsProgress: Bool { bluetooth.isConnecting || bluetooth.access == .checking || bluetooth.access == .awaiting }
     @Namespace private var modeSelection
-    private var tint: Color { scheme == .dark ? Color(red: 0.44, green: 0.76, blue: 1) : Color(red: 0.08, green: 0.32, blue: 0.82) }
+    private var tint: Color { .buds }
     private var status: BudsStatus { bluetooth.status }
     private var oneWorn: Bool { status.isLeftWearing || status.isRightWearing }
     private var bothWorn: Bool { status.isLeftWearing && status.isRightWearing }
@@ -62,6 +65,10 @@ struct MenuPopoverView: View {
                         header
                         if let note = bluetooth.feedback {
                             Text(verbatim: note).font(.caption).foregroundStyle(.secondary)
+                        }
+                        if status.overheating {
+                            Label("Your earbuds are too warm. Let them cool down.", systemImage: "thermometer.high")
+                                .font(.callout).foregroundStyle(.orange)
                         }
                         if status.settings.hasStatus {
                             power
@@ -123,16 +130,19 @@ struct MenuPopoverView: View {
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 5) {
                     Circle().fill(.green).frame(width: 6, height: 6).accessibilityHidden(true)
-                    Text("Connected")
+                    Text(bluetooth.timeLeft ?? String(localized: "Connected")).lineLimit(1)
+                        .accessibilityLabel(bluetooth.timeLeft.map { Text("Connected. \($0)") } ?? Text("Connected"))
+                        .help(bluetooth.timeLeft == nil ? "" : "Estimated from your recent listening")
                     if status.settings.hasStatus { refreshButton }
                 }
                 .font(.callout.weight(.medium)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            let docked = status.bothDocked
-            let canTurn = !docked && NSImage(named: "Buds-\(status.settings.modelID)-inner") != nil
+            // Closed until the first status says where the earbuds are.
+            let scene = status.settings.hasStatus ? status.scene(connected: true) : .closed
+            let canTurn = scene == .out && NSImage(named: "Buds-\(status.settings.modelID)-inner") != nil
             Button { showOuter.toggle() } label: {
-                BudsArt(model: bluetooth.artworkID, side: docked ? .docked : showOuter ? .outer : .inner, animateOpening: true)
+                liveArt(showOuter ? .outer : .inner, scene, connected: true)
                     .frame(width: 110, height: 80)
                     .contentShape(Rectangle())
             }
@@ -148,7 +158,7 @@ struct MenuPopoverView: View {
                 }
             }
             .background {
-                RadialGradient(colors: [tint.opacity(0.24), .clear], center: .center,
+                RadialGradient(colors: [BudsArt.glow(for: bluetooth.artworkID).opacity(scheme == .dark ? 0.34 : 0.42), .clear], center: .center,
                                startRadius: 4, endRadius: 75)
                     .frame(width: 152, height: 152)
             }
@@ -157,18 +167,23 @@ struct MenuPopoverView: View {
 
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
-            batteryCell("Left", "Left battery", "airpod.left", status.batteryLeft, charging: status.isLeftCharging,
-                        state: placement(status.placementLeft))
+            batteryCell("Left", "Left battery", "airpod.left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
+                        state: placement(status.placement(left: true)), historical: !status.displayedLevel(left: true).live)
             Divider()
-            batteryCell("Right", "Right battery", "airpod.right", status.batteryRight, charging: status.isRightCharging,
-                        state: placement(status.placementRight))
+            batteryCell("Right", "Right battery", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
+                        state: placement(status.placement(left: false)), historical: !status.displayedLevel(left: false).live)
             Divider()
-            batteryCell("Case", "Case battery", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
-                        state: status.caseLabel, historical: !status.caseLive)
-                .help(status.caseHint)
+            // "5 min ago" has to move on by itself, but only while someone can see it.
+            if presentation == nil { caseCell } else { TimelineView(.everyMinute) { _ in caseCell } }
         }.fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 14).padding(.vertical, 13)
         .background(surface, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+
+    private var caseCell: some View {
+        batteryCell("Case", "Case battery", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
+                    state: status.caseLabel, historical: !status.caseLive)
+            .help(status.caseHint)
     }
 
     private var refreshButton: some View {
@@ -196,36 +211,41 @@ struct MenuPopoverView: View {
         }.font(.caption.weight(.medium))
     }
 
-    private func placement(_ value: BudsStatus.Placement) -> String {
-        switch value {
-        case .wearing: return String(localized: "In ear")
-        case .notWearing: return String(localized: "Out of ear")
-        case .inCase, .inClosedCase: return String(localized: "In case")
-        case .unknown: return String(localized: "Unavailable")
-        }
+    private func placement(_ value: BudsStatus.Placement) -> EarbudPlace { EarbudPlace(placement: value) }
+
+    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
+                             state: EarbudPlace, historical: Bool = false) -> some View {
+        batteryCell(label, spokenLabel, symbol, value, charging: charging, state: state.text, place: state, historical: historical)
     }
 
-    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String,
-                             _ value: Int, charging: Bool, state: String, historical: Bool = false) -> some View {
+    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
+                             state: String, place: EarbudPlace? = nil, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
         let green = scheme == .dark ? Color(red: 0.30, green: 0.91, blue: 0.61) :
                                      Color(red: 0.0, green: 0.43, blue: 0.25)
         let amber = scheme == .dark ? Color.orange : Color(red: 0.64, green: 0.30, blue: 0.02)
         let color = historical ? Color.secondary : (low ? amber : green)
-        let caption = charging ? String(localized: "Charging") : state
+        let power = String(localized: "Charging")
         let spoken = [hasLevel ? "\(value)%" : String(localized: "Level unavailable"),
-                      low ? String(localized: "Low battery") : nil, caption].compactMap { $0 }.joined(separator: ", ")
+                      low ? String(localized: "Low battery") : nil,
+                      charging && state != power ? power : nil, state].compactMap { $0 }.joined(separator: ", ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Image(systemName: symbol)
                     .frame(width: 16)
                 Text(label).lineLimit(1).minimumScaleFactor(0.8)
             }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(verbatim: hasLevel ? "\(value)%" : "—")
-                .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
-                .foregroundStyle(historical ? Color.secondary : ink)
-                .contentTransition(reduceMotion ? .identity : .numericText())
+            // The battery's own news sits by its number; the line below says where the earbud is.
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(verbatim: hasLevel ? "\(value)%" : "—")
+                    .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(historical ? Color.secondary : ink)
+                    .contentTransition(reduceMotion ? .identity : .numericText())
+                    .fixedSize()
+                if charging { Image(systemName: "bolt.fill").font(.system(size: 12)).foregroundStyle(color) }
+                else if low { Text("Low").font(.caption.weight(.medium)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.85) }
+            }
             GeometryReader { proxy in
                 Capsule().fill(.secondary.opacity(0.17)).overlay(alignment: .leading) {
                     if hasLevel {
@@ -236,11 +256,11 @@ struct MenuPopoverView: View {
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: value)
             }.frame(height: 4)
             HStack(spacing: 3) {
-                if charging { Image(systemName: "bolt.fill") }
-                else if historical && hasLevel { Image(systemName: "clock") }
-                Text(verbatim: low ? "\(String(localized: "Low")) · \(caption)" : caption)
-            }.font(.caption).lineLimit(1).minimumScaleFactor(0.85)
-                .foregroundStyle(charging || low ? color : Color.secondary)
+                // An earbud in a closed case has its own symbol; grey already says the level is old.
+                if historical && hasLevel && !charging && place?.symbol == nil { Image(systemName: "clock") }
+                if let place { place } else { Text(verbatim: state) }
+            }.font(.caption).lineLimit(1).minimumScaleFactor(0.85).frame(height: 14)
+                .foregroundStyle(charging && place == nil ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(spokenLabel))
@@ -432,9 +452,17 @@ struct MenuPopoverView: View {
         .padding(.vertical, 14)
     }
 
+    private func liveArt(_ side: BudsArt.Side, _ scene: CaseScene, connected: Bool) -> some View {
+        BudsArt(model: bluetooth.artworkID, side: side, scene: scene,
+                from: shown.start(for: scene, connected: connected, panel: presentation))
+            .onChange(of: scene, initial: true) { _, next in shown.show(next, connected: connected, panel: presentation) }
+            .onChange(of: presentation) { _, panel in shown.show(scene, connected: connected, panel: panel) }
+    }
+
     private var disconnected: some View {
         VStack(spacing: 12) {
-            BudsArt(model: bluetooth.artworkID, side: .inner, animateOpening: true)
+            liveArt(.inner, shown.waiting(status.scene(connected: false), known: status.placementLeft != .unknown || status.placementRight != .unknown,
+                                          panel: presentation), connected: false)
                 .frame(width: 150, height: 110)
             Text(connectionCopy.title).font(.system(size: 19, weight: .bold, design: .rounded))
             if !showsProgress || bluetooth.access == .awaiting {

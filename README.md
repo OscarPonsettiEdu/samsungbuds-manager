@@ -13,7 +13,7 @@ Check batteries, switch noise control and adjust nine-band EQ from the Mac menu 
 
 *Buds4 Pro in dark mode and Buds4 in light mode, shown with sample data. Liquid Glass is most visible in the live panel.*
 
-The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. When both buds report being docked, the panel shows their case. The opening animation respects **System Settings → Accessibility → Display → Reduce motion**.
+The connection screen shows the last pair MyBuds recognized. It remembers only the product and finish code. With no history, it shows the black Pro pair. Once connected, click the earbud photo to switch between the inner and outer views. The picture follows the real case: the lid turns on its hinge with yours, including while the panel stays open and when one earbud is still in the case. Only the earbud you take out lifts. Black and white pairs each show their own photos. The animations respect **System Settings → Accessibility → Display → Reduce motion**.
 
 [Equalizer in dark mode](Docs/MyBuds-Equalizer-Dark.png) · [Equalizer in light mode](Docs/MyBuds-Equalizer.png) · [Earbud controls](Docs/MyBuds-Controls.png)
 
@@ -94,7 +94,7 @@ For repeat builds, pass an existing, consistent Apple code-signing identity. Set
 
 ## Extra features
 
-The quick panel shows battery levels, noise control, strength and EQ. Open **All Settings** for playback gestures, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar and battery alert options.
+The quick panel shows battery levels, where each earbud is, noise control, strength and EQ. After enough listening, it also shows about how many hours are left. Open **All Settings** for playback gestures, battery details, Find earbuds and Mac & Galaxy phone. **Mac preferences** groups launch, menu bar and battery alert options.
 
 Turn on **All Settings → Extra features** for quick shortcuts, app-specific EQ, motion, experimental gaming and head gestures, advanced sound and call controls, and **About → Copy diagnostics**. [See the switch](Docs/MyBuds-Extras.png).
 
@@ -106,13 +106,14 @@ The table covers the Pro model with Extra features enabled. See the [standard mo
 
 | Area | Controls and behavior |
 | --- | --- |
-| Power | Left, right and case levels, charging indicators and wearing status. Battery and charging update automatically while connected, even with the panel closed. The panel uses updates pushed by the Buds and checks for fresh readings in the background when none arrive. Click the refresh arrow beside **Connected** to send one immediate request if a reading looks stuck. **Requested** means the request was sent, not that a new level has arrived. When neither earbud is docked the case may repeat an old percentage, labeled Last reported. Open the lid with an earbud inside to get a fresh case reading. A dash means no level is available. |
+| Power | Left, right and case levels. Each earbud shows **In ear**, **Out of ear** or **In case**, with a matching symbol: a filled ear when worn, an outlined ear when not, and the case when it is inside. Charging and **Low** sit beside the percentage. Battery and charging update automatically while connected, even with the panel closed. The panel uses updates pushed by the Buds and checks for fresh readings in the background when none arrive. Click the refresh arrow beside **Connected** to send one immediate request if a reading looks stuck. **Requested** means the request was sent, not that a new level has arrived. The case has no link of its own, so a docked earbud reports its level. With none docked, the panel shows the last docked reading and its age, or Last reported when the age is unknown. That reading is kept for up to seven days on this Mac. An earbud that drops its link keeps its last level, marked with a clock. A dash means no level is available. |
+| Battery | **All Settings → Battery** shows the three levels, the same **In ear**, **Out of ear** and **In case** labels, whether the earbuds are in good shape and the time left. The estimate appears after at least 30 minutes of use and a 5% drop, and follows the lowest worn earbud. Only the average pace is stored on this Mac. **Details** has temperature, charge cycles, the main earbud and, on the Pro, case software. The formats come from GalaxyBudsClient's Buds4 Pro research and are covered by synthetic packets. |
 | Noise control | Off, Ambient, Adaptive and ANC. Drag the five-stop slider or use the step buttons. The Buds can reject modes while unworn. |
 | Sound | Presets, nine-band custom EQ, balance, adaptive EQ and volume, voice detect, siren detection, ambient customization and call settings. |
 | App presets | In EQ, choose a running app and a preset. While that app is in front, the preset affects all Mac audio. The previous preset is restored on leaving unless manually changed. An abrupt disconnection can leave the last preset active. |
 | Earbud controls | Pinch, hold, swipe, left and right assignments, noise cycles and auto-pause. Assistant and app actions depend on host support. |
 | Motion | Start a local 60-second preview of relative rotation, recenter or stop. Leaving the page stops the stream. No motion history is saved. |
-| Low battery alerts | Optional macOS notifications for fresh, noncharging earbud or case readings at 15% or less. Enable in **All Settings → Mac preferences**. No alerts for last-reported case levels. |
+| Battery alerts | Optional macOS notifications, off by default: 15% or less on a fresh, noncharging reading, earbuds fully charged, or one earbud out of the case and not worn for ten minutes. Each comes once. Enable in **All Settings → Mac preferences**. No alerts for last-reported case levels. |
 | Utilities | Local finder, fit test and firmware version. Remove both earbuds before using the finder. Its sound stops on exit or after 15 seconds. |
 
 ## Mac and Galaxy phone
@@ -138,6 +139,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 - Includes Off, Ambient, Adaptive and ANC modes, three ambient volume steps, EQ, balance and gesture settings.
 - Omits Pro-only controls including ANC strength, custom ambient levels, voice and siren detection, and the ear tip fit test.
+- The lid animation was seen working with a physical Buds4 Pro. Time left, the charged and left-out alerts and the battery details are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Verified with synthetic packets for black and white Buds4 and offline UI previews. Pairing, battery values, reconnects and command responses still need a physical SM-R540.
 
 ### Galaxy Buds4 Pro · SM-R640
@@ -193,7 +195,7 @@ MyBuds is created and maintained by [Ryan Fernandes](https://github.com/ryanfer1
 
 MyBuds is a modified version of [Budsy by Vedat Kılıç](https://github.com/vedatkilic/budsy/tree/c2b4ebb50638daa320a05261831a57be6744d37e). Its native menu bar architecture, Bluetooth transport, settings views and localization resources provided the starting point. The original copyright notice and [MIT license](LICENSE) are retained.
 
-Thank you to [Tim Schneeberger and the GalaxyBudsClient contributors](https://github.com/timschneeb/GalaxyBudsClient) for their public protocol research. The [extended status decoder](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient/Message/Decoder/ExtendedStatusUpdateDecoder.cs) and [Buds4 Pro fixtures](https://github.com/timschneeb/GalaxyBudsClient/tree/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient.Tests/Buds4Pro) helped cross-check the SM-R640 layout.
+Thank you to [Tim Schneeberger and the GalaxyBudsClient contributors](https://github.com/timschneeb/GalaxyBudsClient) for their public protocol research. The temperature, battery cycle and case formats follow its [self test](https://github.com/timschneeb/GalaxyBudsClient/pull/830) and [home page](https://github.com/timschneeb/GalaxyBudsClient/pull/831) work. The [extended status decoder](https://github.com/timschneeb/GalaxyBudsClient/blob/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient/Message/Decoder/ExtendedStatusUpdateDecoder.cs) and [Buds4 Pro fixtures](https://github.com/timschneeb/GalaxyBudsClient/tree/89fb91e2c8e6a05975691f2133b750cfb4a1fce8/GalaxyBudsClient.Tests/Buds4Pro) helped cross-check the SM-R640 layout.
 
 The Mac and Galaxy phone feature draws on [id6917824’s multipoint research and device reports](https://github.com/timschneeb/GalaxyBudsClient/pull/729) and [hoshsadiq’s Buds4 Pro macOS focus experiments](https://github.com/hoshsadiq/buds4-pro-poc). MyBuds implements its own Swift session and playback policy.
 

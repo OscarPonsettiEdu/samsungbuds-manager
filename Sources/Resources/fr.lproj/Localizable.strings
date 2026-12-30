@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "il y a %lld j";
+"%lld h ago" = "il y a %lld h";
+"%lld min ago" = "il y a %lld min";
 "%lld of %lld" = "%lld sur %lld";
 "10s" = "10 s";
-"15% or less" = "15 % ou moins";
 "15s" = "15 s";
 "360 Audio" = "Audio 360";
 "5s" = "5 s";
 "About" = "À propos";
+"About %@ h left" = "Environ %@ h restantes";
 "Adapt sound" = "Adapter le son";
 "Adaptive" = "Adaptatif";
 "Adaptive EQ" = "Égaliseur adaptatif";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "Réduction du bruit de fond";
 "Balance" = "Balance";
 "Bass Boost" = "Amplification des basses";
+"Battery" = "Batterie";
+"Battery alerts" = "Alertes de batterie";
 "Battery refresh could not be sent" = "Impossible d’actualiser la batterie";
 "Battery refresh requested" = "Actualisation de la batterie demandée";
+"Battery wear is within the normal range." = "L’usure de la batterie est normale.";
 "Black" = "Noir";
 "Blue" = "Bleu";
 "Bluetooth access is off" = "L’accès au Bluetooth est désactivé";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "Bluetooth indisponible";
 "Boost dialogue" = "Renforcer les dialogues";
 "Boost voices" = "Renforcer les voix";
+"Both batteries have seen a lot of use" = "Les deux batteries ont beaucoup servi";
 "Both earbuds" = "Les deux écouteurs";
+"Both earbuds are at 100%." = "Les deux écouteurs sont à 100 %.";
 "Built-in connection watcher" = "Détection de connexion intégrée";
 "Call in progress" = "Appel en cours";
 "Calls" = "Appels";
@@ -62,6 +70,7 @@
 "Case" = "Boîtier";
 "Case battery" = "Batterie du boîtier";
 "Case level reported by a docked earbud." = "Niveau du boîtier indiqué par un écouteur rangé.";
+"Case software" = "Logiciel du boîtier";
 "Center" = "Centrer";
 "Charging" = "En charge";
 "Charging case" = "Boîtier de charge";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "Choisissez un autre préréglage ou modifiez Personnalisé.";
 "Choose your earbuds" = "Choisir vos écouteurs";
 "Clear" = "Clair";
+"Collapsed" = "Réduit";
 "Connect" = "Connecter";
 "Connect on Mac" = "Connecter au Mac";
 "Connect your Buds" = "Connectez vos Buds";
 "Connected" = "Connecté";
+"Connected. %@" = "Connecté. %@";
 "Connecting…" = "Connexion…";
 "Connection help" = "Aide à la connexion";
 "Controls" = "Commandes";
@@ -96,10 +107,12 @@
 "Custom" = "Personnalisé";
 "Customize ambient sound" = "Personnaliser le son ambiant";
 "Decline calls" = "Refuser les appels";
+"Details" = "Détails";
 "Device" = "Appareil";
 "Diagnostics" = "Diagnostics";
 "Disconnect" = "Déconnecter";
 "Disconnect from this Mac" = "Déconnecter de ce Mac";
+"Disconnected" = "Déconnecté";
 "Disconnected from Mac" = "Déconnecté du Mac";
 "Double pinch for next track" = "Double pincement pour le titre suivant";
 "Drag to adjust" = "Faites glisser pour régler";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "Commandes vocales des écouteurs";
 "Earbuds" = "Écouteurs";
 "Earbuds and case" = "Écouteurs et boîtier";
+"Earbuds charged" = "Écouteurs chargés";
 "Edit a copy" = "Modifier une copie";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "Activez MyBuds dans Confidentialité et sécurité → Bluetooth.";
 "Enabled for this connection only." = "Activé pour cette connexion uniquement.";
 "Equalizer" = "Égaliseur";
 "Equalizer preset" = "Préréglage de l’égaliseur";
+"Estimated from your recent listening" = "Estimation d’après vos dernières écoutes";
+"Expanded" = "Développé";
 "Experimental controls" = "Commandes expérimentales";
 "Experimental · current connection" = "Expérimental · connexion en cours";
 "Extra features" = "Fonctions supplémentaires";
@@ -127,6 +143,7 @@
 "Full" = "Plein";
 "Galaxy Buds battery low" = "Batterie des Galaxy Buds faible";
 "Gaming mode" = "Mode jeu";
+"Give them a few minutes to cool down." = "Laissez-les refroidir quelques minutes.";
 "Gold" = "Or";
 "Good seal" = "Bon ajustement";
 "Gray" = "Gris";
@@ -141,6 +158,7 @@
 "In ear" = "À l’oreille";
 "In range" = "À portée";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "Dans Raccourcis, créez un raccourci. Ajoutez **Ouvrir l’app** et choisissez **MyBuds**.";
+"Just now" = "À l’instant";
 "Keep both connected" = "Garder les deux connectés";
 "Last docked reading: %@." = "Dernière mesure dans le boîtier : %@.";
 "Last gesture" = "Dernier geste";
@@ -149,14 +167,19 @@
 "Launch at login" = "Lancer à l’ouverture de session";
 "Left" = "Gauche";
 "Left battery" = "Batterie gauche";
+"Left charge cycles" = "Cycles de charge gauche";
 "Left cycle" = "Cycle gauche";
 "Left earbud" = "Écouteur gauche";
+"Left temperature" = "Température gauche";
+"Less than 1 h left" = "Moins de 1 h restante";
 "Level unavailable" = "Niveau indisponible";
+"Lid closed" = "Couvercle fermé";
+"Listening time may be shorter than when new." = "L’autonomie peut être plus courte qu’à l’état neuf.";
 "Looking for your paired Galaxy Buds." = "Recherche de vos Galaxy Buds jumelés.";
 "Loudness normalization" = "Normalisation du volume";
 "Low" = "Faible";
 "Low battery" = "Batterie faible";
-"Low battery alerts" = "Alertes de batterie faible";
+"Low battery, fully charged or an earbud left out" = "Batterie faible, charge complète ou écouteur oublié";
 "Lowest battery" = "Batterie la plus faible";
 "Mac & Galaxy phone" = "Mac et téléphone Galaxy";
 "Mac has audio focus" = "Le Mac a la priorité audio";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Préférences du Mac";
 "Mac ready" = "Mac prêt";
 "Mac setup declined" = "Configuration du Mac refusée";
+"Main earbud" = "Écouteur principal";
 "Media playback" = "Lecture multimédia";
 "Menu bar icon" = "Icône de la barre des menus";
 "Model" = "Modèle";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "MyBuds est à jour.";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · Clic droit pour les modes d’écoute et l’égaliseur";
 "MyBuds · Right-click for quick controls" = "MyBuds · Clic droit pour les commandes rapides";
+"Needs attention" = "À vérifier";
 "Next preset" = "Préréglage suivant";
 "No reading" = "Aucune donnée";
 "No reply from the Buds" = "Pas de réponse des Buds";
@@ -220,6 +245,7 @@
 "Purple" = "Pourpre";
 "Put an earbud inside and open the lid to check case charging." = "Rangez un écouteur et ouvrez le couvercle pour vérifier la charge du boîtier.";
 "Put both earbuds in and start the test to check the seal." = "Insérez les deux écouteurs et lancez le test pour vérifier l’étanchéité.";
+"Put it back to keep it charged." = "Rangez-le pour qu’il reste chargé.";
 "Quick controls" = "Commandes rapides";
 "Quit" = "Quitter";
 "Quit MyBuds" = "Quitter MyBuds";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "Réessayer la configuration du Mac";
 "Right" = "Droite";
 "Right battery" = "Batterie droite";
+"Right charge cycles" = "Cycles de charge droit";
 "Right cycle" = "Cycle droit";
 "Right earbud" = "Écouteur droit";
+"Right temperature" = "Température droite";
 "Rotation from your starting position" = "Rotation depuis la position de départ";
 "Samsung’s firmware update guide" = "Guide Samsung de mise à jour du firmware";
 "Seamless earbud connection" = "Connexion fluide des écouteurs";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "L’élément en arrière-plan est indisponible. Ouvrez MyBuds depuis Applications et réessayez.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Les Buds enregistrent ces préférences. L’effet sur le son du Mac peut varier.";
 "The case reports external power." = "Le boîtier est branché.";
+"The left battery has seen a lot of use" = "La batterie gauche a beaucoup servi";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "L’écouteur principal gère la liaison Bluetooth et peut donc se décharger plus vite. Le niveau du boîtier s’actualise quand il contient un écouteur.";
+"The right battery has seen a lot of use" = "La batterie droite a beaucoup servi";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "Ces options règlent les préférences des écouteurs. L’Audio 360 de Samsung nécessite un appareil compatible.";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "Pour réinitialiser, désactivez Garder les deux connectés et fermez le boîtier avec les deux écouteurs.";
 "Treble Boost" = "Amplification des aigus";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "Désactiver l’ouverture à la connexion";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Activez le Bluetooth pour connecter vos Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Activez Connexion fluide des écouteurs";
-"Unavailable" = "Indisponible";
 "Unrecognized Buds status. Controls unavailable." = "État des Buds non reconnu. Commandes indisponibles.";
 "Use your Galaxy phone to check for and install earbud updates." = "Utilisez votre téléphone Galaxy pour mettre à jour les écouteurs.";
 "Uses the language set on your earbuds" = "Utilise la langue réglée sur vos écouteurs";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "Mettez un écouteur pour changer";
 "Wear both earbuds for all modes." = "Mettez les deux écouteurs pour tous les modes.";
 "White" = "Blanc";
+"Your earbuds are in good shape" = "Vos écouteurs sont en bon état";
+"Your earbuds are too warm. Let them cool down." = "Vos écouteurs sont trop chauds. Laissez-les refroidir.";
+"Your earbuds are warm" = "Vos écouteurs sont chauds";
 "Your firmware may ignore these requests." = "Votre firmware peut ignorer ces demandes.";
+"Your left earbud isn’t in the case" = "Votre écouteur gauche n’est pas dans le boîtier";
+"Your right earbud isn’t in the case" = "Votre écouteur droit n’est pas dans le boîtier";
