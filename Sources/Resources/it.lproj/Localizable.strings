@@ -60,6 +60,7 @@
 "Cancel" = "Annulla";
 "Can’t reach the Buds" = "Impossibile raggiungere le Buds";
 "Case" = "Custodia";
+"Case battery" = "Batteria della custodia";
 "Case level reported by a docked earbud." = "Livello della custodia comunicato da un auricolare inserito.";
 "Center" = "Centra";
 "Charging" = "In carica";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "Controlla le impostazioni Bluetooth del Mac.";
 "Checking Bluetooth" = "Controllo del Bluetooth";
 "Checking…" = "Controllo…";
+"Choose" = "Scegli";
 "Choose Allow in the macOS Bluetooth dialog." = "Scegli Consenti nella finestra Bluetooth di macOS.";
 "Choose another preset or edit Custom." = "Scegli un altro preset o modifica Personalizzato.";
 "Choose your earbuds" = "Scegli i tuoi auricolari";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "Effetto sulla latenza non verificato";
 "Launch at login" = "Avvia all’accesso";
 "Left" = "Sinistro";
+"Left battery" = "Batteria auricolare sinistro";
 "Left cycle" = "Ciclo sinistro";
 "Left earbud" = "Auricolare sinistro";
 "Level unavailable" = "Livello non disponibile";
@@ -237,6 +240,7 @@
 "Reset to flat" = "Reimposta su piatto";
 "Retry Mac setup" = "Riprova configurazione Mac";
 "Right" = "Destro";
+"Right battery" = "Batteria auricolare destro";
 "Right cycle" = "Ciclo destro";
 "Right earbud" = "Auricolare destro";
 "Rotation from your starting position" = "Rotazione dalla posizione iniziale";

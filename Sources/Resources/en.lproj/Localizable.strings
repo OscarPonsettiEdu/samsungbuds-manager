@@ -60,6 +60,7 @@
 "Cancel" = "Cancel";
 "Can’t reach the Buds" = "Can’t reach the Buds";
 "Case" = "Case";
+"Case battery" = "Case battery";
 "Case level reported by a docked earbud." = "Case level reported by a docked earbud.";
 "Center" = "Center";
 "Charging" = "Charging";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "Check your Mac’s Bluetooth settings.";
 "Checking Bluetooth" = "Checking Bluetooth";
 "Checking…" = "Checking…";
+"Choose" = "Choose";
 "Choose Allow in the macOS Bluetooth dialog." = "Choose Allow in the macOS Bluetooth dialog.";
 "Choose another preset or edit Custom." = "Choose another preset or edit Custom.";
 "Choose your earbuds" = "Choose your earbuds";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "Latency change unverified";
 "Launch at login" = "Launch at login";
 "Left" = "Left";
+"Left battery" = "Left battery";
 "Left cycle" = "Left cycle";
 "Left earbud" = "Left earbud";
 "Level unavailable" = "Level unavailable";
@@ -237,6 +240,7 @@
 "Reset to flat" = "Reset to flat";
 "Retry Mac setup" = "Retry Mac setup";
 "Right" = "Right";
+"Right battery" = "Right battery";
 "Right cycle" = "Right cycle";
 "Right earbud" = "Right earbud";
 "Rotation from your starting position" = "Rotation from your starting position";

@@ -133,6 +133,7 @@ final class Screen {
         await s.act("ANC strength", direction)
         check(buds.sent.count > sent, "ANC strength moves both ways")
     }
+    for battery in ["Left battery", "Right battery", "Case battery"] { check(s.has(battery), "VoiceOver names the \(battery)") }
     _ = await flip(s, "Panel", buds: buds)
     let presets = await s.pick("Equalizer preset", nil)
     check(presets.count == EqualizerPreset.allCases.count, "every preset is in the panel: \(presets)")

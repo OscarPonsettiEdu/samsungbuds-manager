@@ -60,6 +60,7 @@
 "Cancel" = "Отмена";
 "Can’t reach the Buds" = "Нет связи с Buds";
 "Case" = "Футляр";
+"Case battery" = "Заряд футляра";
 "Case level reported by a docked earbud." = "Заряд футляра сообщил наушник, лежащий внутри.";
 "Center" = "По центру";
 "Charging" = "Зарядка";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "Проверьте настройки Bluetooth на Mac.";
 "Checking Bluetooth" = "Проверка Bluetooth";
 "Checking…" = "Проверка…";
+"Choose" = "Выбрать";
 "Choose Allow in the macOS Bluetooth dialog." = "Нажмите «Разрешить» в окне Bluetooth macOS.";
 "Choose another preset or edit Custom." = "Выберите другой пресет или измените свой.";
 "Choose your earbuds" = "Выберите наушники";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "Влияние на задержку не проверено";
 "Launch at login" = "Запускать при входе";
 "Left" = "Левый";
+"Left battery" = "Заряд левого наушника";
 "Left cycle" = "Левый цикл";
 "Left earbud" = "Левый наушник";
 "Level unavailable" = "Уровень недоступен";
@@ -237,6 +240,7 @@
 "Reset to flat" = "Сбросить до нуля";
 "Retry Mac setup" = "Повторить настройку Mac";
 "Right" = "Правый";
+"Right battery" = "Заряд правого наушника";
 "Right cycle" = "Правый цикл";
 "Right earbud" = "Правый наушник";
 "Rotation from your starting position" = "Поворот от начального положения";

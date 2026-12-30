@@ -60,6 +60,7 @@
 "Cancel" = "キャンセル";
 "Can’t reach the Buds" = "Budsに接続できません";
 "Case" = "ケース";
+"Case battery" = "ケースのバッテリー";
 "Case level reported by a docked earbud." = "ケース内のイヤホンが報告した残量です。";
 "Center" = "中央";
 "Charging" = "充電中";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "MacのBluetooth設定を確認してください。";
 "Checking Bluetooth" = "Bluetoothを確認中";
 "Checking…" = "確認中…";
+"Choose" = "選択";
 "Choose Allow in the macOS Bluetooth dialog." = "macOSのBluetoothの画面で「許可」を選んでください。";
 "Choose another preset or edit Custom." = "別のプリセットを選ぶか、カスタムを編集してください。";
 "Choose your earbuds" = "イヤホンを選択";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "遅延への効果は未検証";
 "Launch at login" = "ログイン時に起動";
 "Left" = "左";
+"Left battery" = "左のバッテリー";
 "Left cycle" = "左の切り替え";
 "Left earbud" = "左イヤホン";
 "Level unavailable" = "残量を取得できません";
@@ -237,6 +240,7 @@
 "Reset to flat" = "フラットに戻す";
 "Retry Mac setup" = "Macの設定を再試行";
 "Right" = "右";
+"Right battery" = "右のバッテリー";
 "Right cycle" = "右の切り替え";
 "Right earbud" = "右イヤホン";
 "Rotation from your starting position" = "開始位置からの回転";

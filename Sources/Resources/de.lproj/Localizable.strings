@@ -60,6 +60,7 @@
 "Cancel" = "Abbrechen";
 "Can’t reach the Buds" = "Buds nicht erreichbar";
 "Case" = "Etui";
+"Case battery" = "Akku des Etuis";
 "Case level reported by a docked earbud." = "Ladestand des Etuis, gemeldet von einem eingesetzten Ohrhörer.";
 "Center" = "Mitte";
 "Charging" = "Lädt";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "Prüfe die Bluetooth-Einstellungen deines Mac.";
 "Checking Bluetooth" = "Bluetooth wird geprüft";
 "Checking…" = "Wird geprüft …";
+"Choose" = "Auswählen";
 "Choose Allow in the macOS Bluetooth dialog." = "Wähle im Bluetooth-Dialog von macOS „Erlauben“.";
 "Choose another preset or edit Custom." = "Wähle ein anderes Preset oder bearbeite „Benutzerdefiniert“.";
 "Choose your earbuds" = "Ohrhörer auswählen";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "Auswirkung auf Latenz nicht geprüft";
 "Launch at login" = "Beim Anmelden starten";
 "Left" = "Links";
+"Left battery" = "Akku links";
 "Left cycle" = "Linker Zyklus";
 "Left earbud" = "Linker Ohrhörer";
 "Level unavailable" = "Stand nicht verfügbar";
@@ -237,6 +240,7 @@
 "Reset to flat" = "Auf neutral zurücksetzen";
 "Retry Mac setup" = "Mac-Einrichtung wiederholen";
 "Right" = "Rechts";
+"Right battery" = "Akku rechts";
 "Right cycle" = "Rechter Zyklus";
 "Right earbud" = "Rechter Ohrhörer";
 "Rotation from your starting position" = "Drehung ab der Startposition";

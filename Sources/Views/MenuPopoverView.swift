@@ -157,13 +157,13 @@ struct MenuPopoverView: View {
 
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
-            batteryCell("Left", "airpod.left", status.batteryLeft, charging: status.isLeftCharging,
+            batteryCell("Left", "Left battery", "airpod.left", status.batteryLeft, charging: status.isLeftCharging,
                         state: placement(status.placementLeft))
             Divider()
-            batteryCell("Right", "airpod.right", status.batteryRight, charging: status.isRightCharging,
+            batteryCell("Right", "Right battery", "airpod.right", status.batteryRight, charging: status.isRightCharging,
                         state: placement(status.placementRight))
             Divider()
-            batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
+            batteryCell("Case", "Case battery", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
                         state: status.caseLabel, historical: !status.caseLive)
                 .help(status.caseHint)
         }.fixedSize(horizontal: false, vertical: true)
@@ -205,8 +205,8 @@ struct MenuPopoverView: View {
         }
     }
 
-    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
-                             state: String, historical: Bool = false) -> some View {
+    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String,
+                             _ value: Int, charging: Bool, state: String, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
         let green = scheme == .dark ? Color(red: 0.30, green: 0.91, blue: 0.61) :
@@ -243,7 +243,7 @@ struct MenuPopoverView: View {
                 .foregroundStyle(charging || low ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(label))
+            .accessibilityLabel(Text(spokenLabel))
             .accessibilityValue(Text(verbatim: spoken))
     }
 

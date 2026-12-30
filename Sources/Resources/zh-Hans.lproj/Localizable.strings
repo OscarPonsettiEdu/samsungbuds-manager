@@ -60,6 +60,7 @@
 "Cancel" = "取消";
 "Can’t reach the Buds" = "无法连接 Buds";
 "Case" = "充电盒";
+"Case battery" = "充电盒电量";
 "Case level reported by a docked earbud." = "充电盒电量由盒中的耳机报告。";
 "Center" = "居中";
 "Charging" = "正在充电";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "请检查 Mac 的蓝牙设置。";
 "Checking Bluetooth" = "正在检查蓝牙";
 "Checking…" = "正在检查…";
+"Choose" = "选择";
 "Choose Allow in the macOS Bluetooth dialog." = "在 macOS 蓝牙对话框中选择“允许”。";
 "Choose another preset or edit Custom." = "选择其他预设或编辑“自定义”。";
 "Choose your earbuds" = "选择你的耳机";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "延迟效果未经验证";
 "Launch at login" = "登录时启动";
 "Left" = "左";
+"Left battery" = "左耳电量";
 "Left cycle" = "左侧循环";
 "Left earbud" = "左耳机";
 "Level unavailable" = "电量不可用";
@@ -237,6 +240,7 @@
 "Reset to flat" = "重置为平坦";
 "Retry Mac setup" = "重试 Mac 设置";
 "Right" = "右";
+"Right battery" = "右耳电量";
 "Right cycle" = "右侧循环";
 "Right earbud" = "右耳机";
 "Rotation from your starting position" = "相对起始位置的转动";

@@ -60,6 +60,7 @@
 "Cancel" = "Vazgeç";
 "Can’t reach the Buds" = "Buds’a ulaşılamıyor";
 "Case" = "Kutu";
+"Case battery" = "Kutu pili";
 "Case level reported by a docked earbud." = "Kutu düzeyi, takılı kulaklıktan bildirildi.";
 "Center" = "Ortala";
 "Charging" = "Şarj oluyor";
@@ -71,6 +72,7 @@
 "Check your Mac’s Bluetooth settings." = "Mac’inin Bluetooth ayarlarını denetle.";
 "Checking Bluetooth" = "Bluetooth denetleniyor";
 "Checking…" = "Denetleniyor…";
+"Choose" = "Seç";
 "Choose Allow in the macOS Bluetooth dialog." = "macOS Bluetooth penceresinde İzin Ver’i seç.";
 "Choose another preset or edit Custom." = "Başka bir ön ayar seç veya Özel’i düzenle.";
 "Choose your earbuds" = "Kulaklıklarını seç";
@@ -146,6 +148,7 @@
 "Latency change unverified" = "Gecikmeye etkisi doğrulanmadı";
 "Launch at login" = "Girişte başlat";
 "Left" = "Sol";
+"Left battery" = "Sol pil";
 "Left cycle" = "Sol döngü";
 "Left earbud" = "Sol kulaklık";
 "Level unavailable" = "Düzey yok";
@@ -237,6 +240,7 @@
 "Reset to flat" = "Düze sıfırla";
 "Retry Mac setup" = "Mac kurulumunu yeniden dene";
 "Right" = "Sağ";
+"Right battery" = "Sağ pil";
 "Right cycle" = "Sağ döngü";
 "Right earbud" = "Sağ kulaklık";
 "Rotation from your starting position" = "Başlangıç konumuna göre dönüş";
