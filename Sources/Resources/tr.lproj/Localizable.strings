@@ -307,7 +307,7 @@
 "Switch on Mac playback" = "Mac’te çalınca geç";
 "Switch to ambient sound when you speak" = "Konuşunca ortam sesine geçer";
 "Switching to Mac…" = "Mac’e geçiliyor…";
-"Take both earbuds out of your ears and the case before playing a sound." = "Ses çalmadan önce iki kulaklığı da kulağınızdan ve kutudan çıkarın.";
+"Take both earbuds out of your ears. At least one must be outside the case." = "Her iki kulaklığı da kulağından çıkar. En az biri kutunun dışında olmalı.";
 "Test failed" = "Test başarısız";
 "Thanks to contributors: %@" = "Katkıda bulunanlara teşekkürler: %@";
 "The active app sets EQ for all Mac audio." = "Etkin uygulama, tüm Mac sesinin EQ’sunu belirler.";

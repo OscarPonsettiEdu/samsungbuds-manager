@@ -99,6 +99,11 @@ final class BudsStatus: @unchecked Sendable {
         return (bits & 16 != 0) != isLeftWearing || (bits & 1 != 0) != isRightWearing
     }
 
+    /// Ringing is safe only when neither earbud is in an ear.
+    var canRing: Bool {
+        !isLeftWearing && !isRightWearing && (placementLeft == .notWearing || placementRight == .notWearing)
+    }
+
     var isLeftWearing: Bool = false
     var isRightWearing: Bool = false
 

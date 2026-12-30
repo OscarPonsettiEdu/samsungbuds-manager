@@ -307,7 +307,7 @@
 "Switch on Mac playback" = "Cambiar al reproducir en el Mac";
 "Switch to ambient sound when you speak" = "Cambia al sonido ambiente cuando hablas";
 "Switching to Mac…" = "Cambiando al Mac…";
-"Take both earbuds out of your ears and the case before playing a sound." = "Quítate ambos auriculares y sácalos del estuche antes de reproducir un sonido.";
+"Take both earbuds out of your ears. At least one must be outside the case." = "Quítate los dos auriculares. Al menos uno debe estar fuera del estuche.";
 "Test failed" = "Prueba fallida";
 "Thanks to contributors: %@" = "Gracias a los colaboradores: %@";
 "The active app sets EQ for all Mac audio." = "La app activa define el ecualizador de todo el audio del Mac.";
