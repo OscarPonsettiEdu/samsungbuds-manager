@@ -218,12 +218,15 @@ struct BudsLiftFrame: View, Animatable {
             ZStack {
                 HingedCase(model: model, lid: lid) { ZStack {
                     BudsPhoto(model: model, side: .empty)
-                    BudsPhoto(model: model, side: .open)
-                        .mask { WellHalf(left: true) }
-                        .opacity(1 - step(left, 0.10, 0.32))
-                    BudsPhoto(model: model, side: .open)
-                        .mask { WellHalf(left: false) }
-                        .opacity(1 - step(right, 0.10, 0.32))
+                    // Without the photos one symbol stands in for the case, full or empty.
+                    if NSImage(named: "Buds-\(model)-\(BudsArt.Side.open.rawValue)") != nil {
+                        BudsPhoto(model: model, side: .open)
+                            .mask { WellHalf(left: true) }
+                            .opacity(1 - step(left, 0.10, 0.32))
+                        BudsPhoto(model: model, side: .open)
+                            .mask { WellHalf(left: false) }
+                            .opacity(1 - step(right, 0.10, 0.32))
+                    }
                 } }
                 // Closed, the case is lower. Bring it to the middle and a little closer.
                 .scaleEffect(0.92 - 0.28 * exit + 0.16 * (1 - lid))
