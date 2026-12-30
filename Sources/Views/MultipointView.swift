@@ -2,12 +2,12 @@ import SwiftUI
 
 extension MultipointSession {
     var settingsSummary: String {
-        guard enabled else { return "Off" }
+        guard enabled else { return String(localized: "Off") }
         switch phase {
-        case .confirmed: return automatic ? "Auto" : "On"
-        case .opening, .verifying: return "Connecting…"
-        case .idle, .waiting: return "Set up"
-        case .rejected, .unavailable, .unconfirmed: return "Check setup"
+        case .confirmed: return automatic ? String(localized: "Auto") : String(localized: "On")
+        case .opening, .verifying: return String(localized: "Connecting…")
+        case .idle, .waiting: return String(localized: "Set up")
+        case .rejected, .unavailable, .unconfirmed: return String(localized: "Check setup")
         }
     }
 }
@@ -23,18 +23,18 @@ struct MultipointView: View {
     }
 
     private var statusText: String {
-        guard seamless else { return "Turn on Seamless earbud connection" }
-        guard session.enabled else { return "Dual connection off" }
+        guard seamless else { return String(localized: "Turn on Seamless earbud connection") }
+        guard session.enabled else { return String(localized: "Dual connection off") }
         switch session.phase {
         case .confirmed:
-            guard let report = session.report else { return "Mac ready" }
-            if report.callActive { return "Call in progress" }
-            if session.requested { return "Switching to Mac…" }
-            return report.background ? "Mac in background" : "Mac has audio focus"
-        case .unavailable: return "Can’t reach the Buds"
-        case .unconfirmed: return "No reply from the Buds"
-        case .rejected: return "Mac setup declined"
-        default: return "Connecting…"
+            guard let report = session.report else { return String(localized: "Mac ready") }
+            if report.callActive { return String(localized: "Call in progress") }
+            if session.requested { return String(localized: "Switching to Mac…") }
+            return report.background ? String(localized: "Mac in background") : String(localized: "Mac has audio focus")
+        case .unavailable: return String(localized: "Can’t reach the Buds")
+        case .unconfirmed: return String(localized: "No reply from the Buds")
+        case .rejected: return String(localized: "Mac setup declined")
+        default: return String(localized: "Connecting…")
         }
     }
 

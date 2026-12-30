@@ -149,12 +149,12 @@ struct DashboardView: View {
                         menuBarDisplay = option
                         MenuBarPreferences.display = option
                     } label: {
-                        Text(LocalizedStringKey(option.title))
+                        Text(verbatim: option.title)
                     }
                 }
             } label: {
                 HStack(spacing: 4) {
-                    Text(LocalizedStringKey(menuBarDisplay.title))
+                    Text(verbatim: menuBarDisplay.title)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 10))
                 }
                 .foregroundStyle(.secondary)
@@ -166,7 +166,7 @@ struct DashboardView: View {
                 get: { hidesWhenDisconnected },
                 set: { hidesWhenDisconnected = $0; MenuBarPreferences.hidesWhenDisconnected = $0 }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Hide icon while disconnected").toggleStyle(PanelSwitch()).controlSize(.small)
         }
         row("Low battery alerts",
             subtitle: "15% or less",
@@ -175,7 +175,7 @@ struct DashboardView: View {
                 get: { batteryAlerts.enabled },
                 set: { batteryAlerts.setEnabled($0) }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Low battery alerts").toggleStyle(PanelSwitch()).controlSize(.small)
             .disabled(batteryAlerts.isRequestingPermission)
         }
         if batteryAlerts.permissionDenied {
@@ -208,7 +208,7 @@ struct DashboardView: View {
                         connectionLaunch = ConnectionAutoLaunch.status
                     }
                 ))
-                .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+                .labelsHidden().accessibilityLabel("Built-in connection watcher").toggleStyle(PanelSwitch()).controlSize(.small)
                 .disabled(connectionLaunch == .unavailable)
             }
             if connectionLaunch == .needsApproval {
@@ -225,7 +225,7 @@ struct DashboardView: View {
                 get: { launchAtLogin },
                 set: { launchAtLogin = $0; LaunchAtLogin.set($0) }
             ))
-            .labelsHidden().toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Launch at login").toggleStyle(PanelSwitch()).controlSize(.small)
         }
     }
 

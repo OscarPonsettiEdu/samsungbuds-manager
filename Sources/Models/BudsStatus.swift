@@ -16,15 +16,15 @@ final class BudsStatus: @unchecked Sendable {
     var caseLive: Bool { docked && (batteryCase > 0 || caseCharging) }
     var displayedCaseLevel: Int { caseLive ? batteryCase : lastCaseReading?.percent ?? 0 }
     var caseLabel: String {
-        if caseCharging { return "Charging" }
-        if caseLive { return batteryCase == 100 ? "Full" : "In range" }
-        return lastCaseReading == nil ? "No reading" : "Last reported"
+        if caseCharging { return String(localized: "Charging") }
+        if caseLive { return batteryCase == 100 ? String(localized: "Full") : String(localized: "In range") }
+        return lastCaseReading == nil ? String(localized: "No reading") : String(localized: "Last reported")
     }
     var caseHint: String {
-        if caseLive { return caseCharging ? "The case reports external power." : "Case level reported by a docked earbud." }
-        let hint = "Put an earbud inside and open the lid to check case charging."
+        if caseLive { return caseCharging ? String(localized: "The case reports external power.") : String(localized: "Case level reported by a docked earbud.") }
+        let hint = String(localized: "Put an earbud inside and open the lid to check case charging.")
         guard let date = lastCaseReading?.date else { return hint }
-        return "Last docked reading at \(date.formatted(date: .omitted, time: .shortened)). " + hint
+        return String(localized: "Last docked reading: \(date.formatted(date: .omitted, time: .shortened)).") + " " + hint
     }
 
     /// A worn earbud can repeat the case percentage it saw before removal.
@@ -140,16 +140,16 @@ final class BudsStatus: @unchecked Sendable {
 
         var displayName: String {
             switch self {
-            case .black: "Black"
-            case .white: "White"
-            case .pink: "Pink"
-            case .blue: "Blue"
-            case .gold: "Gold"
-            case .gray: "Gray"
-            case .green: "Green"
-            case .purple: "Purple"
-            case .violet: "Violet"
-            case .silver: "Silver"
+            case .black: String(localized: "Black")
+            case .white: String(localized: "White")
+            case .pink: String(localized: "Pink")
+            case .blue: String(localized: "Blue")
+            case .gold: String(localized: "Gold")
+            case .gray: String(localized: "Gray")
+            case .green: String(localized: "Green")
+            case .purple: String(localized: "Purple")
+            case .violet: String(localized: "Violet")
+            case .silver: String(localized: "Silver")
             }
         }
     }

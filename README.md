@@ -171,7 +171,7 @@ Have Buds3, Buds3 Pro or Buds4? [Volunteer to test or contribute code](CONTRIBUT
 
 - From 1.3.1, **Copy diagnostics** includes the model, firmware when recognized, app and macOS versions, and recent connection events. Bluetooth names, service names, installation paths, serial numbers and raw device bytes are excluded. The app keeps up to 400 events in memory and copies a report only on request. Review reports before sharing. Older builds can include private information.
 - The 1.4.2 app and helper use Hardened Runtime. Ad-hoc signing does not establish publisher identity. Check the release checksum against the DMG. In Terminal, run `shasum -a 256 ~/Downloads/MyBuds-1.4.2-macOS-arm64.dmg` and compare the result with the release’s SHA-256 file.
-- `bash test.sh` runs offline packet, state, profile, battery refresh timing, charging, slider, preference and release-check tests.
+- `bash test.sh` runs offline packet, state, profile, battery refresh timing, charging, slider, preference and release-check tests. It also presses the controls on every page against simulated earbuds, and fails when a text has no translation. It needs Python 3, which comes with Xcode.
 - `MyBuds.app/Contents/MacOS/MyBuds --preview .build/previews` renders sample screens without a Bluetooth session.
 - Quit a running copy before using `MyBuds.app/Contents/MacOS/MyBuds --probe` to inspect a paired device for ten seconds. Append `--capture .build/live` for live renders. Live captures may show your Bluetooth name and personal preferences. Review them before sharing.
 - `bash Tools/artwork.sh` regenerates the icon and original fallback illustration from the drawing code. All required artwork is checked in.

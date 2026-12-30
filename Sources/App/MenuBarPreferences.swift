@@ -7,13 +7,12 @@ enum MenuBarDisplay: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// Catalogue key; wrap in `LocalizedStringKey` to display.
     var title: String {
         switch self {
-        case .iconOnly: "Icon only"
-        case .lowest: "Lowest battery"
-        case .both: "Both earbuds"
-        case .withCase: "Earbuds and case"
+        case .iconOnly: String(localized: "Icon only")
+        case .lowest: String(localized: "Lowest battery")
+        case .both: String(localized: "Both earbuds")
+        case .withCase: String(localized: "Earbuds and case")
         }
     }
 }
