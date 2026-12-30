@@ -11,30 +11,9 @@ for (const mode of modes) {
   });
 }
 
-const topics = document.querySelectorAll('details[name="tour"]');
-for (const topic of topics) {
-  topic.addEventListener('toggle', () => {
-    if (!topic.open) return;
-    for (const other of topics) if (other !== topic) other.open = false;
-    for (const shot of document.querySelectorAll('[data-shot]')) {
-      shot.hidden = shot.dataset.shot !== topic.dataset.image;
-    }
-  });
-}
-
-const selector = document.querySelector('.selector');
-const models = selector.querySelectorAll('button');
-const photos = document.querySelectorAll('.model-art img');
-const specs = document.querySelectorAll('.spec');
-function selectModel(index) {
-  models.forEach((button, i) => {
-    button.setAttribute('aria-pressed', String(i === index));
-    photos[i].hidden = specs[i].hidden = i !== index;
-  });
-}
-models.forEach((button, i) => button.addEventListener('click', () => selectModel(i)));
-selectModel(0);
-selector.hidden = false;
+// The menu bar shows the visitor's own time, like the one above this page.
+document.querySelector('#clock').textContent =
+  new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 const fileInput = document.querySelector('#local-file');
 const result = document.querySelector('#result');
@@ -57,15 +36,23 @@ if (window.crypto?.subtle) {
   });
 }
 
+// Parts below the first screen rise as they arrive. Without this script, or with
+// reduced motion, everything is simply there.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const once = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('revealed');
-      once.unobserve(entry.target);
+    let order = 0;
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.style.setProperty('--delay', order++ * 70 + 'ms');
+      target.classList.replace('waiting', 'arrived');
+      once.unobserve(target);
     }
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.stage,.demo-title,.console,.model-art,.model-info,.install-grid').forEach(item => once.observe(item));
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const part of document.querySelectorAll('[data-rise]')) {
+    if (part.getBoundingClientRect().top < innerHeight) continue;
+    part.classList.add('waiting');
+    once.observe(part);
+  }
 }
 
 // A non-modal invitation. Direct links to installation and other sections stay clear.
