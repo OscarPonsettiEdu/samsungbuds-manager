@@ -2,7 +2,7 @@ import Foundation
 
 /// SM-R540 and SM-R640 status and command layouts. Preserve the other side of a paired
 /// setting, and don't infer values for fields omitted by earlier firmware.
-struct Buds4Settings {
+struct Buds4Settings: Equatable {
     enum Gesture: Int, CaseIterable, Identifiable {
         case single = 3, double = 2, triple = 1, hold = 0, answer = 4, decline = 5, swipe = 6
         var id: Int { rawValue }
