@@ -1,5 +1,6 @@
 #!/bin/bash
-# Three independent programs, built and run side by side.
+# Independent programs, built and run side by side: small rules, failed writes, the
+# menu bar icon, and the whole app against simulated earbuds with its translations.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p .build
@@ -23,7 +24,27 @@ menubar() {
   .build/menubar-check
 }
 
-parts=(rules session menubar) pids=() failed=0
+# Every page against simulated earbuds. The compiler also lists the app's texts here,
+# so that a translation can't be missing.
+app() {
+  local sources work=.build/app-check part pids=() failed=0
+  rm -rf "$work"; mkdir -p "$work/strings"
+  sources=$(sed -n '1,/-o "\$APP_NAME"/p' build.sh | grep -o 'Sources/[^ ]*\.swift' | grep -v MyBudsApp.swift | sort -u)
+  # shellcheck disable=SC2086
+  swiftc -module-cache-path "$PWD/.build/cache" -target arm64-apple-macosx14.0 \
+    -emit-localized-strings -emit-localized-strings-path "$work/strings" \
+    $sources Tests/Integration/{main,menus}.swift -o "$work/integration" || return 1
+  python3 Tests/localization.py "$work/strings" || failed=1
+  for part in panel settings pages; do
+    cp "$work/integration" "$work/mybuds-test-$part"
+    "$work/mybuds-test-$part" "$part" > "$work/$part.log" 2>&1 & pids+=($!)
+  done
+  for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+  cat "$work"/{panel,settings,pages}.log
+  return $failed
+}
+
+parts=(rules session menubar app) pids=() failed=0
 for part in "${parts[@]}"; do
   "$part" > ".build/$part.log" 2>&1 & pids+=($!)
 done

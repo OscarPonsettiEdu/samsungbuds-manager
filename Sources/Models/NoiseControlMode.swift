@@ -10,10 +10,10 @@ enum NoiseControlMode: Int, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .off: "Off"
-        case .anc: "Noise Cancelling"
-        case .ambient: "Ambient Sound"
-        case .adaptive: "Adaptive"
+        case .off: String(localized: "Off")
+        case .anc: String(localized: "Noise Cancelling")
+        case .ambient: String(localized: "Ambient Sound")
+        case .adaptive: String(localized: "Adaptive")
         }
     }
 
@@ -28,10 +28,10 @@ enum NoiseControlMode: Int, CaseIterable, Identifiable, Sendable {
 
     var shortName: String {
         switch self {
-        case .off: "Off"
-        case .anc: "ANC"
-        case .ambient: "Ambient"
-        case .adaptive: "Adaptive"
+        case .off: String(localized: "Off")
+        case .anc: String(localized: "ANC")
+        case .ambient: String(localized: "Ambient")
+        case .adaptive: String(localized: "Adaptive")
         }
     }
 }

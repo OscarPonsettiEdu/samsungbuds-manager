@@ -12,9 +12,9 @@ enum TouchHoldAction: Int, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .voiceAssistant: "Voice assistant"
-        case .noiseControl: "Noise control"
-        case .volume: "Volume"
+        case .voiceAssistant: String(localized: "Voice assistant")
+        case .noiseControl: String(localized: "Noise control")
+        case .volume: String(localized: "Volume")
         case .spotify: "Spotify"
         }
     }
@@ -29,8 +29,8 @@ enum NoiseControlCycle: Int, CaseIterable, Identifiable, Sendable {
     case classic = 13, listening = 11, quiet = 14, surroundings = 7, all = 15
     var id: Int { rawValue }
     var displayName: String {
-        if self == .all { return "All four modes" }
-        return [(8,"ANC"), (1,"Ambient"), (2,"Adaptive"), (4,"Off")]
+        if self == .all { return String(localized: "All four modes") }
+        return [(8,String(localized: "ANC")), (1,String(localized: "Ambient")), (2,String(localized: "Adaptive")), (4,String(localized: "Off"))]
             .compactMap { rawValue & $0.0 != 0 ? $0.1 : nil }.joined(separator: " / ")
     }
 }

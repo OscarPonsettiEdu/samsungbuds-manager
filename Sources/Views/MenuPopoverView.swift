@@ -25,15 +25,15 @@ struct MenuPopoverView: View {
 
     private var connectionCopy: (title: String, body: String, action: String) {
         switch bluetooth.access {
-        case .ask: return ("Connect your Buds", "Allow Bluetooth to see battery levels and adjust sound.", "Allow Bluetooth")
-        case .awaiting: return ("Waiting for permission", "Choose Allow in the macOS Bluetooth dialog.", "Waiting…")
-        case .denied: return ("Bluetooth access is off", "Enable MyBuds in Privacy & Security → Bluetooth.", "Open Privacy Settings")
-        case .poweredOff: return ("Bluetooth is off", "Turn on Bluetooth to connect your Galaxy Buds.", "Bluetooth Settings")
-        case .unavailable: return ("Bluetooth unavailable", "Check your Mac’s Bluetooth settings.", "Bluetooth Settings")
-        case .checking: return ("Checking Bluetooth", "Looking for your paired Galaxy Buds.", "Checking…")
+        case .ask: return (String(localized: "Connect your Buds"), String(localized: "Allow Bluetooth to see battery levels and adjust sound."), String(localized: "Allow Bluetooth"))
+        case .awaiting: return (String(localized: "Waiting for permission"), String(localized: "Choose Allow in the macOS Bluetooth dialog."), String(localized: "Waiting…"))
+        case .denied: return (String(localized: "Bluetooth access is off"), String(localized: "Enable MyBuds in Privacy & Security → Bluetooth."), String(localized: "Open Privacy Settings"))
+        case .poweredOff: return (String(localized: "Bluetooth is off"), String(localized: "Turn on Bluetooth to connect your Galaxy Buds."), String(localized: "Bluetooth Settings"))
+        case .unavailable: return (String(localized: "Bluetooth unavailable"), String(localized: "Check your Mac’s Bluetooth settings."), String(localized: "Bluetooth Settings"))
+        case .checking: return (String(localized: "Checking Bluetooth"), String(localized: "Looking for your paired Galaxy Buds."), String(localized: "Checking…"))
         case .ready:
-            if bluetooth.isConnecting { return ("Connecting…", "Reading settings from your Galaxy Buds.", "Connecting…") }
-            return ("Connect your Buds", bluetooth.connectionError ?? "Open the case or put in your earbuds.", "Connect")
+            if bluetooth.isConnecting { return (String(localized: "Connecting…"), String(localized: "Reading settings from your Galaxy Buds."), String(localized: "Connecting…")) }
+            return (String(localized: "Connect your Buds"), bluetooth.connectionError ?? String(localized: "Open the case or put in your earbuds."), String(localized: "Connect"))
         }
     }
 
@@ -157,13 +157,13 @@ struct MenuPopoverView: View {
 
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
-            batteryCell("Left", status.batteryLeft, charging: status.isLeftCharging,
+            batteryCell("Left", "airpod.left", status.batteryLeft, charging: status.isLeftCharging,
                         state: placement(status.placementLeft))
             Divider()
-            batteryCell("Right", status.batteryRight, charging: status.isRightCharging,
+            batteryCell("Right", "airpod.right", status.batteryRight, charging: status.isRightCharging,
                         state: placement(status.placementRight))
             Divider()
-            batteryCell("Case", status.displayedCaseLevel, charging: status.caseCharging,
+            batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
                         state: status.caseLabel, historical: !status.caseLive)
                 .help(status.caseHint)
         }.fixedSize(horizontal: false, vertical: true)
@@ -198,14 +198,14 @@ struct MenuPopoverView: View {
 
     private func placement(_ value: BudsStatus.Placement) -> String {
         switch value {
-        case .wearing: return "In ear"
-        case .notWearing: return "Out of ear"
-        case .inCase, .inClosedCase: return "In case"
-        case .unknown: return "Unavailable"
+        case .wearing: return String(localized: "In ear")
+        case .notWearing: return String(localized: "Out of ear")
+        case .inCase, .inClosedCase: return String(localized: "In case")
+        case .unknown: return String(localized: "Unavailable")
         }
     }
 
-    private func batteryCell(_ label: String, _ value: Int, charging: Bool,
+    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
                              state: String, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
@@ -213,14 +213,14 @@ struct MenuPopoverView: View {
                                      Color(red: 0.0, green: 0.43, blue: 0.25)
         let amber = scheme == .dark ? Color.orange : Color(red: 0.64, green: 0.30, blue: 0.02)
         let color = historical ? Color.secondary : (low ? amber : green)
-        let caption = charging ? "Charging" : state
-        let spoken = [hasLevel ? "\(value) percent" : "Level unavailable",
-                      low ? "Low battery" : nil, caption].compactMap { $0 }.joined(separator: ", ")
+        let caption = charging ? String(localized: "Charging") : state
+        let spoken = [hasLevel ? "\(value)%" : String(localized: "Level unavailable"),
+                      low ? String(localized: "Low battery") : nil, caption].compactMap { $0 }.joined(separator: ", ")
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: label == "Case" ? "airpods.chargingcase.fill" : label == "Left" ? "airpod.left" : "airpod.right")
+                Image(systemName: symbol)
                     .frame(width: 16)
-                Text(verbatim: label)
+                Text(label).lineLimit(1).minimumScaleFactor(0.8)
             }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             Text(verbatim: hasLevel ? "\(value)%" : "—")
                 .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
@@ -238,12 +238,12 @@ struct MenuPopoverView: View {
             HStack(spacing: 3) {
                 if charging { Image(systemName: "bolt.fill") }
                 else if historical && hasLevel { Image(systemName: "clock") }
-                Text(verbatim: low ? "Low · " + caption : caption)
+                Text(verbatim: low ? "\(String(localized: "Low")) · \(caption)" : caption)
             }.font(.caption).lineLimit(1).minimumScaleFactor(0.85)
                 .foregroundStyle(charging || low ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: "\(label) battery"))
+            .accessibilityLabel(Text(label))
             .accessibilityValue(Text(verbatim: spoken))
     }
 
@@ -307,15 +307,10 @@ struct MenuPopoverView: View {
             }
             HStack(spacing: 8) {
                 Button { page = .equalizer } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "waveform").frame(width: 16).accessibilityHidden(true)
-                        Text("Equalizer")
-                        if let curve = status.curve {
-                            EQLine(bands: curve).stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
-                                .frame(width: 62, height: 27)
-                                .accessibilityHidden(true)
-                        }
-                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+                    // A long preset name leaves no room for the curve in some languages.
+                    ViewThatFits(in: .horizontal) {
+                        equalizerLabel(curve: status.curve)
+                        equalizerLabel(curve: nil)
                     }.frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
                      .contentShape(Rectangle())
                 }.buttonStyle(.plain).help("Open nine-band equalizer")
@@ -339,12 +334,25 @@ struct MenuPopoverView: View {
          .background(surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
+    private func equalizerLabel(curve: [Int]?) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "waveform").frame(width: 16).accessibilityHidden(true)
+            Text("Equalizer").lineLimit(1)
+            if let curve {
+                EQLine(bands: curve).stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
+                    .frame(width: 62, height: 27)
+                    .accessibilityHidden(true)
+            }
+            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
     private var shortcuts: some View {
         HStack(spacing: 2) {
-            shortcut("Sound", "slider.horizontal.3", .sound)
-            shortcut("Controls", "hand.tap.fill", .controls)
-            shortcut("Motion", "person.wave.2.fill", .motion)
-            shortcut("Find", "location.viewfinder", .find)
+            shortcut(String(localized: "Sound"), "slider.horizontal.3", .sound)
+            shortcut(String(localized: "Controls"), "hand.tap.fill", .controls)
+            shortcut(String(localized: "Motion"), "person.wave.2.fill", .motion)
+            shortcut(String(localized: "Find"), "location.viewfinder", .find)
         }.padding(5).budGlass(radius: 22)
     }
 
@@ -358,12 +366,12 @@ struct MenuPopoverView: View {
     }
 
     private var footer: some View {
-        HStack(spacing: 15) {
+        HStack(spacing: 10) {
             if bluetooth.isConnected {
                 Button(action: openDetail) {
                     HStack(spacing: 7) {
                         Image(systemName: "gearshape.fill").font(.system(size: 15))
-                        Text("All Settings").font(.system(size: 13, weight: .semibold))
+                        Text("All Settings").font(.system(size: 13, weight: .semibold)).fixedSize()
                         Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
                     }
                     .foregroundStyle(tint)
@@ -374,13 +382,14 @@ struct MenuPopoverView: View {
                 .disabled(!bluetooth.canControl)
                 .opacity(bluetooth.canControl ? 1 : 0.5)
                 .accessibilityLabel("All Settings")
-                Spacer()
+                Spacer(minLength: 0)
                 Button { bluetooth.handOffToPhone() } label: {
                     Label("Disconnect", systemImage: "eject")
+                        .fixedSize()
                         .frame(minHeight: 34).contentShape(Rectangle())
                 }.help("Disconnect from this Mac")
                 Divider().frame(height: 14)
-                Button("Quit") { NSApplication.shared.terminate(nil) }
+                Button("Quit") { NSApplication.shared.terminate(nil) }.fixedSize()
             } else {
                 Button { showsShortcutsSetup = true } label: {
                     Label("Open on connection…", systemImage: "bolt")

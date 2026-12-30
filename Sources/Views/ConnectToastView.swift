@@ -23,7 +23,7 @@ struct ConnectToastView: View {
                         .lineLimit(1)
                     HStack(spacing: 8) {
                         Text("Connected")
-                            .font(.system(size: 11))
+                            .font(.system(size: 11)).lineLimit(1).minimumScaleFactor(0.8)
                             .foregroundStyle(.secondary)
                         BatteryGlyphLine(status: status, showsCase: model?.supportsCaseBattery == true)
                     }

@@ -79,11 +79,11 @@ struct EarbudControlsView: View {
         GlassRow(title: title) {
             Menu {
                 ForEach(TouchHoldAction.allCases) { option in
-                    Button { set(option) } label: { Text(LocalizedStringKey(option.displayName)) }
+                    Button { set(option) } label: { Text(verbatim: option.displayName) }
                 }
             } label: {
                 HStack(spacing: 4) {
-                    Text(LocalizedStringKey(action.displayName))
+                    Text(verbatim: action.displayName)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 11))
                 }
                 .foregroundStyle(.secondary)

@@ -610,6 +610,19 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         connectionError = nil
     }
 
+    @ObservationIgnored private var simulatedLink: ((SppMessage) -> Bool)?
+
+    /// Connects to earbuds that exist only in the integration tests. Everything
+    /// above the radio runs as it does with real ones.
+    func connectSimulated(_ model: BudsModel, link: @escaping (SppMessage) -> Bool) {
+        simulatedLink = link
+        connectedModel = model
+        connectedName = model.rawValue
+        status = BudsStatus()
+        loadCustomEqualizer()
+        isConnected = true
+    }
+
     /// Polled (~every 2s) by the app: connects to an already-connected paired
     /// Galaxy Buds. More reliable than IOBluetooth connect notifications, which
     /// don't fire dependably on all macOS versions.
@@ -669,11 +682,11 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         experimentalControls = true
     }
 
-    private static let writeFailure = "Couldn’t send setting. Reconnect to refresh."
+    private static let writeFailure = String(localized: "Couldn’t send setting. Reconnect to refresh.")
 
     @discardableResult
     func sendMessage(_ message: SppMessage, reportFailure: Bool = true) -> Bool {
-        guard message.messageId != .smep, let channel = rfcommChannel else { return false }
+        guard message.messageId != .smep, simulatedLink != nil || rfcommChannel != nil else { return false }
         var isSetting = false
         switch message.messageId {
         case .resp, .managerInfo, .debugGetAllData, .customEqualizeRecv, .extendedStatusUpdated: break
@@ -681,6 +694,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             isSetting = reportFailure
             guard status.settings.permits(message.messageId, connected: connectedModel, experimental: experimentalControls) else { return false }
         }
+
+        if let simulatedLink { return simulatedLink(message) }
+        guard let channel = rfcommChannel else { return false }
 
         let legacy = connectedModel?.usesLegacyProtocol ?? false
         var encoded = message.encode(legacy: legacy)
@@ -1104,7 +1120,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// Manual fallback: one request now, without restarting the refresh loop.
     @discardableResult
     func requestStatusUpdate(reportFailure: Bool = true) -> Bool {
-        guard isConnected, bluetoothReady, rfcommChannel?.isOpen() == true else { return false }
+        guard isConnected, simulatedLink != nil || (bluetoothReady && rfcommChannel?.isOpen() == true) else { return false }
         batteryRefresh.recordRequest(at: .now)
         return sendMessage(SppMessage(messageId: .extendedStatusUpdated), reportFailure: reportFailure)
     }
@@ -1162,7 +1178,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         generation: Int
     ) {
         guard device.device.isPaired() else {
-            failConnect("Pair your Buds in Bluetooth settings first.")
+            failConnect(String(localized: "Pair your Buds in Bluetooth settings first."))
             return
         }
         receiveStream = SppStream()
@@ -1254,7 +1270,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     }
 
-    private func handleReceivedData(_ data: Data) {
+    func handleReceivedData(_ data: Data) {
         for message in receiveStream.receive(data) {
             handleMessage(message)
         }
@@ -1278,7 +1294,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             guard gesturesRequested, message.payload.count == 1,
                   let event = message.payload.first, event <= 1,
                   status.isLeftWearing || status.isRightWearing else { return }
-            lastGesture = event == 1 ? "Nod" : "Shake"
+            lastGesture = event == 1 ? String(localized: "Nod") : String(localized: "Shake")
             setNoiseControl(event == 1 ? .anc : .ambient)
         case .spatialSettings, .soundEffects:
             applyReply(message.messageId, message.payload)
@@ -1442,7 +1458,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             status.settings = Buds4Settings()
             experimentalControls = false
             multipoint.stop()
-            feedback = "Unrecognized Buds status. Controls unavailable."
+            feedback = String(localized: "Unrecognized Buds status. Controls unavailable.")
             return
         }
         if !status.settings.hasStatus { feedback = nil }

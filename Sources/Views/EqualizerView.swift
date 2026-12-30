@@ -139,7 +139,7 @@ struct EqualizerView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: status.equalizerPreset.iconName).foregroundStyle(tint)
-                        Text(LocalizedStringKey(status.equalizerPreset.displayName))
+                        Text(verbatim: status.equalizerPreset.displayName)
                             .font(.system(size: 16, weight: .semibold, design: .rounded))
                     }.padding(.horizontal, 5).frame(height: 32)
                 }
