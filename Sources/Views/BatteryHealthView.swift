@@ -13,12 +13,12 @@ struct BatteryHealthView: View {
         DetailPage(title: "Battery", onBack: onBack) {
             GlassSection {
                 HStack(alignment: .top, spacing: 0) {
-                    ring("Left", level: status.displayedLevel(left: true), charging: status.isLeftCharging,
+                    ring("Left", spoken: "Left battery", level: status.displayedLevel(left: true), charging: status.isLeftCharging,
                          note: place(status.placement(left: true)))
-                    ring("Right", level: status.displayedLevel(left: false), charging: status.isRightCharging,
+                    ring("Right", spoken: "Right battery", level: status.displayedLevel(left: false), charging: status.isRightCharging,
                          note: place(status.placement(left: false)))
                     TimelineView(.everyMinute) { _ in
-                        ring("Case", level: (status.displayedCaseLevel, status.caseLive), charging: status.caseCharging,
+                        ring("Case", spoken: "Case battery", level: (status.displayedCaseLevel, status.caseLive), charging: status.caseCharging,
                              note: status.caseLabel)
                     }
                 }.padding(.vertical, 6)
@@ -61,12 +61,13 @@ struct BatteryHealthView: View {
         }
     }
 
-    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: EarbudPlace) -> some View {
-        ring(title, level: level, charging: charging, note: note.text, place: note)
+    private func ring(_ title: LocalizedStringKey, spoken: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool,
+                      note: EarbudPlace) -> some View {
+        ring(title, spoken: spoken, level: level, charging: charging, note: note.text, place: note)
     }
 
-    private func ring(_ title: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool, note: String,
-                      place: EarbudPlace? = nil) -> some View {
+    private func ring(_ title: LocalizedStringKey, spoken: LocalizedStringKey, level: (percent: Int, live: Bool), charging: Bool,
+                      note: String, place: EarbudPlace? = nil) -> some View {
         let power = String(localized: "Charging")
         let known = (1...100).contains(level.percent)
         let low = known && level.percent <= LowBatteryAlertPolicy.lowLevel && !charging && level.live
@@ -93,7 +94,7 @@ struct BatteryHealthView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
+        .accessibilityLabel(Text(spoken))
         .accessibilityValue(Text(verbatim: [known ? "\(level.percent)%" : String(localized: "Level unavailable"),
                                                 charging && note != power ? power : nil, note]
                                                 .compactMap { $0 }.joined(separator: ", ")))

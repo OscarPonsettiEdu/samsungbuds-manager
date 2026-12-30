@@ -149,7 +149,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
-- The live case picture, including the lid with the panel open and with one earbud still in the case, custom EQ recovery, time left, the charged and left-out alerts, the **In ear** and **In case** labels and the welcome are covered by offline tests, simulated earbuds and previews. They still need a check on physical earbuds.
+- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts, the battery details and the welcome are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.

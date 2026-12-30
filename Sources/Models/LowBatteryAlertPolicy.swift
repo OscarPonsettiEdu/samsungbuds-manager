@@ -28,15 +28,22 @@ struct LowBatteryAlertPolicy {
 }
 
 /// Two friendly reminders: both earbuds are charged, or one was left out of the
-/// case. Each comes once, and only from what was seen during this session.
+/// case. Each comes once, and only from what was seen during this connection.
 struct EarbudReminderPolicy {
     enum Reminder: Equatable { case charged, leftOut(left: Bool) }
 
     static let patience: TimeInterval = 10 * 60
     private var sawCharging = false
     private var loose: (left: Bool, since: Date, told: Bool)?
+    /// Every connection has its own status object.
+    private weak var connection: BudsStatus?
 
     mutating func evaluate(_ status: BudsStatus, now: Date = Date()) -> Reminder? {
+        // Nobody knows where the earbuds were while disconnected, so start over.
+        if connection !== status {
+            self = EarbudReminderPolicy()
+            connection = status
+        }
         if status.isLeftCharging && (1..<100).contains(status.batteryLeft)
             || status.isRightCharging && (1..<100).contains(status.batteryRight) { sawCharging = true }
         if !status.docked { sawCharging = false }

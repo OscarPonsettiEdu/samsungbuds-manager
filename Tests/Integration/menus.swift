@@ -216,6 +216,8 @@ final class Screen {
     await goBack(to: "General")
 
     await open("Battery", expects: "Details")
+    for battery in ["Left battery", "Right battery", "Case battery"] { check(s.has(battery), "VoiceOver names the \(battery) on its page") }
+    check(buds.count(.batteryCycles) == 1 && buds.count(.caseInfo) == 1, "battery details are asked for only on this page")
     await s.act("Details")
     check(s.find("Details")?.value != "Collapsed", "battery details open")
     await goBack(to: "General")

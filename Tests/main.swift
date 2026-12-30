@@ -448,8 +448,24 @@ do {
     precondition(after(10, 0x02) == .leftOut(left: false) && after(30, 0x02) == nil)
     // Worn again in the meantime: nothing to say.
     precondition(after(31, 0x32) == nil && after(32, 0x02) == nil && after(35, 0x01) == nil && after(50, 0x01) == nil)
+    // The link ends with the left one out. Taking it out first the next day is not ten minutes on the table.
+    policy = EarbudReminderPolicy()
+    precondition(at(100, 90, 80, 0x23) == nil)
+    let nextDay = BudsStatus()
+    func reconnected(_ minute: Double) -> EarbudReminderPolicy.Reminder? {
+        nextDay.updatePower(left: 90, right: 80, placement: 0x23, caseLevel: 60, flags: 0)
+        return policy.evaluate(nextDay, now: begin.addingTimeInterval(minute * 60))
+    }
+    precondition(reconnected(1500) == nil && reconnected(1509) == nil)
+    precondition(reconnected(1510) == .leftOut(left: true) && reconnected(1530) == nil)
+    // Charging seen before the link ended doesn't announce full earbuds later.
+    policy = EarbudReminderPolicy()
+    precondition(at(1600, 90, 95, 0x33, 20) == nil)
+    let full = BudsStatus()
+    full.updatePower(left: 100, right: 100, placement: 0x33, caseLevel: 60, flags: 0)
+    precondition(policy.evaluate(full, now: begin.addingTimeInterval(3000 * 60)) == nil)
 }
-print("PASS · charged and left-out reminders come once and never while one earbud is worn")
+print("PASS · charged and left-out reminders come once, start over with each connection and never while one earbud is worn")
 
 do {
     var health = BudsHealth()
