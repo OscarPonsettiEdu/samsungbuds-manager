@@ -597,15 +597,21 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             demo.detectConversations = true
             demo.settings.response = 0
             demo.softwareVersion = "R640XXU0AZD2"
+            demo.health.caseFirmware = "SW1.0.0"
         }
         demo.presetEqualizerCurves = [Array(repeating:0,count:9), [5,5,4,1,0,0,0,0,0]]
         demo.settings.adaptiveEQ = true
+        demo.isCoupled = true
+        demo.health.left = .init(temperature: 31.4, cycles: 86)
+        demo.health.right = .init(temperature: 30.9, cycles: 91)
         demo.updatePower(left: 77, right: 70, placement: 0x11, caseLevel: 79, flags: 0)
         demo.noiseControlMode = .anc
         demo.ancLevel = 4
         demo.equalizerPreset = .bassBoost
         demo.seamlessConnectionEnabled = true
         status = demo
+        let hours = "3½"
+        demoTimeLeft = String(localized: "About \(hours) h left")
         isConnected = true
         connectionError = nil
     }
@@ -689,7 +695,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         guard message.messageId != .smep, simulatedLink != nil || rfcommChannel != nil else { return false }
         var isSetting = false
         switch message.messageId {
-        case .resp, .managerInfo, .debugGetAllData, .customEqualizeRecv, .extendedStatusUpdated: break
+        case .resp, .managerInfo, .debugGetAllData, .customEqualizeRecv, .extendedStatusUpdated, .batteryCycles: break
+        // The standard Buds4 don't answer this one.
+        case .caseInfo where connectedModel == .buds4Pro: break
         default:
             isSetting = reportFailure
             guard status.settings.permits(message.messageId, connected: connectedModel, experimental: experimentalControls) else { return false }
@@ -826,6 +834,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     }
 
     func endSession() {
+        caseFollowUp?.cancel()
         multipoint.stop()
         batteryRefreshTask?.cancel()
         batteryRefreshTask = nil
@@ -1158,6 +1167,49 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     }
 
+    /// Temperature, battery wear and case firmware. Read-only.
+    func requestHealth() {
+        guard status.settings.hasStatus else { return }
+        for id in [MessageId.debugGetAllData, .batteryCycles, .caseInfo] {
+            sendMessage(SppMessage(messageId: id), reportFailure: false)
+        }
+    }
+
+    @ObservationIgnored private var estimate = BatteryEstimate()
+    /// Kept apart, so views redraw only when the text itself changes.
+    private var estimateLabel: String?
+    /// "About 3 h left", once there is enough to go on.
+    var timeLeft: String? {
+        guard isConnected, status.isLeftWearing || status.isRightWearing else { return nil }
+        return demoTimeLeft ?? estimateLabel
+    }
+    @ObservationIgnored var demoTimeLeft: String?
+
+    @ObservationIgnored private var lastPlaces = ""
+    @ObservationIgnored private var caseFollowUp: Task<Void, Never>?
+
+    /// Every accepted power packet ends here. Right after docking the earbud can
+    /// still repeat its old case level, so ask again once it has read the case.
+    private func acceptedPower(wasDocked: Bool) {
+        let places = "\(status.placementLeft), \(status.placementRight)"
+        if places != lastPlaces {
+            lastPlaces = places
+            DiagnosticsLog.shared.log("earbuds: \(places)")
+        }
+        batteryRefresh.recordStatus(at: .now)
+        LastCase.remember(status)
+        estimate.record(left: status.batteryLeft, right: status.batteryRight,
+                        wornLeft: status.isLeftWearing, wornRight: status.isRightWearing)
+        estimateLabel = estimate.label
+        onPowerStatus?(status)
+        guard status.docked, !wasDocked else { return }
+        caseFollowUp?.cancel()
+        caseFollowUp = Task { @MainActor [weak self] in
+            do { try await Task.sleep(for: .seconds(3)) } catch { return }
+            self?.requestStatusUpdate(reportFailure: false)
+        }
+    }
+
     /// Starts/stops the earbud fit (seal) test. Results arrive via id 158.
     /// Clears the previous result on start; keeps it on stop so the user can
     /// read the final result.
@@ -1276,6 +1328,12 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
     }
 
+    private func probe(_ text: @autoclosure () -> String) {
+        guard CommandLine.arguments.contains("--probe") else { return }
+        print(text())
+        fflush(stdout)
+    }
+
     private func handleMessage(_ message: SppMessage) {
         guard !message.isFragment else { return }
         if CommandLine.arguments.contains("--probe") {
@@ -1317,8 +1375,27 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
                let mode = NoiseControlMode(rawValue: Int(message.payload[0])) {
                 status.noiseControlMode = mode
             }
+            // The push also says which earbuds are worn. Placement stays the
+            // authority, so a mismatch only asks for a fresh status.
+            if message.payload.count >= 2, status.disagreesWithWear(message.payload[1]) {
+                requestStatusUpdate(reportFailure: false)
+            }
+        case .batteryCycles:
+            status.health.readCycles(message.payload)
+            probe("Cycles \(status.health.left.cycles ?? -1) \(status.health.right.cycles ?? -1)")
+        case .caseInfo:
+            status.health.readCase(message.payload)
+            probe("Case firmware \(status.health.caseFirmware ?? "none")")
+        case .overheat:
+            guard let value = message.payload.first else { return }
+            status.overheating = value != 0
+            DiagnosticsLog.shared.log("overheat \(value != 0 ? "reported" : "cleared")")
         case .debugGetAllData:
             parseGetAllData(message.payload)
+            status.health.readSensors(message.payload)
+            probe("Temperature \(status.health.left.temperature ?? 0) \(status.health.right.temperature ?? 0)")
+            // Case flag and level as each earbud saw them. Unverified, so only the probe shows them.
+            if message.payload.count >= 101 { probe("Cradle \([UInt8](message.payload[97...100]))") }
             if CommandLine.arguments.contains("--probe") { print("Build",status.softwareVersion); fflush(stdout) }
         case .checkFitResult:
             parseFitResult(message.payload)
@@ -1447,10 +1524,12 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     private func parseStatusUpdate(_ payload: Data) {
         guard payload.count >= 8 else { return }
+        let wasDocked = status.docked
         status.updatePower(left: payload[1], right: payload[2], placement: payload[5],
                            caseLevel: payload[6], flags: payload[7])
-        batteryRefresh.recordStatus(at: .now)
-        onPowerStatus?(status)
+        status.isCoupled = payload[3] == 1
+        status.mainConnection = BudsStatus.MainConnection(rawValue: Int(payload[4])) ?? status.mainConnection
+        acceptedPower(wasDocked: wasDocked)
     }
 
     private func parseExtendedStatusUpdate(_ p: Data) {
@@ -1461,12 +1540,18 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             feedback = String(localized: "Unrecognized Buds status. Controls unavailable.")
             return
         }
-        if !status.settings.hasStatus { feedback = nil }
+        let firstStatus = !status.settings.hasStatus
+        if firstStatus {
+            feedback = nil
+            if let saved = LastCase.read(modelID: settings.modelID) {
+                status.restoreCaseReading(percent: saved.percent, date: saved.date)
+            }
+        }
         LastBuds.remember(settings, connected: connectedModel)
         status.settings = settings
+        let wasDocked = status.docked
         status.updatePower(left: p[2], right: p[3], placement: p[6], caseLevel: p[7], flags: p[43])
-        batteryRefresh.recordStatus(at: .now)
-        onPowerStatus?(status)
+        acceptedPower(wasDocked: wasDocked)
         status.isCoupled = p[4] == 1
         status.mainConnection = BudsStatus.MainConnection(rawValue: Int(p[5])) ?? .right
         status.deviceColor = [356, 360].contains(settings.modelID) ? .white : settings.modelID == 361 ? .pink : .black
@@ -1486,6 +1571,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.sidetone = p[33] == 1
         status.ambientDuringCalls = p[34] == 0
         if CommandLine.arguments.contains("--probe") {
+            if firstStatus { requestHealth() }
+            print("Placement", status.placementLeft, status.placementRight, "case", p[7], "flags", p[43])
             print("Decoded", settings.modelID, status.equalizerPreset, status.noiseControlMode, status.batteryLeft, status.batteryRight, status.batteryCase)
         }
     }

@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "%lld 天前";
+"%lld h ago" = "%lld 小时前";
+"%lld min ago" = "%lld 分钟前";
 "%lld of %lld" = "%lld / %lld";
 "10s" = "10 秒";
-"15% or less" = "15% 或更低";
 "15s" = "15 秒";
 "360 Audio" = "360 音频";
 "5s" = "5 秒";
 "About" = "关于";
+"About %@ h left" = "剩余约 %@ 小时";
 "Adapt sound" = "适配声音";
 "Adaptive" = "自适应";
 "Adaptive EQ" = "自适应均衡器";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "降低背景噪音";
 "Balance" = "平衡";
 "Bass Boost" = "低音增强";
+"Battery" = "电池";
+"Battery alerts" = "电池提醒";
 "Battery refresh could not be sent" = "无法刷新电量";
 "Battery refresh requested" = "已请求刷新电量";
+"Battery wear is within the normal range." = "电池损耗在正常范围内。";
 "Black" = "黑色";
 "Blue" = "蓝色";
 "Bluetooth access is off" = "蓝牙访问已关闭";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "蓝牙不可用";
 "Boost dialogue" = "增强对白";
 "Boost voices" = "增强人声";
+"Both batteries have seen a lot of use" = "两块电池均已使用较久";
 "Both earbuds" = "两只耳机";
+"Both earbuds are at 100%." = "两只耳机均已充至 100%。";
 "Built-in connection watcher" = "内置连接监测";
 "Call in progress" = "正在通话";
 "Calls" = "通话";
@@ -62,6 +70,7 @@
 "Case" = "充电盒";
 "Case battery" = "充电盒电量";
 "Case level reported by a docked earbud." = "充电盒电量由盒中的耳机报告。";
+"Case software" = "充电盒软件";
 "Center" = "居中";
 "Charging" = "正在充电";
 "Charging case" = "充电盒";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "选择其他预设或编辑“自定义”。";
 "Choose your earbuds" = "选择你的耳机";
 "Clear" = "清晰";
+"Collapsed" = "已折叠";
 "Connect" = "连接";
 "Connect on Mac" = "连接到 Mac";
 "Connect your Buds" = "连接你的 Buds";
 "Connected" = "已连接";
+"Connected. %@" = "已连接。%@";
 "Connecting…" = "正在连接…";
 "Connection help" = "连接帮助";
 "Controls" = "控制";
@@ -96,10 +107,12 @@
 "Custom" = "自定义";
 "Customize ambient sound" = "自定义环境音";
 "Decline calls" = "拒接来电";
+"Details" = "详细信息";
 "Device" = "设备";
 "Diagnostics" = "诊断";
 "Disconnect" = "断开连接";
 "Disconnect from this Mac" = "从这台 Mac 断开";
+"Disconnected" = "未连接";
 "Disconnected from Mac" = "已从 Mac 断开";
 "Double pinch for next track" = "捏两下播放下一首";
 "Drag to adjust" = "拖移以调整";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "耳机语音命令";
 "Earbuds" = "耳机";
 "Earbuds and case" = "耳机和充电盒";
+"Earbuds charged" = "耳机已充满";
 "Edit a copy" = "编辑副本";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "请在“隐私与安全性”→“蓝牙”中打开 MyBuds。";
 "Enabled for this connection only." = "仅对本次连接有效。";
 "Equalizer" = "均衡器";
 "Equalizer preset" = "均衡器预设";
+"Estimated from your recent listening" = "根据你最近的使用情况估算";
+"Expanded" = "已展开";
 "Experimental controls" = "实验性控制";
 "Experimental · current connection" = "实验性 · 当前连接";
 "Extra features" = "附加功能";
@@ -127,6 +143,7 @@
 "Full" = "已充满";
 "Galaxy Buds battery low" = "Galaxy Buds 电量低";
 "Gaming mode" = "游戏模式";
+"Give them a few minutes to cool down." = "让它们冷却几分钟。";
 "Gold" = "金色";
 "Good seal" = "贴合良好";
 "Gray" = "灰色";
@@ -141,6 +158,7 @@
 "In ear" = "佩戴中";
 "In range" = "在附近";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "在“快捷指令”中新建快捷指令。添加**打开 App**并选择 **MyBuds**。";
+"Just now" = "刚刚";
 "Keep both connected" = "保持两者连接";
 "Last docked reading: %@." = "上次在盒中的读数：%@。";
 "Last gesture" = "上次手势";
@@ -149,14 +167,19 @@
 "Launch at login" = "登录时启动";
 "Left" = "左";
 "Left battery" = "左耳电量";
+"Left charge cycles" = "左耳充电次数";
 "Left cycle" = "左侧循环";
 "Left earbud" = "左耳机";
+"Left temperature" = "左耳温度";
+"Less than 1 h left" = "剩余不到 1 小时";
 "Level unavailable" = "电量不可用";
+"Lid closed" = "盒盖已合上";
+"Listening time may be shorter than when new." = "续航可能比全新时短。";
 "Looking for your paired Galaxy Buds." = "正在查找已配对的 Galaxy Buds。";
 "Loudness normalization" = "响度均衡";
 "Low" = "低";
 "Low battery" = "电量低";
-"Low battery alerts" = "低电量提醒";
+"Low battery, fully charged or an earbud left out" = "电量低、已充满或遗漏耳机";
 "Lowest battery" = "最低电量";
 "Mac & Galaxy phone" = "Mac 与 Galaxy 手机";
 "Mac has audio focus" = "Mac 正在使用音频";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Mac 偏好设置";
 "Mac ready" = "Mac 已就绪";
 "Mac setup declined" = "Mac 设置被拒绝";
+"Main earbud" = "主耳机";
 "Media playback" = "媒体播放";
 "Menu bar icon" = "菜单栏图标";
 "Model" = "型号";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "MyBuds 已是最新版本。";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · 右键点按以选择聆听模式和均衡器";
 "MyBuds · Right-click for quick controls" = "MyBuds · 右键点按以打开快速控制";
+"Needs attention" = "需要注意";
 "Next preset" = "下一个预设";
 "No reading" = "无读数";
 "No reply from the Buds" = "Buds 没有响应";
@@ -220,6 +245,7 @@
 "Purple" = "紫色";
 "Put an earbud inside and open the lid to check case charging." = "放入一只耳机并打开盒盖，即可查看充电盒电量。";
 "Put both earbuds in and start the test to check the seal." = "戴上两只耳机并开始测试以检查贴合度。";
+"Put it back to keep it charged." = "请放回以保持电量。";
 "Quick controls" = "快速控制";
 "Quit" = "退出";
 "Quit MyBuds" = "退出 MyBuds";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "重试 Mac 设置";
 "Right" = "右";
 "Right battery" = "右耳电量";
+"Right charge cycles" = "右耳充电次数";
 "Right cycle" = "右侧循环";
 "Right earbud" = "右耳机";
+"Right temperature" = "右耳温度";
 "Rotation from your starting position" = "相对起始位置的转动";
 "Samsung’s firmware update guide" = "三星固件更新指南";
 "Seamless earbud connection" = "无缝耳机连接";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "后台项目不可用。请从“应用程序”打开 MyBuds 后重试。";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds 会存储这些偏好设置，对 Mac 音频的效果可能有所不同。";
 "The case reports external power." = "充电盒已接通电源。";
+"The left battery has seen a lot of use" = "左耳电池已使用较久";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "主耳机负责蓝牙连接，因此耗电可能更快。盒中有耳机时，充电盒电量会更新。";
+"The right battery has seen a lot of use" = "右耳电池已使用较久";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "这些开关用于设置耳机偏好。三星 360 音频需要兼容的播放设备。";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "若要重置，请关闭“保持两者连接”，并在两只耳机都在盒中时合上盒盖。";
 "Treble Boost" = "高音增强";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "关闭“连接时打开”";
 "Turn on Bluetooth to connect your Galaxy Buds." = "打开蓝牙以连接 Galaxy Buds。";
 "Turn on Seamless earbud connection" = "请打开“无缝耳机连接”";
-"Unavailable" = "不可用";
 "Unrecognized Buds status. Controls unavailable." = "无法识别 Buds 状态，控制不可用。";
 "Use your Galaxy phone to check for and install earbud updates." = "请使用 Galaxy 手机检查并安装耳机更新。";
 "Uses the language set on your earbuds" = "使用耳机上设定的语言";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "佩戴耳机后可切换";
 "Wear both earbuds for all modes." = "佩戴两只耳机可使用全部模式。";
 "White" = "白色";
+"Your earbuds are in good shape" = "你的耳机状态良好";
+"Your earbuds are too warm. Let them cool down." = "耳机过热，请让它们冷却。";
+"Your earbuds are warm" = "你的耳机有点热";
 "Your firmware may ignore these requests." = "固件可能会忽略这些请求。";
+"Your left earbud isn’t in the case" = "左耳机不在充电盒中";
+"Your right earbud isn’t in the case" = "右耳机不在充电盒中";

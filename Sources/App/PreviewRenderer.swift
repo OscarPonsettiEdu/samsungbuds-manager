@@ -29,10 +29,35 @@ enum PreviewRenderer {
                    name: "quick-\(suffix)", appearance: appearance, into: directory)
             if CommandLine.arguments.contains("--preview") {
                 for phase in [0.0, 0.32, 0.54, 0.75, 1.0] {
-                    render(BudsLiftFrame(model: 359, side: .inner, phase: phase)
+                    render(BudsLiftFrame(model: 359, side: .inner, left: phase, right: phase)
                         .frame(width: 220, height: 160).padding(20).modifier(PanelChrome()),
                            name: "lift-\(phase)-\(suffix)", appearance: appearance, into: directory)
                 }
+                // Every scene and the frames between them, for each finish.
+                let frames: [(Double, Double, Double)] = [(0, 0, 0), (0.25, 0, 0), (0.5, 0, 0), (0.8, 0, 0), (1, 0, 0), (1, 0.4, 0), (1, 1, 0),
+                                                          (1, 0, 0.4), (1, 0, 1), (1, 1, 0.5), (1, 1, 1)]
+                render(VStack(spacing: 6) {
+                    ForEach([355, 356, 359, 360, 361], id: \.self) { id in
+                        HStack(spacing: 6) {
+                            ForEach(frames.indices, id: \.self) { i in
+                                BudsLiftFrame(model: id, side: .inner, lid: frames[i].0, left: frames[i].1, right: frames[i].2)
+                                    .frame(width: 110, height: 80)
+                                    .background { RadialGradient(colors: [BudsArt.glow(for: id).opacity(0.38), .clear],
+                                                                 center: .center, startRadius: 4, endRadius: 60) }
+                            }
+                        }
+                    }
+                }.padding(24).modifier(PanelChrome()), name: "scenes-\(suffix)", appearance: appearance, into: directory)
+                for (name, placement) in [("closed", UInt8(0x44)), ("open", 0x33), ("one-out", 0x13)] {
+                    let live = BluetoothManager()
+                    live.enterDemoMode()
+                    live.status.settings.modelID = 360
+                    live.status.updatePower(left: 82, right: 85, placement: placement, caseLevel: 74, flags: 0x15)
+                    render(MenuPopoverView(bluetooth: live) {},
+                           name: "case-\(name)-\(suffix)", appearance: appearance, into: directory)
+                }
+                render(BatteryHealthView(bluetooth: bluetooth, onBack: {}, showsDetails: true).modifier(PanelChrome()),
+                       name: "health-details-\(suffix)", appearance: appearance, into: directory)
                 render(MenuPopoverView(bluetooth: bluetooth, openDetail: {}, equalizerHovered: true),
                        name: "eq-hover-\(suffix)", appearance: appearance, into: directory)
                 render(EqualizerView(bluetooth: bluetooth, onBack: {}, hoveredBand: 1).modifier(PanelChrome()),
@@ -120,6 +145,22 @@ enum PreviewRenderer {
                 partial.status.updatePower(left: 12, right: 255, placement: 0x10, caseLevel: 255, flags: 0)
                 render(MenuPopoverView(bluetooth: partial) {},
                        name: "partial-battery-\(suffix)", appearance: appearance, into: directory)
+
+                // Right earbud left in a closed case, old case reading, a worn and
+                // warm left battery.
+                let away = BluetoothManager()
+                away.enterDemoMode()
+                away.status = BudsStatus()
+                away.status.settings.modelID = 359
+                away.status.updatePower(left: 64, right: 88, placement: 0x13, caseLevel: 52, flags: 4,
+                                        now: Date().addingTimeInterval(-3 * 3600))
+                away.status.updatePower(left: 41, right: 0, placement: 0x10, caseLevel: 52, flags: 0)
+                away.status.health.left = .init(temperature: 46.2, cycles: 412)
+                away.status.overheating = true
+                render(MenuPopoverView(bluetooth: away) {},
+                       name: "away-\(suffix)", appearance: appearance, into: directory)
+                render(BatteryHealthView(bluetooth: away) {}.modifier(PanelChrome()),
+                       name: "away-health-\(suffix)", appearance: appearance, into: directory)
             }
             render(DashboardView(bluetooth: bluetooth).modifier(PanelChrome()),
                    name: "dashboard-\(suffix)", appearance: appearance, into: directory)
@@ -133,6 +174,7 @@ enum PreviewRenderer {
                 ("equalizer", AnyView(EqualizerView(bluetooth: bluetooth) {})),
                 ("find", AnyView(FindMyEarbudsView(bluetooth: bluetooth) {})),
                 ("about", AnyView(AboutView(bluetooth: bluetooth) {})),
+                ("health", AnyView(BatteryHealthView(bluetooth: bluetooth) {})),
 
             ]
             if CommandLine.arguments.contains("--preview") {

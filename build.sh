@@ -26,6 +26,9 @@ swiftc -parse-as-library \
   Sources/Models/LowBatteryAlertPolicy.swift \
   Sources/Models/Buds4Settings.swift \
   Sources/Models/BudsStatus.swift \
+  Sources/Models/CaseScene.swift \
+  Sources/Models/BatteryEstimate.swift \
+  Sources/Models/BudsHealth.swift \
   Sources/Models/NoiseControlMode.swift \
   Sources/Models/FocusEQ.swift \
   Sources/Models/EqualizerPreset.swift \
@@ -41,6 +44,7 @@ swiftc -parse-as-library \
   Sources/Bluetooth/BluetoothManager.swift \
   Sources/App/PreviewRenderer.swift \
   Sources/Views/BudsArt.swift \
+  Sources/Views/CaseLid.swift \
   Sources/Views/GlassKit.swift \
   Sources/Views/AncStrengthStepper.swift \
   Sources/Views/ListenModePicker.swift \
@@ -52,6 +56,7 @@ swiftc -parse-as-library \
   Sources/Views/SoundAncView.swift \
   Sources/Views/EqualizerView.swift \
   Sources/Views/EarbudControlsView.swift \
+  Sources/Views/BatteryHealthView.swift \
   Sources/Views/FindMyEarbudsView.swift \
   Sources/Views/AboutView.swift \
   Sources/Views/PopoverView.swift \

@@ -17,6 +17,7 @@ final class StatusBarController {
         var generation = 0
         var openedAt: Date?
         var toastAt: Date?
+        var toastVisible = false
     }
 
     private(set) var statusItem: NSStatusItem?
@@ -333,6 +334,7 @@ final class StatusBarController {
         // A new show supersedes any fade-out still running: its completion
         // checks the generation and leaves the card alone.
         toastGeneration &+= 1
+        panelState.toastVisible = true
         panelState.toastAt = .now
         positionPanel(toast)
         // The status item may only just have been laid out; anchor again
@@ -415,6 +417,7 @@ final class StatusBarController {
         let generation = toastGeneration
         guard animated, !Self.reduceMotion else {
             toast.orderOut(nil)
+            panelState.toastVisible = false
             toast.alphaValue = 1
             return
         }
@@ -426,6 +429,7 @@ final class StatusBarController {
                 // Shown again while fading out: that show owns the card now.
                 guard let self, self.toastGeneration == generation else { return }
                 toast.orderOut(nil)
+                self.panelState.toastVisible = false
             }
         })
     }
@@ -576,6 +580,19 @@ private struct ToastRootView: View {
     var body: some View {
         ConnectToastView(bluetooth: bluetooth, onOpen: onOpen)
             .environment(\.budsPresentation, state.toastAt).id(state.toastAt)
+            .still(!state.toastVisible)
+    }
+}
+
+private extension View {
+    /// The panels stay ready while closed. Nobody sees them then, so changes
+    /// apply at once instead of drawing a whole animation.
+    func still(_ hidden: Bool) -> some View {
+        transaction {
+            guard hidden else { return }
+            $0.animation = nil
+            $0.disablesAnimations = true
+        }
     }
 }
 
@@ -592,6 +609,7 @@ private struct PanelRootView: View {
         } else {
             MenuPopoverView(bluetooth: bluetooth, openDetail: openDetail)
                 .environment(\.budsPresentation, state.openedAt).id(state.generation)
+                .still(state.openedAt == nil)
         }
     }
 }

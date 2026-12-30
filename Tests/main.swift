@@ -226,6 +226,229 @@ func verifyLastBuds() {
 verifyLastBuds()
 print("PASS · last connected model and finish persist across launches and ignore mismatched status")
 
+func verifyHealth() {
+    // Offsets 55/57 and the partial first reply match GalaxyBudsClient's Buds4 Pro tests.
+    func sensors(_ left: Int16, _ right: Int16) -> Data {
+        var p = Data(count: 125)
+        for (i, value) in [(55, left), (57, right)] {
+            p[i] = UInt8(truncatingIfNeeded: value)
+            p[i + 1] = UInt8(truncatingIfNeeded: value >> 8)
+        }
+        return p
+    }
+    var health = BudsHealth()
+    health.readSensors(sensors(305, 322))
+    precondition(health.left.temperature == 30.5 && health.right.temperature == 32.2)
+    health.readSensors(sensors(310, 0))
+    precondition(health.left.temperature == 31 && health.right.temperature == 32.2)
+    health.readSensors(sensors(-50, 9999))
+    precondition(health.left.temperature == -5 && health.right.temperature == 32.2)
+    for n in 0..<57 { var short = BudsHealth(); short.readSensors(sensors(305, 322).prefix(n)); precondition(short == BudsHealth()) }
+
+    func cycles(_ left: UInt64, _ right: UInt64) -> Data {
+        Data([left, right].flatMap { value in (0..<8).map { UInt8(truncatingIfNeeded: value >> (56 - 8 * $0)) } })
+    }
+    health.readCycles(cycles(1_289_999, 4_120_000))
+    precondition(health.left.cycles == 128 && health.right.cycles == 412)
+    health.readCycles(cycles(1_300_000, 0))
+    precondition(health.left.cycles == 130 && health.right.cycles == 412)
+    health.readCycles(cycles(.max, 1).dropFirst())
+    precondition(health.left.cycles == 130)
+    health.readCycles(cycles(.max, 5000))
+    precondition(health.left.cycles == 130 && health.right.cycles == 0)
+
+    health.readCase(Data("SW1.0.0  CASE1234567".utf8))
+    precondition(health.caseFirmware == "SW1.0.0" && !"\(health)".contains("CASE"))
+    for invalid in [Data(count: 20), Data("SW1".utf8), Data([255, 1, 2, 3, 4, 5, 6, 7, 8, 9]), Data("000000000".utf8)] {
+        var other = BudsHealth()
+        other.readCase(invalid)
+        precondition(other.caseFirmware == nil)
+    }
+}
+verifyHealth()
+print("PASS · temperature, battery cycles, and case firmware without serial")
+
+func verifyCaseMemory() {
+    let suite = "MyBuds.Tests." + UUID().uuidString
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let seen = Date(timeIntervalSince1970: 1_800_000_000)
+    let docked = BudsStatus()
+    docked.settings.modelID = 359
+    docked.updatePower(left: 80, right: 81, placement: 0x11, caseLevel: 35, flags: 0, now: seen)
+    LastCase.remember(docked, in: defaults)
+    precondition(LastCase.read(modelID: 359, now: seen, from: defaults) == nil) // worn copies are never saved
+    docked.updatePower(left: 80, right: 81, placement: 0x13, caseLevel: 90, flags: 0, now: seen)
+    LastCase.remember(docked, in: defaults)
+    let saved = LastCase.read(modelID: 359, now: seen.addingTimeInterval(3600), from: defaults)
+    precondition(saved?.percent == 90 && saved?.date == seen)
+    precondition(LastCase.read(modelID: 360, now: seen, from: defaults) == nil)
+    precondition(LastCase.read(modelID: 359, now: seen.addingTimeInterval(8 * 86400), from: defaults) == nil)
+    precondition(LastCase.read(modelID: 359, now: seen.addingTimeInterval(-60), from: defaults) == nil)
+
+    func reconnect(placement: UInt8, level: UInt8) -> BudsStatus {
+        let next = BudsStatus()
+        next.restoreCaseReading(percent: 90, date: seen)
+        next.updatePower(left: 80, right: 81, placement: placement, caseLevel: level, flags: 0, now: seen.addingTimeInterval(7200))
+        return next
+    }
+    let later = seen.addingTimeInterval(7200)
+    let same = reconnect(placement: 0x11, level: 90)
+    precondition(same.displayedCaseLevel == 90 && !same.caseLive && same.caseLabel(now: later) == "2 h ago")
+    precondition(reconnect(placement: 0x11, level: 0).lastCaseReading?.date == seen)
+    // The case was used with a phone meanwhile: the earbud's own copy is newer, but undated.
+    let changed = reconnect(placement: 0x11, level: 60)
+    precondition(changed.displayedCaseLevel == 60 && changed.caseLabel(now: later) == "Last reported")
+    let live = reconnect(placement: 0x13, level: 55)
+    precondition(live.caseLive && live.lastCaseReading?.date == later)
+    live.restoreCaseReading(percent: 90, date: seen)
+    precondition(live.lastCaseReading?.percent == 55)
+    let late = BudsStatus()
+    late.updatePower(left: 80, right: 81, placement: 0x11, caseLevel: 90, flags: 0)
+    late.restoreCaseReading(percent: 90, date: seen)
+    precondition(late.lastCaseReading?.date == seen)
+    for (age, label) in [(30.0, "Just now"), (300, "5 min ago"), (7200, "2 h ago"), (200_000, "2 d ago")] {
+        precondition(late.caseLabel(now: seen.addingTimeInterval(age)) == label)
+    }
+    late.updatePower(left: 80, right: 0, placement: 0x14, caseLevel: 70, flags: 0)
+    precondition(late.lidClosed && late.caseLabel == "Lid closed")
+}
+verifyCaseMemory()
+print("PASS · case reading survives reconnects, expires, yields to newer copies and shows its age")
+
+do {
+    let wear = BudsStatus()
+    wear.updatePower(left: 70, right: 65, placement: 0x11, caseLevel: 0, flags: 0)
+    precondition(!wear.disagreesWithWear(17) && wear.disagreesWithWear(16) && wear.disagreesWithWear(1) && wear.disagreesWithWear(0))
+    precondition(!wear.disagreesWithWear(2) && !wear.disagreesWithWear(255))
+    precondition(wear.displayedLevel(left: false) == (65, true))
+    wear.updatePower(left: 69, right: 0, placement: 0x10, caseLevel: 0, flags: 0)
+    precondition(wear.displayedLevel(left: false) == (65, false) && wear.displayedLevel(left: true) == (69, true))
+    precondition(BudsStatus().displayedLevel(left: true) == (0, true))
+    print("PASS · wear mismatch, and last level of a disconnected earbud")
+}
+
+do {
+    let live = BudsStatus()
+    func scene(_ placement: UInt8, connected: Bool = true) -> CaseScene {
+        live.updatePower(left: 70, right: 70, placement: placement, caseLevel: 50, flags: 0)
+        return live.scene(connected: connected)
+    }
+    precondition(scene(0x33) == .open(left: true, right: true) && scene(0x44) == .closed && scene(0x34) == .closed)
+    precondition(scene(0x33, connected: false) == .closed) // the link ends when the lid closes
+    precondition(scene(0x13) == .open(left: false, right: true) && scene(0x32) == .open(left: true, right: false))
+    precondition(scene(0x11) == .out && scene(0x21) == .out && scene(0x13, connected: false) == .out)
+    precondition(scene(0x03) == .open(left: true, right: true) && scene(0x40) == .closed) // a lost link is not a move
+    precondition(scene(0x10) == .shut(left: false, right: true)) // it went quiet in the case
+    let unseen = BudsStatus() // never seen in the case
+    unseen.updatePower(left: 70, right: 0, placement: 0x10, caseLevel: 0, flags: 0)
+    precondition(unseen.scene(connected: true) == .out && unseen.placement(left: false) == .unknown)
+    unseen.updatePower(left: 0, right: 0, placement: 0x00, caseLevel: 0, flags: 0)
+    precondition(unseen.scene(connected: true) == .out)
+    precondition(CaseScene.closed.lid == 0 && CaseScene.closed.leftOut == 0 && CaseScene.closed.rightOut == 0)
+    let one = CaseScene.open(left: false, right: true)
+    precondition(one.lid == 1 && one.leftOut == 1 && one.rightOut == 0)
+    precondition(CaseScene.out.leftOut == 1 && CaseScene.out.rightOut == 1 && CaseScene.out.lid == 1)
+}
+print("PASS · case artwork follows the lid, each earbud and a lost link")
+
+func verifyEstimate() {
+    let suite = "MyBuds.Tests." + UUID().uuidString
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let begin = Date(timeIntervalSince1970: 1_800_000_000)
+    var estimate = BatteryEstimate(defaults: defaults)
+    func use(_ minute: Double, _ left: Int, _ right: Int, _ wornLeft: Bool = true, _ wornRight: Bool = true) {
+        estimate.record(left: left, right: right, wornLeft: wornLeft, wornRight: wornRight, now: begin.addingTimeInterval(minute * 60))
+    }
+    // The lower earbud loses 1% every 4 minutes: 15% per hour.
+    for m in stride(from: 0.0, through: 28, by: 4) { use(m, 90, 80 - Int(m / 4)) }
+    precondition(estimate.label == nil) // 7% but not yet half an hour
+    use(32, 90, 72)
+    precondition(estimate.pace == 15 && estimate.label == "About 5 h left")
+    precondition(BatteryEstimate(defaults: defaults).pace == 15)
+    use(33, 0, 0, false, false)
+    precondition(estimate.label == nil) // in the case or on the table
+    use(34, 88, 5)
+    precondition(estimate.label == "Less than 1 h left")
+    use(35, 52, 60, true, false)
+    precondition(estimate.label == "About 3½ h left") // only the worn earbud counts
+
+    // Slow drain, a long gap or a level that rises never produce a number of their own.
+    var idle = BatteryEstimate(defaults: nil)
+    idle.record(left: 80, right: 80, wornLeft: true, wornRight: true, now: begin)
+    idle.record(left: 60, right: 60, wornLeft: true, wornRight: true, now: begin.addingTimeInterval(7200))
+    precondition(idle.label == nil)
+    for m in 0..<60 { idle.record(left: 60 - m / 20, right: 80, wornLeft: true, wornRight: true, now: begin.addingTimeInterval(7200 + Double(m) * 60)) }
+    precondition(idle.label == nil)
+}
+verifyEstimate()
+print("PASS · time left waits for enough use, follows the worn earbud and ignores gaps")
+
+do {
+    let begin = Date(timeIntervalSince1970: 1_800_000_000)
+    var policy = EarbudReminderPolicy()
+    let s = BudsStatus()
+    func at(_ minute: Double, _ left: UInt8, _ right: UInt8, _ placement: UInt8, _ flags: UInt8 = 0) -> EarbudReminderPolicy.Reminder? {
+        s.updatePower(left: left, right: right, placement: placement, caseLevel: 60, flags: flags)
+        return policy.evaluate(s, now: begin.addingTimeInterval(minute * 60))
+    }
+    precondition(at(0, 100, 100, 0x33) == nil) // already full, nothing was seen charging
+    precondition(at(1, 90, 95, 0x33, 20) == nil && at(5, 100, 99, 0x33, 4) == nil)
+    precondition(at(9, 100, 100, 0x33) == .charged && at(10, 100, 100, 0x33) == nil)
+    precondition(at(11, 100, 100, 0x11) == nil)
+    // Right earbud on the table, left one docked.
+    precondition(at(20, 90, 80, 0x32) == nil && at(29, 90, 80, 0x32) == nil)
+    precondition(at(30, 90, 80, 0x32) == .leftOut(left: false) && at(60, 90, 80, 0x32) == nil)
+    precondition(at(61, 90, 80, 0x33) == nil && at(62, 90, 80, 0x23) == nil)
+    precondition(at(72, 90, 80, 0x23) == .leftOut(left: true))
+    // Listening with one earbud is normal.
+    policy = EarbudReminderPolicy()
+    precondition(at(80, 90, 80, 0x13) == nil && at(120, 90, 80, 0x13) == nil)
+    // Closing the lid silences the earbud inside, as real Buds do. The other one is still out.
+    policy = EarbudReminderPolicy()
+    let closing = BudsStatus()
+    func after(_ minute: Double, _ placement: UInt8) -> EarbudReminderPolicy.Reminder? {
+        closing.updatePower(left: 90, right: 80, placement: placement, caseLevel: 60, flags: 0)
+        return policy.evaluate(closing, now: begin.addingTimeInterval(minute * 60))
+    }
+    precondition(after(0, 0x32) == nil && after(0.1, 0x42) == nil && after(0.2, 0x02) == nil && after(9, 0x02) == nil)
+    precondition(after(10, 0x02) == .leftOut(left: false) && after(30, 0x02) == nil)
+    // Worn again in the meantime: nothing to say.
+    precondition(after(31, 0x32) == nil && after(32, 0x02) == nil && after(35, 0x01) == nil && after(50, 0x01) == nil)
+    // The link ends with the left one out. Taking it out first the next day is not ten minutes on the table.
+    policy = EarbudReminderPolicy()
+    precondition(at(100, 90, 80, 0x23) == nil)
+    let nextDay = BudsStatus()
+    func reconnected(_ minute: Double) -> EarbudReminderPolicy.Reminder? {
+        nextDay.updatePower(left: 90, right: 80, placement: 0x23, caseLevel: 60, flags: 0)
+        return policy.evaluate(nextDay, now: begin.addingTimeInterval(minute * 60))
+    }
+    precondition(reconnected(1500) == nil && reconnected(1509) == nil)
+    precondition(reconnected(1510) == .leftOut(left: true) && reconnected(1530) == nil)
+    // Charging seen before the link ended doesn't announce full earbuds later.
+    policy = EarbudReminderPolicy()
+    precondition(at(1600, 90, 95, 0x33, 20) == nil)
+    let full = BudsStatus()
+    full.updatePower(left: 100, right: 100, placement: 0x33, caseLevel: 60, flags: 0)
+    precondition(policy.evaluate(full, now: begin.addingTimeInterval(3000 * 60)) == nil)
+}
+print("PASS · charged and left-out reminders come once, start over with each connection and never while one earbud is worn")
+
+do {
+    var health = BudsHealth()
+    precondition(health.summary == nil)
+    health.left.cycles = 80
+    precondition(health.summary == nil) // never claims good shape from one earbud
+    health.right.cycles = 90
+    precondition(health.summary?.good == true)
+    health.right.cycles = 400
+    precondition(health.summary?.good == false && health.summary?.title.contains("right") == true)
+    health.left.temperature = 46
+    precondition(health.summary?.title == "Your earbuds are warm")
+}
+print("PASS · battery summary needs data from both earbuds")
+
 // Public SMEP interoperability vectors from GalaxyBudsClient #729 and the
 // Buds4 Pro macOS audio focus research linked in README.
 precondition(MultipointProtocol.advertise(true) ==

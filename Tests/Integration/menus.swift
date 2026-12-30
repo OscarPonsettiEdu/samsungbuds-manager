@@ -194,6 +194,11 @@ final class Screen {
     await goBack(to: "Equalizer")
     await open("Equalizer", expects: "Next preset"); await goBack(to: "Motion & gaming")
     await open("Motion & gaming", expects: "Start preview"); await goBack(to: "Find earbuds")
+    await open("Battery", expects: "Details")
+    for battery in ["Left battery", "Right battery", "Case battery"] { check(s.has(battery), "VoiceOver names the \(battery) on its page") }
+    check(buds.count(.batteryCycles) == 1 && buds.count(.caseInfo) == 1, "battery details are asked for only on this page")
+    await s.act("Details"); check(s.find("Details")?.value != "Collapsed", "battery details open")
+    await goBack(to: "Find earbuds")
     await open("Find earbuds", expects: "Play sound"); await goBack(to: "Mac & Galaxy phone")
     await open("Mac & Galaxy phone", expects: "Keep both connected"); await goBack(to: "Mac preferences")
 
@@ -201,7 +206,7 @@ final class Screen {
     let hides = MenuBarPreferences.hidesWhenDisconnected
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected != hides, "hide icon is stored")
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected == hides, "and undone")
-    check(s.find("Low battery alerts")?.enabled == true && s.find("Launch at login")?.enabled == true, "alerts and launch at login are offered")
+    check(s.find("Battery alerts")?.enabled == true && s.find("Launch at login")?.enabled == true, "alerts and launch at login are offered")
     await open("Open on connection", expects: "Open Shortcuts"); await goBack(to: "Launch at login")
     await goBack(to: "About")
 

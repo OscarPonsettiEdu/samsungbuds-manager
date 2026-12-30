@@ -1,11 +1,14 @@
 /* Every text in the app. `bash test.sh` fails when one is missing. */
+"%lld d ago" = "%lld gün önce";
+"%lld h ago" = "%lld sa önce";
+"%lld min ago" = "%lld dk önce";
 "%lld of %lld" = "%lld / %lld";
 "10s" = "10 sn";
-"15% or less" = "%15 veya daha az";
 "15s" = "15 sn";
 "360 Audio" = "360 Ses";
 "5s" = "5 sn";
 "About" = "Hakkında";
+"About %@ h left" = "Yaklaşık %@ sa kaldı";
 "Adapt sound" = "Sesi uyarla";
 "Adaptive" = "Uyarlanır";
 "Adaptive EQ" = "Uyarlanabilir EQ";
@@ -40,8 +43,11 @@
 "Background noise reduction" = "Arka plan gürültüsünü azaltma";
 "Balance" = "Denge";
 "Bass Boost" = "Bas Artırma";
+"Battery" = "Pil";
+"Battery alerts" = "Pil uyarıları";
 "Battery refresh could not be sent" = "Pil yenileme isteği gönderilemedi";
 "Battery refresh requested" = "Pil yenilemesi istendi";
+"Battery wear is within the normal range." = "Pil yıpranması normal aralıkta.";
 "Black" = "Siyah";
 "Blue" = "Mavi";
 "Bluetooth access is off" = "Bluetooth erişimi kapalı";
@@ -53,7 +59,9 @@
 "Bluetooth unavailable" = "Bluetooth kullanılamıyor";
 "Boost dialogue" = "Diyalogları güçlendir";
 "Boost voices" = "Sesleri güçlendir";
+"Both batteries have seen a lot of use" = "Her iki pil de çok kullanılmış";
 "Both earbuds" = "İki kulaklık";
+"Both earbuds are at 100%." = "Her iki kulaklık da %100.";
 "Built-in connection watcher" = "Yerleşik bağlantı izleyici";
 "Call in progress" = "Arama sürüyor";
 "Calls" = "Aramalar";
@@ -62,6 +70,7 @@
 "Case" = "Kutu";
 "Case battery" = "Kutu pili";
 "Case level reported by a docked earbud." = "Kutu düzeyi, takılı kulaklıktan bildirildi.";
+"Case software" = "Kutu yazılımı";
 "Center" = "Ortala";
 "Charging" = "Şarj oluyor";
 "Charging case" = "Şarj kutusu";
@@ -77,10 +86,12 @@
 "Choose another preset or edit Custom." = "Başka bir ön ayar seç veya Özel’i düzenle.";
 "Choose your earbuds" = "Kulaklıklarını seç";
 "Clear" = "Berrak";
+"Collapsed" = "Daraltılmış";
 "Connect" = "Bağlan";
 "Connect on Mac" = "Mac'e bağlan";
 "Connect your Buds" = "Buds’ını bağla";
 "Connected" = "Bağlı";
+"Connected. %@" = "Bağlı. %@";
 "Connecting…" = "Bağlanıyor…";
 "Connection help" = "Bağlantı yardımı";
 "Controls" = "Denetimler";
@@ -96,10 +107,12 @@
 "Custom" = "Özel";
 "Customize ambient sound" = "Ortam sesini özelleştir";
 "Decline calls" = "Aramayı reddet";
+"Details" = "Ayrıntılar";
 "Device" = "Cihaz";
 "Diagnostics" = "Tanılama";
 "Disconnect" = "Bağlantıyı Kes";
 "Disconnect from this Mac" = "Bu Mac’ten ayır";
+"Disconnected" = "Bağlı değil";
 "Disconnected from Mac" = "Mac bağlantısı kesildi";
 "Double pinch for next track" = "Sonraki parça için iki kez sık";
 "Drag to adjust" = "Ayarlamak için sürükle";
@@ -112,11 +125,14 @@
 "Earbud voice commands" = "Kulaklık sesli komutları";
 "Earbuds" = "Kulaklıklar";
 "Earbuds and case" = "Kulaklıklar ve kutu";
+"Earbuds charged" = "Kulaklıklar şarj oldu";
 "Edit a copy" = "Kopyasını düzenle";
 "Enable MyBuds in Privacy & Security → Bluetooth." = "Gizlilik ve Güvenlik → Bluetooth bölümünde MyBuds’ı aç.";
 "Enabled for this connection only." = "Yalnızca bu bağlantı için açık.";
 "Equalizer" = "Ekolayzer";
 "Equalizer preset" = "Ekolayzır ön ayarı";
+"Estimated from your recent listening" = "Son dinlemelerine göre tahmin";
+"Expanded" = "Genişletilmiş";
 "Experimental controls" = "Deneysel denetimler";
 "Experimental · current connection" = "Deneysel · geçerli bağlantı";
 "Extra features" = "Ek özellikler";
@@ -127,6 +143,7 @@
 "Full" = "Dolu";
 "Galaxy Buds battery low" = "Galaxy Buds pili azaldı";
 "Gaming mode" = "Oyun modu";
+"Give them a few minutes to cool down." = "Soğumaları için birkaç dakika bekle.";
 "Gold" = "Altın";
 "Good seal" = "İyi oturuyor";
 "Gray" = "Gri";
@@ -141,6 +158,7 @@
 "In ear" = "Kulakta";
 "In range" = "Yakında";
 "In Shortcuts, create a new shortcut. Add **Open App** and select **MyBuds**." = "Kestirmeler’de yeni bir kestirme oluştur. **Uygulamayı Aç** eylemini ekle ve **MyBuds**’ı seç.";
+"Just now" = "Şimdi";
 "Keep both connected" = "İkisini de bağlı tut";
 "Last docked reading: %@." = "Kutudaki son ölçüm: %@.";
 "Last gesture" = "Son hareket";
@@ -149,14 +167,19 @@
 "Launch at login" = "Girişte başlat";
 "Left" = "Sol";
 "Left battery" = "Sol pil";
+"Left charge cycles" = "Sol şarj döngüsü";
 "Left cycle" = "Sol döngü";
 "Left earbud" = "Sol kulaklık";
+"Left temperature" = "Sol sıcaklık";
+"Less than 1 h left" = "1 saatten az kaldı";
 "Level unavailable" = "Düzey yok";
+"Lid closed" = "Kapak kapalı";
+"Listening time may be shorter than when new." = "Kullanım süresi yeni hâline göre kısalmış olabilir.";
 "Looking for your paired Galaxy Buds." = "Eşlenmiş Galaxy Buds aranıyor.";
 "Loudness normalization" = "Ses düzeyini eşitleme";
 "Low" = "Düşük";
 "Low battery" = "Pil azaldı";
-"Low battery alerts" = "Düşük pil uyarıları";
+"Low battery, fully charged or an earbud left out" = "Pil azaldı, şarj doldu veya kulaklık unutuldu";
 "Lowest battery" = "En düşük pil";
 "Mac & Galaxy phone" = "Mac ve Galaxy telefon";
 "Mac has audio focus" = "Ses Mac’te";
@@ -164,6 +187,7 @@
 "Mac preferences" = "Mac tercihleri";
 "Mac ready" = "Mac hazır";
 "Mac setup declined" = "Mac kurulumu reddedildi";
+"Main earbud" = "Ana kulaklık";
 "Media playback" = "Medya oynatma";
 "Menu bar icon" = "Menü çubuğu simgesi";
 "Model" = "Model";
@@ -176,6 +200,7 @@
 "MyBuds is up to date." = "MyBuds güncel.";
 "MyBuds · Right-click for listening modes and EQ" = "MyBuds · Dinleme modları ve EQ için sağ tıkla";
 "MyBuds · Right-click for quick controls" = "MyBuds · Hızlı denetimler için sağ tıkla";
+"Needs attention" = "İlgilenilmesi gerekiyor";
 "Next preset" = "Sonraki ön ayar";
 "No reading" = "Veri yok";
 "No reply from the Buds" = "Buds yanıt vermiyor";
@@ -220,6 +245,7 @@
 "Purple" = "Mor";
 "Put an earbud inside and open the lid to check case charging." = "Kutunun şarjını görmek için bir kulaklığı yerleştir ve kapağı aç.";
 "Put both earbuds in and start the test to check the seal." = "İki kulaklığı tak ve oturuşu kontrol etmek için testi başlat.";
+"Put it back to keep it charged." = "Şarjlı kalması için yerine koy.";
 "Quick controls" = "Hızlı denetimler";
 "Quit" = "Çıkış";
 "Quit MyBuds" = "MyBuds'tan çık";
@@ -241,8 +267,10 @@
 "Retry Mac setup" = "Mac kurulumunu yeniden dene";
 "Right" = "Sağ";
 "Right battery" = "Sağ pil";
+"Right charge cycles" = "Sağ şarj döngüsü";
 "Right cycle" = "Sağ döngü";
 "Right earbud" = "Sağ kulaklık";
+"Right temperature" = "Sağ sıcaklık";
 "Rotation from your starting position" = "Başlangıç konumuna göre dönüş";
 "Samsung’s firmware update guide" = "Samsung’un aygıt yazılımı kılavuzu";
 "Seamless earbud connection" = "Kesintisiz kulaklık bağlantısı";
@@ -280,6 +308,9 @@
 "The background item is unavailable. Open MyBuds from Applications and try again." = "Arka plan öğesi kullanılamıyor. MyBuds’ı Uygulamalar’dan açıp yeniden dene.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds bu tercihleri kaydeder. Mac sesine etkisi değişebilir.";
 "The case reports external power." = "Kutu güce bağlı.";
+"The left battery has seen a lot of use" = "Sol pil çok kullanılmış";
+"The main earbud holds the Bluetooth link, so it can drain faster. The case level updates while an earbud is inside." = "Ana kulaklık Bluetooth bağlantısını tutar ve daha hızlı bitebilir. Kutu düzeyi, içinde kulaklık varken güncellenir.";
+"The right battery has seen a lot of use" = "Sağ pil çok kullanılmış";
 "These switches set earbud preferences. Samsung’s 360 Audio processing requires a compatible playback device." = "Bu anahtarlar kulaklık tercihlerini ayarlar. Samsung 360 Ses için uyumlu bir aygıt gerekir.";
 "To reset, turn off Keep both connected and close the case with both buds inside." = "Sıfırlamak için İkisini de bağlı tut’u kapat ve kutuyu iki kulaklık içindeyken kapat.";
 "Treble Boost" = "Tiz Artırma";
@@ -290,7 +321,6 @@
 "Turn off open on connection" = "Bağlanınca açmayı kapat";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Galaxy Buds’ını bağlamak için Bluetooth’u aç.";
 "Turn on Seamless earbud connection" = "Kesintisiz kulaklık bağlantısını aç";
-"Unavailable" = "Kullanılamıyor";
 "Unrecognized Buds status. Controls unavailable." = "Buds durumu tanınmadı. Denetimler kullanılamıyor.";
 "Use your Galaxy phone to check for and install earbud updates." = "Kulaklık güncellemelerini Galaxy telefonunla denetle ve yükle.";
 "Uses the language set on your earbuds" = "Kulaklıklarında ayarlı dili kullanır";
@@ -308,4 +338,9 @@
 "Wear an earbud to switch" = "Değiştirmek için kulaklık tak";
 "Wear both earbuds for all modes." = "Tüm modlar için iki kulaklığı da tak.";
 "White" = "Beyaz";
+"Your earbuds are in good shape" = "Kulaklıkların iyi durumda";
+"Your earbuds are too warm. Let them cool down." = "Kulaklıkların çok ısındı. Soğumalarını bekle.";
+"Your earbuds are warm" = "Kulaklıkların ısınmış";
 "Your firmware may ignore these requests." = "Aygıt yazılımın bu istekleri yok sayabilir.";
+"Your left earbud isn’t in the case" = "Sol kulaklığın kutuda değil";
+"Your right earbud isn’t in the case" = "Sağ kulaklığın kutuda değil";

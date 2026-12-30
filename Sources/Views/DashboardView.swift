@@ -9,6 +9,7 @@ struct DashboardView: View {
     @State private var showSoundAnc = false
     @State private var showEarbudControls = false
     @State private var showEqualizer = false
+    @State private var showBattery = false
     @State private var showFindMyEarbuds = false
     @State private var showAbout = false
     @State private var showsShortcutsSetup = false
@@ -44,6 +45,8 @@ struct DashboardView: View {
             EarbudControlsView(bluetooth: bluetooth) { showEarbudControls = false }
         } else if showEqualizer {
             EqualizerView(bluetooth: bluetooth) { showEqualizer = false }
+        } else if showBattery {
+            BatteryHealthView(bluetooth: bluetooth) { showBattery = false }
         } else if showFindMyEarbuds {
             FindMyEarbudsView(bluetooth: bluetooth) { showFindMyEarbuds = false }
         } else if showAbout {
@@ -106,7 +109,7 @@ struct DashboardView: View {
                     showsCase: bluetooth.connectedModel?.supportsCaseBattery == true)
             }
             Spacer(minLength: 0)
-            BudsArt(model: bluetooth.artworkID, side: status.bothDocked ? .docked : .outer)
+            BudsArt(model: bluetooth.artworkID, side: .outer, scene: status.scene(connected: true))
                 .frame(width: 78, height: 56)
         }
         .padding(.horizontal, 10)
@@ -134,6 +137,7 @@ struct DashboardView: View {
             pageRow("Mac & Galaxy phone", icon: "laptopcomputer.and.iphone", color: .teal,
                     value: bluetooth.multipoint.settingsSummary) { showMultipoint = true }
         }
+        pageRow("Battery", icon: "battery.100percent", color: .green) { showBattery = true }
         pageRow("Find earbuds", icon: "location.viewfinder", color: .green) { showFindMyEarbuds = true }
 
     }
@@ -168,14 +172,14 @@ struct DashboardView: View {
             ))
             .labelsHidden().accessibilityLabel("Hide icon while disconnected").toggleStyle(PanelSwitch()).controlSize(.small)
         }
-        row("Low battery alerts",
-            subtitle: "15% or less",
+        row("Battery alerts",
+            subtitle: "Low battery, fully charged or an earbud left out",
             icon: "battery.25percent", color: .orange) {
-            Toggle("Low battery alerts", isOn: Binding(
+            Toggle("Battery alerts", isOn: Binding(
                 get: { batteryAlerts.enabled },
                 set: { batteryAlerts.setEnabled($0) }
             ))
-            .labelsHidden().accessibilityLabel("Low battery alerts").toggleStyle(PanelSwitch()).controlSize(.small)
+            .labelsHidden().accessibilityLabel("Battery alerts").toggleStyle(PanelSwitch()).controlSize(.small)
             .disabled(batteryAlerts.isRequestingPermission)
         }
         if batteryAlerts.permissionDenied {
