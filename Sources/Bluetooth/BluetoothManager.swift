@@ -915,12 +915,17 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// Ambient sound during calls takes effect as soon as the microphone opens, too
     /// early to react to. Keep it off for as long as the option is on.
     private func syncSuspendedSettings() {
-        if suspended.contains("voice"), sendVoiceDetect(true) { suspended.remove("voice") }
+        restoreVoiceDetect()
         if MicPause.shared.enabled {
             if status.ambientDuringCalls, sendAmbientDuringCalls(false) { suspended.insert("calls") }
         } else if suspended.contains("calls"), sendAmbientDuringCalls(true) {
             suspended.remove("calls")
         }
+    }
+
+    /// Voice detect goes back on after a recording, or when MyBuds quits during one.
+    func restoreVoiceDetect() {
+        if suspended.contains("voice"), sendVoiceDetect(true) { suspended.remove("voice") }
     }
 
     /// Explains why paused audio has not come back.
@@ -1179,12 +1184,23 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
 
     // MARK: - Keeping the custom curve
 
+    private static let recoveryKey = "restoreCustomEqualizer"
+    /// Off unless asked for: a curve the earbuds lost looks the same as a flat one
+    /// chosen on a phone.
+    private(set) var restoresCustomEqualizer = UserDefaults.standard.bool(forKey: recoveryKey)
+
+    func setRestoresCustomEqualizer(_ enabled: Bool) {
+        restoresCustomEqualizer = enabled
+        UserDefaults.standard.set(enabled, forKey: Self.recoveryKey)
+        if enabled { verifyCustomEqualizer() } else { eqCheck?.cancel() }
+    }
+
     @ObservationIgnored private var eqGuard = CustomEQGuard()
     @ObservationIgnored private var eqCheck: Task<Void, Never>?
 
     /// Reads the curve again after something that can make the earbuds drop it.
     private func verifyCustomEqualizer() {
-        guard connectedModel?.supportsCustomEqualizer == true else { return }
+        guard restoresCustomEqualizer, connectedModel?.supportsCustomEqualizer == true else { return }
         eqGuard.reset()
         eqCheck?.cancel()
         eqCheck = Task { @MainActor [weak self] in
@@ -1619,19 +1635,21 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         // CUSTOM_EQUALIZE (send) and the EQ graph are both fixed at 9 bands, so
         // a different firmware band count never reaches the UI.
         guard custom.count == 9 else { return }
-    let active = status.equalizerPreset == .custom
-        let saved = savedCustomEqualizer()
-        if eqGuard.restores(reported: custom, saved: saved, customActive: active), let saved {
-            DiagnosticsLog.shared.log("custom EQ was dropped by the earbuds, sending it again")
+        let active = status.equalizerPreset == .custom
+        guard restoresCustomEqualizer, CustomEQGuard.isFlat(custom), let saved = savedCustomEqualizer() else {
+            // The earbuds' own curve wins, including a flat one.
+            status.customEqualizerBands = custom
+            // One set on another device is the one to protect from now on.
+            if active && !CustomEQGuard.isFlat(custom) { saveCustomEqualizer(custom) }
+            return
+        }
+        if eqGuard.restores(reported: custom, saved: saved, customActive: active) {
+            DiagnosticsLog.shared.log("custom EQ was reported flat, sending the saved one again")
             setCustomEqualizer(bands: saved)
-        } else if CustomEQGuard.isFlat(custom), let saved {
+        } else {
             // The Buds4 Pro can report a flat table for a curve they are playing,
             // so an empty one never hides the saved curve.
             status.customEqualizerBands = saved
-        } else {
-            status.customEqualizerBands = custom
-            // A curve set on another device is the one to protect from now on.
-            if active && !CustomEQGuard.isFlat(custom) { saveCustomEqualizer(custom) }
         }
     }
 

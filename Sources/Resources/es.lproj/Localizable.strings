@@ -274,6 +274,7 @@
 "Requested" = "Solicitado";
 "Requires macOS 26 Tahoe or later." = "Requiere macOS 26 Tahoe o posterior.";
 "Reset to flat" = "Restablecer a plano";
+"Restore my custom EQ" = "Restaurar mi ecualizador personalizado";
 "Resumes afterwards and keeps your noise control mode." = "Después se reanuda y conserva tu modo de escucha.";
 "Retry Mac setup" = "Reintentar configuración del Mac";
 "Right" = "Derecho";
@@ -287,6 +288,7 @@
 "Search for Bluetooth in the action library. Choose **Bluetooth** under **Automation**, not Set Bluetooth." = "Busca Bluetooth en la biblioteca de acciones. Elige **Bluetooth** en **Automatización**, no Definir Bluetooth.";
 "Select only your paired Galaxy Buds and set the trigger to **Connected**. Expand the trigger and leave **Enabled** on and **Confirm Before Run** off. Close the editor." = "Selecciona solo tus Galaxy Buds enlazados y pon el activador en **Conectado**. Expándelo, deja **Activado** encendido y **Confirmar antes de ejecutar** apagado. Cierra el editor.";
 "Select your Buds as the Mac sound output." = "Elige los Buds como salida de sonido del Mac.";
+"Sends your curve again if the Buds lose it. This can also replace a flat curve set on a phone." = "Vuelve a enviar tu curva si los Buds la pierden. También puede reemplazar una curva plana definida en un teléfono.";
 "Set it up once in Shortcuts by choosing your own paired earbuds. MyBuds does not create or turn on the automation for you." = "Configúrala una vez en Atajos con tus propios auriculares. MyBuds no crea ni activa la automatización por ti.";
 "Set up" = "Configurar";
 "Set up in Shortcuts" = "Configurar en Atajos";

@@ -13,7 +13,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var statusBarController: StatusBarController?
     let bluetooth = BluetoothManager()
 
-    func applicationWillTerminate(_ notification: Notification) { bluetooth.endSession() }
+    func applicationWillTerminate(_ notification: Notification) {
+        bluetooth.restoreVoiceDetect()
+        bluetooth.endSession()
+        MicPause.shared.quit()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Headless render for design iteration; must run before the

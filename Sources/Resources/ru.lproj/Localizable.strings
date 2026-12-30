@@ -184,7 +184,7 @@
 "Listening time may be shorter than when new." = "Время работы может быть меньше, чем у новых.";
 "Looking for your paired Galaxy Buds." = "Поиск сопряжённых Galaxy Buds.";
 "Loudness normalization" = "Выравнивание громкости";
-"Low" = "Низкая";
+"Low" = "Низкий";
 "Low battery" = "Низкий заряд";
 "Low battery, fully charged or an earbud left out" = "Низкий заряд, полная зарядка или забытый наушник";
 "Lowest battery" = "Наименьший заряд";
@@ -274,6 +274,7 @@
 "Requested" = "Запрошено";
 "Requires macOS 26 Tahoe or later." = "Требуется macOS 26 Tahoe или новее.";
 "Reset to flat" = "Сбросить до нуля";
+"Restore my custom EQ" = "Восстанавливать мой эквалайзер";
 "Resumes afterwards and keeps your noise control mode." = "Затем воспроизведение продолжится. Режим звука сохраняется.";
 "Retry Mac setup" = "Повторить настройку Mac";
 "Right" = "Правый";
@@ -287,6 +288,7 @@
 "Search for Bluetooth in the action library. Choose **Bluetooth** under **Automation**, not Set Bluetooth." = "Найдите Bluetooth в библиотеке действий. Выберите **Bluetooth** в разделе **Автоматизация**, а не «Настроить Bluetooth».";
 "Select only your paired Galaxy Buds and set the trigger to **Connected**. Expand the trigger and leave **Enabled** on and **Confirm Before Run** off. Close the editor." = "Выберите только свои Galaxy Buds и установите триггер **Подключено**. Разверните его, оставьте **Включено** и выключите **Подтверждать перед запуском**. Закройте редактор.";
 "Select your Buds as the Mac sound output." = "Выберите Buds для вывода звука на Mac.";
+"Sends your curve again if the Buds lose it. This can also replace a flat curve set on a phone." = "Отправляет вашу кривую снова, если Buds её потеряют. Может также заменить ровную кривую, заданную на телефоне.";
 "Set it up once in Shortcuts by choosing your own paired earbuds. MyBuds does not create or turn on the automation for you." = "Настройте её один раз в «Быстрых командах» для своих наушников. MyBuds не создаёт и не включает автоматизацию за вас.";
 "Set up" = "Настроить";
 "Set up in Shortcuts" = "Настроить в «Быстрых командах»";

@@ -1,5 +1,6 @@
 /// The Buds4 Pro can drop the custom curve when they power off or change noise
-/// mode, and then report it as flat. Decides when the saved curve goes back.
+/// mode, and then report it as flat. With recovery switched on, decides when the
+/// saved curve goes back. That can also replace a flat curve set on a phone.
 /// A curve that isn't flat was chosen on another device and always wins.
 struct CustomEQGuard {
     static let settle: Duration = .milliseconds(900)

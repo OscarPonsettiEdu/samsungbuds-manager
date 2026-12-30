@@ -275,7 +275,7 @@ final class Screen {
     let sent = buds.sent.count
     await s.act("Stereo balance", "accessibilityPerformIncrement"); await pause(0.3)
     check(buds.sent.count > sent, "balance reaches the earbuds")
-    _ = await flip(s, "Equalizer", buds: buds)
+    _ = await flip(s, "Equalizer", buds: buds, local: ["Restore my custom EQ"])
     s.close()
     print("PASS · equalizer: presets, a copy, nine bands and balance")
 }

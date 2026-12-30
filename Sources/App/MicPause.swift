@@ -10,6 +10,7 @@ final class MicPause {
 
     private(set) var enabled = UserDefaults.standard.bool(forKey: preferenceKey)
     @ObservationIgnored private var microphone: BudsMicrophone?
+    @ObservationIgnored var session: MicPauseSession?
     /// Also called with false when the option itself changes.
     @ObservationIgnored var onMicrophone: (@MainActor (Bool) -> Void)?
     /// True if an app keeps the Buds in call quality without recording.
@@ -20,8 +21,9 @@ final class MicPause {
         let microphone = BudsMicrophone()
         self.microphone = microphone
         let changes = microphone.changes
+        let session = MicPauseSession()
+        self.session = session
         Task.detached(priority: .userInitiated) {
-            let session = MicPauseSession()
             for await change in changes {
                 await session.handle(change)
                 if case .playback = change { continue }
@@ -45,6 +47,12 @@ final class MicPause {
             microphone = nil
         }
         onMicrophone?(false)
+    }
+
+    /// MyBuds is quitting: give back the music it paused while there is still time.
+    func quit() {
+        microphone?.stop()
+        session?.finishNow()
     }
 }
 
@@ -95,15 +103,28 @@ actor MicPauseSession {
         }
     }
 
-    /// The option was switched off, perhaps in the middle of a recording. Nothing
-    /// will report the end of it any more, so give back what was paused now.
+    /// The option was switched off or MyBuds is quitting, perhaps in the middle of
+    /// a recording. Nothing will report the end of it any more, so give back what
+    /// was paused now. Returns once a resume, also one already begun, is complete.
     func finish() async {
         recording = false
         listening = false
-        // Already released: let a resume in progress complete.
-        guard policy.microphone(active: false, at: .now) == .settle else { return }
-        task?.cancel()
-        await resumePlayback()
+        if policy.microphone(active: false, at: .now) == .settle {
+            task?.cancel()
+            task = Task { await resumePlayback() }
+        }
+        await task?.value
+    }
+
+    /// Waits for `finish()`, but never holds up quitting for long. Nothing in this
+    /// actor needs the main thread, so it can be blocked meanwhile.
+    nonisolated func finishNow() {
+        let done = DispatchSemaphore(value: 0)
+        Task.detached(priority: .userInitiated) {
+            await self.finish()
+            done.signal()
+        }
+        _ = done.wait(timeout: .now() + 3)
     }
 
     /// Check again after pausing: a second app may take over as the current one.

@@ -125,8 +125,23 @@ let flat = [Int](repeating: 0, count: 9)
 
 @MainActor func customEqualizer() async {
     let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
+    do { // Off unless asked for.
+        let (app, buds) = setUp(saved: mine, preset: 7)
+        check(!app.restoresCustomEqualizer, "recovery starts off")
+        buds.table = flat // chosen on the phone
+        app.requestPresetCurves()
+        buds.change(mode: 2)
+        await pause(1.1)
+        check(buds.count(.customEqualize) == 0 && buds.table == flat, "a flat curve set on the phone is left alone")
+        check(app.status.customEqualizerBands == flat && savedCurve() == mine, "and shown, without losing the saved one")
+        app.setRestoresCustomEqualizer(true)
+        await pause(1.1)
+        check(buds.table == mine, "switching recovery on brings the saved curve back")
+        check(BluetoothManager().restoresCustomEqualizer, "and the choice is remembered")
+    }
     do {
         let (app, buds) = setUp(saved: mine, preset: 7)
+        app.setRestoresCustomEqualizer(true)
         await pause(1.1)
         buds.dropsTable = true
         app.setNoiseControl(.ambient)
@@ -144,6 +159,7 @@ let flat = [Int](repeating: 0, count: 9)
     do { // Earbuds that always answer flat.
         let (app, buds) = setUp(saved: mine, preset: 7)
         buds.reportsFlat = true
+        app.setRestoresCustomEqualizer(true)
         for _ in 0..<6 { app.requestPresetCurves() }
         check(buds.count(.customEqualize) <= 2, "no endless resending")
         check(app.status.customEqualizerBands == mine && savedCurve() == mine, "a false flat answer never empties the EQ on screen")
@@ -151,12 +167,14 @@ let flat = [Int](repeating: 0, count: 9)
     do { // Changed on the phone.
         let (app, buds) = setUp(saved: mine, preset: 7)
         let phone = [0, 0, 1, 2, 3, 2, 1, 0, 0]
+        app.setRestoresCustomEqualizer(true)
         buds.table = phone
         app.requestPresetCurves()
         check(savedCurve() == phone && buds.count(.customEqualize) == 0, "a curve set on the phone wins")
     }
     do { // Presets aren't touched.
         let (app, buds) = setUp(saved: mine, preset: 3)
+        app.setRestoresCustomEqualizer(true)
         buds.change(mode: 2)
         await pause(1.1)
         check(buds.preset == 3 && buds.count(.customEqualize) == 0 && app.status.equalizerPreset == .dynamic, "other presets are left alone")
@@ -234,6 +252,7 @@ let flat = [Int](repeating: 0, count: 9)
 @MainActor func microphone() async {
     let mine = [4, 3, 2, 0, 0, 0, 0, -1, -2]
     let (app, buds) = setUp(saved: mine, preset: 7)
+    app.setRestoresCustomEqualizer(true)
     await pause(1.1)
     buds.dropsTable = true
     app.microphoneChanged(active: true)
@@ -277,9 +296,11 @@ let flat = [Int](repeating: 0, count: 9)
 final class FakePlayer: @unchecked Sendable {
     private let lock = NSLock()
     private var state = true
+    /// How long the player takes to answer.
+    var delay: Duration = .zero
     var playing: Bool { get { lock.withLock { state } } set { lock.withLock { state = newValue } } }
     var session: MicPauseSession {
-        MicPauseSession(current: { .init(app: "music#1", playing: self.playing) },
+        MicPauseSession(current: { try? await Task.sleep(for: self.delay); return .init(app: "music#1", playing: self.playing) },
                         send: { self.playing = $0 == .play; return true })
     }
 }
@@ -300,7 +321,40 @@ final class FakePlayer: @unchecked Sendable {
     session = player.session
     await session.handle(.on); await pause(0.2); await session.finish()
     check(!player.playing, "even when a recording was on")
-    print("PASS · paused music comes back when the option is switched off")
+    // Quitting. The main thread is blocked meanwhile, like in the real app.
+    func quit(_ session: MicPauseSession, _ delegate: AppDelegate? = nil) {
+        let app = delegate ?? AppDelegate()
+        MicPause.shared.session = session
+        app.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        MicPause.shared.session = nil
+    }
+    player.playing = true; player.delay = .milliseconds(150)
+    session = player.session
+    await session.handle(.on); await pause(0.3)
+    check(!player.playing, "paused again")
+    quit(session); check(player.playing, "quitting during a recording gives the music back")
+    session = player.session
+    await session.handle(.on); await pause(0.3); await session.handle(.off)
+    check(!player.playing, "the recording has just ended")
+    quit(session); check(player.playing, "quitting while the music is coming back doesn't lose it")
+    session = player.session
+    await session.handle(.on); await pause(0.3); await session.handle(.disconnected)
+    quit(session); check(!player.playing, "music stays paused once the Buds are gone")
+    player.delay = .seconds(30)
+    session = player.session
+    await session.handle(.on)
+    let start = Date()
+    quit(session); check(Date().timeIntervalSince(start) < 4, "a player that doesn't answer can't hold up quitting")
+
+    let delegate = AppDelegate(), buds = FakeBuds()
+    buds.connect(delegate.bluetooth)
+    delegate.bluetooth.setDetectConversations(true); await pause(0.1)
+    delegate.bluetooth.microphoneChanged(active: true); await pause(0.1)
+    check(buds.payloads(.setDetectConversations).last == [0], "voice detect is suspended during a recording")
+    quit(player.session, delegate)
+    check(buds.payloads(.setDetectConversations).last == [1], "and back on when MyBuds quits")
+    buds.unreachable = true
+    print("PASS · paused music comes back when the option is switched off or MyBuds quits")
 }
 
 /// What the app may skip, and what it must not.

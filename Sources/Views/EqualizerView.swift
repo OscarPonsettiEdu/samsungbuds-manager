@@ -63,6 +63,13 @@ struct EqualizerView: View {
                 GlassToggleRow(title: "Adaptive EQ", icon: "waveform.path", isOn: status.settings.adaptiveEQ) {
                     bluetooth.setOption(.adaptiveEQ, $0)
                 }
+                if bluetooth.connectedModel?.supportsCustomEqualizer == true {
+                    GlassToggleRow(title: "Restore my custom EQ", icon: "arrow.counterclockwise",
+                                   subtitle: "Sends your curve again if the Buds lose it. This can also replace a flat curve set on a phone.",
+                                   isOn: bluetooth.restoresCustomEqualizer) {
+                        bluetooth.setRestoresCustomEqualizer($0)
+                    }
+                }
                 if bluetooth.extraFeatures {
                     GlassRow(title: "Adapt sound", icon: "ear") { Text(status.settings.adaptSound ? "On" : "Off").foregroundStyle(.secondary) }
                 }
