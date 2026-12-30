@@ -275,6 +275,7 @@
 "Switching to Mac…" = "Cambiando al Mac…";
 "Take both earbuds out of your ears and the case before playing a sound." = "Quítate ambos auriculares y sácalos del estuche antes de reproducir un sonido.";
 "Test failed" = "Prueba fallida";
+"Thanks to contributors: %@" = "Gracias a los colaboradores: %@";
 "The active app sets EQ for all Mac audio." = "La app activa define el ecualizador de todo el audio del Mac.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "El ítem en segundo plano no está disponible. Abre MyBuds desde Aplicaciones e inténtalo de nuevo.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Los Buds guardan estas preferencias. El efecto en el audio del Mac puede variar.";
