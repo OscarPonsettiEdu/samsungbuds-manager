@@ -230,6 +230,11 @@ final class Screen {
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected != hides, "hide icon is stored")
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected == hides, "and undone")
     await s.act("Pause audio while the Buds mic is on"); check(MicPause.shared.enabled != mic, "microphone pause switches")
+    if !mic {
+        let sound = await Screen(SoundAncView(bluetooth: app) {})
+        check(sound.find("Ambient sound during calls")?.enabled == false, "it holds ambient sound during calls off, and shows it")
+        sound.close()
+    }
     await s.act("Pause audio while the Buds mic is on"); check(MicPause.shared.enabled == mic, "and back")
     await s.act("Extra features"); check(!app.extraFeatures, "extras turn off")
     await s.act("Extra features"); check(app.extraFeatures, "and on")

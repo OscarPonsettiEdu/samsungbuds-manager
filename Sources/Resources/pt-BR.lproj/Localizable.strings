@@ -113,7 +113,6 @@
 "Customize ambient sound" = "Personalizar som ambiente";
 "Decline calls" = "Recusar chamadas";
 "Details" = "Detalhes";
-"Developed by Oscar Ponsetti" = "Desenvolvido por Oscar Ponsetti";
 "Device" = "Dispositivo";
 "Diagnostics" = "Diagnóstico";
 "Disconnect" = "Desconectar";
@@ -306,6 +305,7 @@
 "Sound" = "Som";
 "Sound profile" = "Perfil de som";
 "Start preview" = "Iniciar prévia";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "Fica desativado enquanto “Pausar o áudio com o microfone dos Buds ativo” estiver ativado.";
 "Stereo balance" = "Balanço estéreo";
 "Stop" = "Parar";
 "Swipe to adjust volume" = "Deslizar para ajustar o volume";

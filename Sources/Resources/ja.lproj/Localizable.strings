@@ -113,7 +113,6 @@
 "Customize ambient sound" = "外音をカスタマイズ";
 "Decline calls" = "着信を拒否";
 "Details" = "詳細";
-"Developed by Oscar Ponsetti" = "開発：Oscar Ponsetti";
 "Device" = "デバイス";
 "Diagnostics" = "診断";
 "Disconnect" = "切断";
@@ -306,6 +305,7 @@
 "Sound" = "サウンド";
 "Sound profile" = "サウンドプロファイル";
 "Start preview" = "プレビューを開始";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "「Budsのマイク使用中はオーディオを一時停止」がオンの間はオフのままです。";
 "Stereo balance" = "ステレオバランス";
 "Stop" = "停止";
 "Swipe to adjust volume" = "スワイプで音量調整";

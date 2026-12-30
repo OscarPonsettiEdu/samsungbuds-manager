@@ -151,8 +151,13 @@ struct SoundAncView: View {
         GlassSection(title: "Calls") {
             GlassToggleRow(title: "Sidetone (own voice)",
                            isOn: status.sidetone) { bluetooth.setSidetone($0) }
+            // Ambient sound would start with the microphone, before the noise control
+            // mode could be kept. Say so instead of switching it back off silently.
+            let micPause = MicPause.shared.enabled
             GlassToggleRow(title: "Ambient sound during calls",
+                           subtitle: micPause ? "Stays off while “Pause audio while the Buds mic is on” is enabled." : nil,
                            isOn: status.ambientDuringCalls) { bluetooth.setAmbientDuringCalls($0) }
+                .disabled(micPause)
         }
     }
 

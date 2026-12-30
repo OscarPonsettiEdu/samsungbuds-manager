@@ -29,7 +29,7 @@ final class MicPause {
                 if change == .held { continue }
                 await MicPause.shared.onMicrophone?(change == .on)
             }
-            await session.cancel()
+            await session.finish()
         }
         microphone.start()
     }
@@ -52,10 +52,19 @@ final class MicPause {
 actor MicPauseSession {
     private static let recheckDelay: Duration = .milliseconds(400)
 
+    private let current: @Sendable () async -> MicPausePolicy.Playback?
+    private let send: @Sendable (MicPausePolicy.Command) -> Bool
     private var policy = MicPausePolicy()
     private var task: Task<Void, Never>?
     private var recording = false
     private var listening = false
+
+    /// Tests stand in for the player.
+    init(current: @escaping @Sendable () async -> MicPausePolicy.Playback? = { await MediaPlayback.current() },
+         send: @escaping @Sendable (MicPausePolicy.Command) -> Bool = { MediaPlayback.send($0) }) {
+        self.current = current
+        self.send = send
+    }
 
     func handle(_ change: BudsMicrophone.Change) {
         switch change {
@@ -77,7 +86,7 @@ actor MicPauseSession {
             task = Task { await pausePlayback() }
         case .pauseAgain:
             task?.cancel()
-            MediaPlayback.send(.pause)
+            _ = send(.pause)
             DiagnosticsLog.shared.log("microphone in use: pause sent, playback was still resuming")
             task = Task { await pausePlayback() }
         case .settle:
@@ -86,15 +95,24 @@ actor MicPauseSession {
         }
     }
 
-    func cancel() { task?.cancel() }
+    /// The option was switched off, perhaps in the middle of a recording. Nothing
+    /// will report the end of it any more, so give back what was paused now.
+    func finish() async {
+        recording = false
+        listening = false
+        // Already released: let a resume in progress complete.
+        guard policy.microphone(active: false, at: .now) == .settle else { return }
+        task?.cancel()
+        await resumePlayback()
+    }
 
     /// Check again after pausing: a second app may take over as the current one.
     private func pausePlayback() async {
         for attempt in 0..<3 {
             if attempt > 0 { try? await Task.sleep(for: Self.recheckDelay) }
-            let playback = await MediaPlayback.current()
+            let playback = await current()
             guard !Task.isCancelled, let command = policy.inspected(playback) else { return }
-            let sent = MediaPlayback.send(command)
+            let sent = send(command)
             DiagnosticsLog.shared.log("microphone in use: pause \(sent ? "sent" : "unavailable")")
             if playback == nil { return }
         }
@@ -104,14 +122,14 @@ actor MicPauseSession {
         // The player can take a moment to answer while its audio output changes.
         var playback: MicPausePolicy.Playback?
         for _ in 0..<3 where playback == nil && !Task.isCancelled {
-            playback = await MediaPlayback.current()
+            playback = await current()
         }
         guard !Task.isCancelled else { return }
         guard let command = policy.settled(playback, at: .now) else {
             DiagnosticsLog.shared.log("microphone released: nothing to resume")
             return
         }
-        let sent = MediaPlayback.send(command)
+        let sent = send(command)
         DiagnosticsLog.shared.log("microphone released: resume \(sent ? "sent" : "unavailable")")
     }
 }

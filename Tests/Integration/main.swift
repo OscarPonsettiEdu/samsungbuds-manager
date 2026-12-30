@@ -273,6 +273,36 @@ let flat = [Int](repeating: 0, count: 9)
     print("PASS · hiding the menu bar icon while disconnected")
 }
 
+/// Stands in for Spotify or Music.
+final class FakePlayer: @unchecked Sendable {
+    private let lock = NSLock()
+    private var state = true
+    var playing: Bool { get { lock.withLock { state } } set { lock.withLock { state = newValue } } }
+    var session: MicPauseSession {
+        MicPauseSession(current: { .init(app: "music#1", playing: self.playing) },
+                        send: { self.playing = $0 == .play; return true })
+    }
+}
+
+@MainActor func pausedMusic() async {
+    let player = FakePlayer()
+    var session = player.session
+    await session.handle(.on); await pause(0.2)
+    check(!player.playing, "music pauses for the microphone")
+    await session.finish()
+    check(player.playing, "switching the option off during a recording gives the music back")
+    session = player.session
+    await session.handle(.on); await pause(0.2); await session.handle(.off); await pause(0.2)
+    check(player.playing, "so does the end of the recording")
+    player.playing = false // paused by hand
+    await session.finish()
+    check(!player.playing, "music paused by hand stays paused")
+    session = player.session
+    await session.handle(.on); await pause(0.2); await session.finish()
+    check(!player.playing, "even when a recording was on")
+    print("PASS · paused music comes back when the option is switched off")
+}
+
 /// What the app may skip, and what it must not.
 @MainActor func quietWork() async {
     let (app, buds) = setUp()
@@ -334,7 +364,7 @@ Task { @MainActor in
     let start = Date()
     // test.sh runs the parts side by side, each under its own name and preferences.
     let parts: [String: @MainActor () async -> Void] = [
-        "eq": { await customEqualizer(); await microphone() },
+        "eq": { await customEqualizer(); await microphone(); await pausedMusic() },
         "rest": { await caseAndPlacement(); await findAndFit(); firstLaunch(); await menuBarIcon(); await quietWork() },
         "panel": { await quickPanel(); await rightClickMenu() },
         "mouse": { await clickAreas() },

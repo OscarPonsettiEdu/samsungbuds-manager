@@ -113,7 +113,6 @@
 "Customize ambient sound" = "自定义环境音";
 "Decline calls" = "拒接来电";
 "Details" = "详细信息";
-"Developed by Oscar Ponsetti" = "开发者：Oscar Ponsetti";
 "Device" = "设备";
 "Diagnostics" = "诊断";
 "Disconnect" = "断开连接";
@@ -306,6 +305,7 @@
 "Sound" = "声音";
 "Sound profile" = "声音配置";
 "Start preview" = "开始预览";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "开启“使用 Buds 麦克风时暂停音频”时，此项保持关闭。";
 "Stereo balance" = "立体声平衡";
 "Stop" = "停止";
 "Swipe to adjust volume" = "轻扫调整音量";

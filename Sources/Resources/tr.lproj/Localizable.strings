@@ -113,7 +113,6 @@
 "Customize ambient sound" = "Ortam sesini özelleştir";
 "Decline calls" = "Aramayı reddet";
 "Details" = "Ayrıntılar";
-"Developed by Oscar Ponsetti" = "Geliştiren: Oscar Ponsetti";
 "Device" = "Cihaz";
 "Diagnostics" = "Tanılama";
 "Disconnect" = "Bağlantıyı Kes";
@@ -306,6 +305,7 @@
 "Sound" = "Ses";
 "Sound profile" = "Ses profili";
 "Start preview" = "Önizlemeyi başlat";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "“Buds mikrofonu açıkken sesi duraklat” açıkken kapalı kalır.";
 "Stereo balance" = "Stereo dengesi";
 "Stop" = "Durdur";
 "Swipe to adjust volume" = "Ses düzeyi için kaydır";

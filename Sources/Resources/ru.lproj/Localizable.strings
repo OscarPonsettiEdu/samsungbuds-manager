@@ -113,7 +113,6 @@
 "Customize ambient sound" = "Настроить окружающий звук";
 "Decline calls" = "Отклонение вызова";
 "Details" = "Подробнее";
-"Developed by Oscar Ponsetti" = "Разработчик: Oscar Ponsetti";
 "Device" = "Устройство";
 "Diagnostics" = "Диагностика";
 "Disconnect" = "Отключить";
@@ -306,6 +305,7 @@
 "Sound" = "Звук";
 "Sound profile" = "Профиль звука";
 "Start preview" = "Начать просмотр";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "Остаётся выключенным, пока включён параметр «Ставить звук на паузу, когда включён микрофон Buds».";
 "Stereo balance" = "Стереобаланс";
 "Stop" = "Стоп";
 "Swipe to adjust volume" = "Смахивание — громкость";
