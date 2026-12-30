@@ -100,6 +100,11 @@ precondition(refresh.shouldPoll(at: start + .seconds(99), docked: false))
 precondition(BatteryRefreshSchedule().shouldPoll(at: start, docked: false))
 print("PASS · battery fallback timing, fresh pushes, manual request, and session reset")
 
+var link = LinkWatch()
+precondition(!link.isLost(open: false) && !link.isLost(open: false)) // never seen open
+precondition(!link.isLost(open: true) && link.isLost(open: false))
+print("PASS · a channel that closes silently is noticed, one never reported open is left alone")
+
 var alerts = LowBatteryAlertPolicy()
 func battery(_ part: LowBatteryAlertPolicy.Part, _ percent: Int, _ charging: Bool = false) -> LowBatteryAlertPolicy.Reading {
     .init(part: part, percent: percent, charging: charging)
@@ -359,8 +364,11 @@ MainActor.assumeIsolated {
     defaults.set(now, forKey: "updates.attempt")
     precondition(!updates.due(at: now.addingTimeInterval(86399)))
     precondition(updates.due(at: now.addingTimeInterval(86400)))
+    updates.recordFailure(at: now)
+    precondition(updates.failed && !updates.due(at: now.addingTimeInterval(1799)))
+    precondition(updates.due(at: now.addingTimeInterval(1800)))
     updates.record("1.4.1")
-    precondition(updates.notice == "1.4.1")
+    precondition(updates.notice == "1.4.1" && !updates.failed)
     updates.skip()
     let relaunched = AppUpdates(defaults: defaults, installed: "1.4.0")
     precondition(relaunched.notice == nil && relaunched.available == "1.4.1")
@@ -370,5 +378,5 @@ MainActor.assumeIsolated {
     relaunched.setAutomatic(false)
     precondition(relaunched.notice == nil && !relaunched.due(at: now.addingTimeInterval(172800)))
     precondition(!AppUpdates(defaults: defaults, installed: "1.4.0").automatic)
-    print("PASS · daily update schedule, per-version dismissal, opt-out and upgrade across launches")
+    print("PASS · daily update schedule, sooner retry after a failure, per-version dismissal, opt-out and upgrade across launches")
 }

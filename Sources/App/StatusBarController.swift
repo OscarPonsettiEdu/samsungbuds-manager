@@ -19,7 +19,7 @@ final class StatusBarController {
         var toastAt: Date?
     }
 
-    private var statusItem: NSStatusItem?
+    private(set) var statusItem: NSStatusItem?
     private var panel: NSPanel?
     private var toast: NSPanel?
     private var toastDismiss: DispatchWorkItem?
@@ -498,8 +498,14 @@ final class StatusBarController {
         refreshStatusItem()
     }
 
+    private var isRefreshingStatusItem = false
+
     private func refreshStatusItem() {
-        guard let item = statusItem, let button = item.button else { return }
+        // Changing `isVisible` saves a default, which posts the notification that
+        // calls this again before the item has changed. Without this it never ends.
+        guard !isRefreshingStatusItem, let item = statusItem, let button = item.button else { return }
+        isRefreshingStatusItem = true
+        defer { isRefreshingStatusItem = false }
 
         // Never hide while the panel is up (the user would lose its anchor) or
         // during the first seconds after launch (the launch panel anchors

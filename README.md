@@ -167,7 +167,7 @@ Have Buds3, Buds3 Pro or Buds4? [Volunteer to test or contribute code](CONTRIBUT
 
 ## Development and privacy
 
-- MyBuds checks GitHub’s public latest release endpoint once a day by default and when you click **Check for updates**. GitHub receives ordinary network information such as your IP address. The request contains no Bluetooth names, device settings, logs or account credentials. The last check time, release version and skipped version stay on your Mac.
+- MyBuds checks GitHub’s public latest release endpoint once a day by default, about 30 minutes after a failed check, and when you click **Check for updates**. GitHub receives ordinary network information such as your IP address. The request contains no Bluetooth names, device settings, logs or account credentials. The last check time, release version and skipped version stay on your Mac.
 
 - From 1.3.1, **Copy diagnostics** includes the model, firmware when recognized, app and macOS versions, and recent connection events. Bluetooth names, service names, installation paths, serial numbers and raw device bytes are excluded. The app keeps up to 400 events in memory and copies a report only on request. Review reports before sharing. Older builds can include private information.
 - The 1.4.1 app and helper use Hardened Runtime. Ad-hoc signing does not establish publisher identity. Check the release checksum against the DMG. In Terminal, run `shasum -a 256 ~/Downloads/MyBuds-1.4.1-macOS-arm64.dmg` and compare the result with the release’s SHA-256 file.
@@ -184,6 +184,12 @@ The static site in `site/` is served by Vercel. The preview and EQ demo run loca
 For each release, update the versioned links, digest and byte count in `site/index.html`, then run `node Tests/site.mjs path/to/MyBuds-1.4.1-macOS-arm64.dmg` on the downloaded release with Node 20 or later. Use the actual release filename.
 
 ## Credits and license
+
+MyBuds is created and maintained by [Ryan Fernandes](https://github.com/ryanfer123).
+
+**Thank you to our contributors:**
+
+- [Oscar Ponsetti](https://github.com/OscarPonsettiEdu), for finding and fixing a crash when the menu bar icon hides
 
 MyBuds is a modified version of [Budsy by Vedat Kılıç](https://github.com/vedatkilic/budsy/tree/c2b4ebb50638daa320a05261831a57be6744d37e). Its native menu bar architecture, Bluetooth transport, settings views and localization resources provided the starting point. The original copyright notice and [MIT license](LICENSE) are retained.
 

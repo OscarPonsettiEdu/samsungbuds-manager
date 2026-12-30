@@ -93,14 +93,12 @@ struct SoundAncView: View {
                         }
                     }
                     GlassToggleRow(title: "Boost voices", isOn: status.settings.boost) {
-                        status.settings.boost = $0
-                        bluetooth.updateAmbient()
+                        bluetooth.updateAmbient(boost: $0)
                     }.disabled(!status.isLeftWearing && !status.isRightWearing)
                     if status.settings.boost {
                         GlassRow(title: "Background noise reduction") {
                             Slider(value: Binding(get: { Double(status.settings.reduction) }, set: {
-                                status.settings.reduction = Int($0)
-                                bluetooth.updateAmbient()
+                                bluetooth.updateAmbient(reduction: Int($0))
                             }), in: 0...14, step: 1).frame(width: 165)
                         }
                     }
