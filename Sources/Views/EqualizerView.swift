@@ -89,7 +89,7 @@ struct EqualizerView: View {
                 HStack {
                     Text(runningApps[id] ?? id).lineLimit(1).truncationMode(.middle)
                     Spacer()
-                    Menu(EqualizerPreset(rawValue: bluetooth.appPresets[id] ?? 0)?.displayName ?? "Choose") {
+                    Menu(EqualizerPreset(rawValue: bluetooth.appPresets[id] ?? 0)?.displayName ?? String(localized: "Choose")) {
                         presetChoices(for: id)
                     }.fixedSize()
                     Button { bluetooth.assignPreset(nil, to: id) } label: {

@@ -73,6 +73,7 @@
 "Cancel" = "Annulla";
 "Can’t reach the Buds" = "Impossibile raggiungere le Buds";
 "Case" = "Custodia";
+"Case battery" = "Batteria della custodia";
 "Case level reported by a docked earbud." = "Livello della custodia comunicato da un auricolare inserito.";
 "Case software" = "Software custodia";
 "Center" = "Centra";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Controlla le impostazioni Bluetooth del Mac.";
 "Checking Bluetooth" = "Controllo del Bluetooth";
 "Checking…" = "Controllo…";
+"Choose" = "Scegli";
 "Choose Allow in the macOS Bluetooth dialog." = "Scegli Consenti nella finestra Bluetooth di macOS.";
 "Choose Allow in the macOS dialog." = "Scegli Consenti nella finestra di macOS.";
 "Choose another preset or edit Custom." = "Scegli un altro preset o modifica Personalizzato.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Effetto sulla latenza non verificato";
 "Launch at login" = "Avvia all’accesso";
 "Left" = "Sinistro";
+"Left battery" = "Batteria auricolare sinistro";
 "Left charge cycles" = "Cicli di carica sinistro";
 "Left cycle" = "Ciclo sinistro";
 "Left earbud" = "Auricolare sinistro";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Poi riprende e mantiene la modalità di ascolto scelta.";
 "Retry Mac setup" = "Riprova configurazione Mac";
 "Right" = "Destro";
+"Right battery" = "Batteria auricolare destro";
 "Right charge cycles" = "Cicli di carica destro";
 "Right cycle" = "Ciclo destro";
 "Right earbud" = "Auricolare destro";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Passaggio al Mac…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Togli entrambi gli auricolari dalle orecchie. Almeno uno deve essere fuori dalla custodia.";
 "Test failed" = "Test non riuscito";
+"Thanks to contributors: %@" = "Grazie ai collaboratori: %@";
 "The active app sets EQ for all Mac audio." = "L’app in primo piano imposta l’EQ per tutto l’audio del Mac.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "L’elemento in background non è disponibile. Apri MyBuds da Applicazioni e riprova.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Le Buds salvano queste preferenze. L’effetto sull’audio del Mac può variare.";

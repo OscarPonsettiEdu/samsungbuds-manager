@@ -73,6 +73,7 @@
 "Cancel" = "Annuler";
 "Can’t reach the Buds" = "Impossible de joindre les Buds";
 "Case" = "Boîtier";
+"Case battery" = "Batterie du boîtier";
 "Case level reported by a docked earbud." = "Niveau du boîtier indiqué par un écouteur rangé.";
 "Case software" = "Logiciel du boîtier";
 "Center" = "Centrer";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Vérifiez les réglages Bluetooth du Mac.";
 "Checking Bluetooth" = "Vérification du Bluetooth";
 "Checking…" = "Vérification…";
+"Choose" = "Choisir";
 "Choose Allow in the macOS Bluetooth dialog." = "Choisissez Autoriser dans la fenêtre Bluetooth de macOS.";
 "Choose Allow in the macOS dialog." = "Choisissez Autoriser dans la fenêtre de macOS.";
 "Choose another preset or edit Custom." = "Choisissez un autre préréglage ou modifiez Personnalisé.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Effet sur la latence non vérifié";
 "Launch at login" = "Lancer à l’ouverture de session";
 "Left" = "Gauche";
+"Left battery" = "Batterie gauche";
 "Left charge cycles" = "Cycles de charge gauche";
 "Left cycle" = "Cycle gauche";
 "Left earbud" = "Écouteur gauche";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Reprend ensuite et conserve votre mode d’écoute.";
 "Retry Mac setup" = "Réessayer la configuration du Mac";
 "Right" = "Droite";
+"Right battery" = "Batterie droite";
 "Right charge cycles" = "Cycles de charge droit";
 "Right cycle" = "Cycle droit";
 "Right earbud" = "Écouteur droit";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Passage au Mac…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Retirez les deux écouteurs de vos oreilles. Au moins un doit être hors du boîtier.";
 "Test failed" = "Échec du test";
+"Thanks to contributors: %@" = "Merci aux contributeurs : %@";
 "The active app sets EQ for all Mac audio." = "L’app active règle l’égaliseur pour tout le son du Mac.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "L’élément en arrière-plan est indisponible. Ouvrez MyBuds depuis Applications et réessayez.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Les Buds enregistrent ces préférences. L’effet sur le son du Mac peut varier.";

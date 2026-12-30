@@ -73,6 +73,7 @@
 "Cancel" = "Отмена";
 "Can’t reach the Buds" = "Нет связи с Buds";
 "Case" = "Футляр";
+"Case battery" = "Заряд футляра";
 "Case level reported by a docked earbud." = "Заряд футляра сообщил наушник, лежащий внутри.";
 "Case software" = "ПО футляра";
 "Center" = "По центру";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Проверьте настройки Bluetooth на Mac.";
 "Checking Bluetooth" = "Проверка Bluetooth";
 "Checking…" = "Проверка…";
+"Choose" = "Выбрать";
 "Choose Allow in the macOS Bluetooth dialog." = "Нажмите «Разрешить» в окне Bluetooth macOS.";
 "Choose Allow in the macOS dialog." = "Нажмите «Разрешить» в окне macOS.";
 "Choose another preset or edit Custom." = "Выберите другой пресет или измените свой.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Влияние на задержку не проверено";
 "Launch at login" = "Запускать при входе";
 "Left" = "Левый";
+"Left battery" = "Заряд левого наушника";
 "Left charge cycles" = "Циклы зарядки, левый";
 "Left cycle" = "Левый цикл";
 "Left earbud" = "Левый наушник";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Затем воспроизведение продолжится. Режим звука сохраняется.";
 "Retry Mac setup" = "Повторить настройку Mac";
 "Right" = "Правый";
+"Right battery" = "Заряд правого наушника";
 "Right charge cycles" = "Циклы зарядки, правый";
 "Right cycle" = "Правый цикл";
 "Right earbud" = "Правый наушник";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Переключение на Mac…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Снимите оба наушника. Хотя бы один должен быть вне футляра.";
 "Test failed" = "Тест не пройден";
+"Thanks to contributors: %@" = "Спасибо участникам: %@";
 "The active app sets EQ for all Mac audio." = "Активное приложение задаёт эквалайзер для всего звука Mac.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "Фоновый объект недоступен. Откройте MyBuds из папки «Программы» и повторите.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds сохраняют эти параметры. Эффект для звука Mac может отличаться.";

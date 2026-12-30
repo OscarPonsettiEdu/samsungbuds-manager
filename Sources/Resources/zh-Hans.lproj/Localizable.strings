@@ -73,6 +73,7 @@
 "Cancel" = "取消";
 "Can’t reach the Buds" = "无法连接 Buds";
 "Case" = "充电盒";
+"Case battery" = "充电盒电量";
 "Case level reported by a docked earbud." = "充电盒电量由盒中的耳机报告。";
 "Case software" = "充电盒软件";
 "Center" = "居中";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "请检查 Mac 的蓝牙设置。";
 "Checking Bluetooth" = "正在检查蓝牙";
 "Checking…" = "正在检查…";
+"Choose" = "选择";
 "Choose Allow in the macOS Bluetooth dialog." = "在 macOS 蓝牙对话框中选择“允许”。";
 "Choose Allow in the macOS dialog." = "在 macOS 对话框中选择“允许”。";
 "Choose another preset or edit Custom." = "选择其他预设或编辑“自定义”。";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "延迟效果未经验证";
 "Launch at login" = "登录时启动";
 "Left" = "左";
+"Left battery" = "左耳电量";
 "Left charge cycles" = "左耳充电次数";
 "Left cycle" = "左侧循环";
 "Left earbud" = "左耳机";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "结束后恢复播放，并保持所选的聆听模式。";
 "Retry Mac setup" = "重试 Mac 设置";
 "Right" = "右";
+"Right battery" = "右耳电量";
 "Right charge cycles" = "右耳充电次数";
 "Right cycle" = "右侧循环";
 "Right earbud" = "右耳机";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "正在切换到 Mac…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "请取下两只耳机。至少一只须在充电盒外。";
 "Test failed" = "测试失败";
+"Thanks to contributors: %@" = "感谢贡献者：%@";
 "The active app sets EQ for all Mac audio." = "当前 App 决定所有 Mac 音频的均衡器。";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "后台项目不可用。请从“应用程序”打开 MyBuds 后重试。";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds 会存储这些偏好设置，对 Mac 音频的效果可能有所不同。";

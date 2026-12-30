@@ -373,7 +373,7 @@ final class FakePlayer: @unchecked Sendable {
     let opening = Opening()
     let panel = await Screen(OpeningView(app: app, opening: opening))
     func age() -> Bool { panel.controls.contains { $0.spoken.contains(String(localized: "\(1) min ago")) } }
-    check(panel.find("Case")?.spoken.contains("60%") == true && !age(), "less than a minute old")
+    check(panel.find("Case battery")?.spoken.contains("60%") == true && !age(), "less than a minute old")
     await pause(3.2)
     opening.at = .now; await pause(0.3)
     check(age(), "a minute old by the time the panel opens: \(panel.controls.map { $0.label + " " + $0.spoken })")

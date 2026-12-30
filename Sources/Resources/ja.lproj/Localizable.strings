@@ -73,6 +73,7 @@
 "Cancel" = "キャンセル";
 "Can’t reach the Buds" = "Budsに接続できません";
 "Case" = "ケース";
+"Case battery" = "ケースのバッテリー";
 "Case level reported by a docked earbud." = "ケース内のイヤホンが報告した残量です。";
 "Case software" = "ケースのソフトウェア";
 "Center" = "中央";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "MacのBluetooth設定を確認してください。";
 "Checking Bluetooth" = "Bluetoothを確認中";
 "Checking…" = "確認中…";
+"Choose" = "選択";
 "Choose Allow in the macOS Bluetooth dialog." = "macOSのBluetoothの画面で「許可」を選んでください。";
 "Choose Allow in the macOS dialog." = "macOSの画面で「許可」を選んでください。";
 "Choose another preset or edit Custom." = "別のプリセットを選ぶか、カスタムを編集してください。";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "遅延への効果は未検証";
 "Launch at login" = "ログイン時に起動";
 "Left" = "左";
+"Left battery" = "左のバッテリー";
 "Left charge cycles" = "左の充電回数";
 "Left cycle" = "左の切り替え";
 "Left earbud" = "左イヤホン";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "終了後に再開し、選択中のリスニングモードを維持します。";
 "Retry Mac setup" = "Macの設定を再試行";
 "Right" = "右";
+"Right battery" = "右のバッテリー";
 "Right charge cycles" = "右の充電回数";
 "Right cycle" = "右の切り替え";
 "Right earbud" = "右イヤホン";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Macに切り替え中…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "両方のイヤホンを耳から外してください。少なくとも片方はケースの外に出してください。";
 "Test failed" = "テスト失敗";
+"Thanks to contributors: %@" = "貢献者の皆さんに感謝：%@";
 "The active app sets EQ for all Mac audio." = "使用中のアプリがMac全体のEQを決めます。";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "バックグラウンド項目を利用できません。アプリケーションからMyBudsを開いて、もう一度お試しください。";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "設定はBudsに保存されます。Macの音声への効果は異なる場合があります。";

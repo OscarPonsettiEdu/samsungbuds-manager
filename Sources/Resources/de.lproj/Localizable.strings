@@ -73,6 +73,7 @@
 "Cancel" = "Abbrechen";
 "Can’t reach the Buds" = "Buds nicht erreichbar";
 "Case" = "Etui";
+"Case battery" = "Akku des Etuis";
 "Case level reported by a docked earbud." = "Ladestand des Etuis, gemeldet von einem eingesetzten Ohrhörer.";
 "Case software" = "Etui-Software";
 "Center" = "Mitte";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Prüfe die Bluetooth-Einstellungen deines Mac.";
 "Checking Bluetooth" = "Bluetooth wird geprüft";
 "Checking…" = "Wird geprüft …";
+"Choose" = "Auswählen";
 "Choose Allow in the macOS Bluetooth dialog." = "Wähle im Bluetooth-Dialog von macOS „Erlauben“.";
 "Choose Allow in the macOS dialog." = "Wähle im macOS-Dialog „Erlauben“.";
 "Choose another preset or edit Custom." = "Wähle ein anderes Preset oder bearbeite „Benutzerdefiniert“.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Auswirkung auf Latenz nicht geprüft";
 "Launch at login" = "Beim Anmelden starten";
 "Left" = "Links";
+"Left battery" = "Akku links";
 "Left charge cycles" = "Ladezyklen links";
 "Left cycle" = "Linker Zyklus";
 "Left earbud" = "Linker Ohrhörer";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Danach geht es weiter. Dein Hörmodus bleibt erhalten.";
 "Retry Mac setup" = "Mac-Einrichtung wiederholen";
 "Right" = "Rechts";
+"Right battery" = "Akku rechts";
 "Right charge cycles" = "Ladezyklen rechts";
 "Right cycle" = "Rechter Zyklus";
 "Right earbud" = "Rechter Ohrhörer";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Wechsel zum Mac …";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Nimm beide Ohrhörer aus den Ohren. Mindestens einer muss außerhalb des Etuis sein.";
 "Test failed" = "Test fehlgeschlagen";
+"Thanks to contributors: %@" = "Dank an die Mitwirkenden: %@";
 "The active app sets EQ for all Mac audio." = "Die aktive App bestimmt den EQ für den gesamten Mac-Ton.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "Das Hintergrundobjekt ist nicht verfügbar. Öffne MyBuds aus „Programme“ und versuche es erneut.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Die Buds sichern diese Einstellungen. Die Wirkung auf den Mac-Ton kann variieren.";

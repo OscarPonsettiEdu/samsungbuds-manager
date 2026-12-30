@@ -65,7 +65,7 @@ final class LowBatteryAlerts: NSObject, UNUserNotificationCenterDelegate {
             case .right: String(localized: "Right earbud")
             case .chargingCase: String(localized: "Charging case")
             }
-            return "\(part): \(reading.percent)%"
+            return "\(part): \(reading.percent.formatted(.percent.scale(1)))"
         }.joined(separator: "\n"))
     }
 

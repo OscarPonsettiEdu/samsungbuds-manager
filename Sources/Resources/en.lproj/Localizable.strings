@@ -73,6 +73,7 @@
 "Cancel" = "Cancel";
 "Can’t reach the Buds" = "Can’t reach the Buds";
 "Case" = "Case";
+"Case battery" = "Case battery";
 "Case level reported by a docked earbud." = "Case level reported by a docked earbud.";
 "Case software" = "Case software";
 "Center" = "Center";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Check your Mac’s Bluetooth settings.";
 "Checking Bluetooth" = "Checking Bluetooth";
 "Checking…" = "Checking…";
+"Choose" = "Choose";
 "Choose Allow in the macOS Bluetooth dialog." = "Choose Allow in the macOS Bluetooth dialog.";
 "Choose Allow in the macOS dialog." = "Choose Allow in the macOS dialog.";
 "Choose another preset or edit Custom." = "Choose another preset or edit Custom.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Latency change unverified";
 "Launch at login" = "Launch at login";
 "Left" = "Left";
+"Left battery" = "Left battery";
 "Left charge cycles" = "Left charge cycles";
 "Left cycle" = "Left cycle";
 "Left earbud" = "Left earbud";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Resumes afterwards and keeps your noise control mode.";
 "Retry Mac setup" = "Retry Mac setup";
 "Right" = "Right";
+"Right battery" = "Right battery";
 "Right charge cycles" = "Right charge cycles";
 "Right cycle" = "Right cycle";
 "Right earbud" = "Right earbud";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Switching to Mac…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Take both earbuds out of your ears. At least one must be outside the case.";
 "Test failed" = "Test failed";
+"Thanks to contributors: %@" = "Thanks to contributors: %@";
 "The active app sets EQ for all Mac audio." = "The active app sets EQ for all Mac audio.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "The background item is unavailable. Open MyBuds from Applications and try again.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "The Buds save these preferences. Their effect on Mac audio may vary.";

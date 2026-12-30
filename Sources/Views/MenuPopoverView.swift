@@ -170,10 +170,10 @@ struct MenuPopoverView: View {
 
     private var power: some View {
         HStack(alignment: .top, spacing: 10) {
-            batteryCell("Left", "airpod.left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
+            batteryCell("Left", "Left battery", "airpod.left", status.displayedLevel(left: true).percent, charging: status.isLeftCharging,
                         state: placement(status.placement(left: true)), historical: !status.displayedLevel(left: true).live)
             Divider()
-            batteryCell("Right", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
+            batteryCell("Right", "Right battery", "airpod.right", status.displayedLevel(left: false).percent, charging: status.isRightCharging,
                         state: placement(status.placement(left: false)), historical: !status.displayedLevel(left: false).live)
             Divider()
             // "5 min ago" has to move on by itself, but only while someone can see it.
@@ -184,7 +184,7 @@ struct MenuPopoverView: View {
     }
 
     private var caseCell: some View {
-        batteryCell("Case", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
+        batteryCell("Case", "Case battery", "airpods.chargingcase.fill", status.displayedCaseLevel, charging: status.caseCharging,
                     state: status.caseLabel, historical: !status.caseLive)
             .help(status.caseHint)
     }
@@ -216,12 +216,12 @@ struct MenuPopoverView: View {
 
     private func placement(_ value: BudsStatus.Placement) -> EarbudPlace { EarbudPlace(placement: value) }
 
-    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
+    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
                              state: EarbudPlace, historical: Bool = false) -> some View {
-        batteryCell(label, symbol, value, charging: charging, state: state.text, place: state, historical: historical)
+        batteryCell(label, spokenLabel, symbol, value, charging: charging, state: state.text, place: state, historical: historical)
     }
 
-    private func batteryCell(_ label: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
+    private func batteryCell(_ label: LocalizedStringKey, _ spokenLabel: LocalizedStringKey, _ symbol: String, _ value: Int, charging: Bool,
                              state: String, place: EarbudPlace? = nil, historical: Bool = false) -> some View {
         let hasLevel = (1...100).contains(value)
         let low = hasLevel && value <= 15 && !charging && !historical
@@ -266,7 +266,7 @@ struct MenuPopoverView: View {
                 .foregroundStyle(charging && place == nil ? color : Color.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(label))
+            .accessibilityLabel(Text(spokenLabel))
             .accessibilityValue(Text(verbatim: spoken))
     }
 

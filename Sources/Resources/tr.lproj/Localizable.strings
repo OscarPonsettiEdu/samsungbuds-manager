@@ -73,6 +73,7 @@
 "Cancel" = "Vazgeç";
 "Can’t reach the Buds" = "Buds’a ulaşılamıyor";
 "Case" = "Kutu";
+"Case battery" = "Kutu pili";
 "Case level reported by a docked earbud." = "Kutu düzeyi, takılı kulaklıktan bildirildi.";
 "Case software" = "Kutu yazılımı";
 "Center" = "Ortala";
@@ -85,6 +86,7 @@
 "Check your Mac’s Bluetooth settings." = "Mac’inin Bluetooth ayarlarını denetle.";
 "Checking Bluetooth" = "Bluetooth denetleniyor";
 "Checking…" = "Denetleniyor…";
+"Choose" = "Seç";
 "Choose Allow in the macOS Bluetooth dialog." = "macOS Bluetooth penceresinde İzin Ver’i seç.";
 "Choose Allow in the macOS dialog." = "macOS penceresinde İzin Ver’i seç.";
 "Choose another preset or edit Custom." = "Başka bir ön ayar seç veya Özel’i düzenle.";
@@ -173,6 +175,7 @@
 "Latency change unverified" = "Gecikmeye etkisi doğrulanmadı";
 "Launch at login" = "Girişte başlat";
 "Left" = "Sol";
+"Left battery" = "Sol pil";
 "Left charge cycles" = "Sol şarj döngüsü";
 "Left cycle" = "Sol döngü";
 "Left earbud" = "Sol kulaklık";
@@ -278,6 +281,7 @@
 "Resumes afterwards and keeps your noise control mode." = "Sonra devam eder ve dinleme modunuzu korur.";
 "Retry Mac setup" = "Mac kurulumunu yeniden dene";
 "Right" = "Sağ";
+"Right battery" = "Sağ pil";
 "Right charge cycles" = "Sağ şarj döngüsü";
 "Right cycle" = "Sağ döngü";
 "Right earbud" = "Sağ kulaklık";
@@ -316,6 +320,7 @@
 "Switching to Mac…" = "Mac’e geçiliyor…";
 "Take both earbuds out of your ears. At least one must be outside the case." = "Her iki kulaklığı da kulağından çıkar. En az biri kutunun dışında olmalı.";
 "Test failed" = "Test başarısız";
+"Thanks to contributors: %@" = "Katkıda bulunanlara teşekkürler: %@";
 "The active app sets EQ for all Mac audio." = "Etkin uygulama, tüm Mac sesinin EQ’sunu belirler.";
 "The background item is unavailable. Open MyBuds from Applications and try again." = "Arka plan öğesi kullanılamıyor. MyBuds’ı Uygulamalar’dan açıp yeniden dene.";
 "The Buds save these preferences. Their effect on Mac audio may vary." = "Buds bu tercihleri kaydeder. Mac sesine etkisi değişebilir.";
