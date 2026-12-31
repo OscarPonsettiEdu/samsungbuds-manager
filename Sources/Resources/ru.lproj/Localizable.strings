@@ -307,7 +307,7 @@
 "Switch on Mac playback" = "Переключаться при звуке с Mac";
 "Switch to ambient sound when you speak" = "Включает окружающий звук, когда вы говорите";
 "Switching to Mac…" = "Переключение на Mac…";
-"Take both earbuds out of your ears and the case before playing a sound." = "Прежде чем включить звук, выньте оба наушника из ушей и из футляра.";
+"Take both earbuds out of your ears. At least one must be outside the case." = "Снимите оба наушника. Хотя бы один должен быть вне футляра.";
 "Test failed" = "Тест не пройден";
 "Thanks to contributors: %@" = "Спасибо участникам: %@";
 "The active app sets EQ for all Mac audio." = "Активное приложение задаёт эквалайзер для всего звука Mac.";

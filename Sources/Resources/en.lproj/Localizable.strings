@@ -307,7 +307,7 @@
 "Switch on Mac playback" = "Switch on Mac playback";
 "Switch to ambient sound when you speak" = "Switch to ambient sound when you speak";
 "Switching to Mac…" = "Switching to Mac…";
-"Take both earbuds out of your ears and the case before playing a sound." = "Take both earbuds out of your ears and the case before playing a sound.";
+"Take both earbuds out of your ears. At least one must be outside the case." = "Take both earbuds out of your ears. At least one must be outside the case.";
 "Test failed" = "Test failed";
 "Thanks to contributors: %@" = "Thanks to contributors: %@";
 "The active app sets EQ for all Mac audio." = "The active app sets EQ for all Mac audio.";

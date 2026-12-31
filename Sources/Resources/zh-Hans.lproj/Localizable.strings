@@ -307,7 +307,7 @@
 "Switch on Mac playback" = "Mac 播放时切换";
 "Switch to ambient sound when you speak" = "说话时切换到环境音";
 "Switching to Mac…" = "正在切换到 Mac…";
-"Take both earbuds out of your ears and the case before playing a sound." = "播放声音前，请将两只耳机从耳中和充电盒中取出。";
+"Take both earbuds out of your ears. At least one must be outside the case." = "请取下两只耳机。至少一只须在充电盒外。";
 "Test failed" = "测试失败";
 "Thanks to contributors: %@" = "感谢贡献者：%@";
 "The active app sets EQ for all Mac audio." = "当前 App 决定所有 Mac 音频的均衡器。";

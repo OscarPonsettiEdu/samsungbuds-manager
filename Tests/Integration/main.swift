@@ -243,6 +243,28 @@ let flat = [Int](repeating: 0, count: 9)
     print("PASS · case, single earbuds and black or white from live packets")
 }
 
+@MainActor func finder() async {
+    let (app, buds) = setUp()
+    app.findMyBuds(start: true)
+    check(!app.isRinging && buds.count(.findMyEarbudsStart) == 0, "never rings in the ears")
+    buds.move(0x33); app.findMyBuds(start: true)
+    check(!app.isRinging && buds.count(.findMyEarbudsStart) == 0, "nor with both in the case")
+    for (placement, left, right) in [(0x32, true, false), (0x23, false, true), (0x22, false, false)] as [(UInt8, Bool, Bool)] {
+        buds.move(placement); app.findMyBuds(start: true)
+        check(app.isRinging && app.muted == (left, right), "only the earbuds outside the case ring (\(placement))")
+        if left || right { check(buds.payloads(.muteEarbud).last == [left ? 1 : 0, right ? 1 : 0], "and the earbuds are told") }
+        app.findMyBuds(start: false)
+        check(!app.isRinging && buds.payloads(.findMyEarbudsStop).count == buds.count(.findMyEarbudsStart), "stops once")
+    }
+    app.findMyBuds(start: true); await pause(1.1)
+    buds.reply(.muteEarbudUpdated, [1, 0]); check(app.muted == (true, false), "a mute the earbuds report is shown")
+    buds.reply(.findMyEarbudsStop, []); check(!app.isRinging, "a tone the earbuds end is over here too")
+    app.findMyBuds(start: true)
+    let stops = buds.count(.findMyEarbudsStop)
+    app.endSession(); check(buds.count(.findMyEarbudsStop) == stops + 1 && !app.isRinging, "leaving stops the tone")
+    print("PASS · find: only the missing earbud rings, never in the ears")
+}
+
 @MainActor func caseAge() async {
     let (app, _) = setUp()
     // The age of the case reading is right each time the panel opens.
@@ -363,7 +385,7 @@ Task { @MainActor in
         "panel": { await packets(); await quickPanel() },
         "eq": { await customEqualizer() },
         "mic": { await microphone(); await pausedMusic() },
-        "case": { await caseAndPlacement(); await caseAge() },
+        "case": { await caseAndPlacement(); await caseAge(); await finder() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }
     ]

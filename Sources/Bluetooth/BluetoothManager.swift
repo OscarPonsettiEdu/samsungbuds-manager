@@ -836,6 +836,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     func endSession() {
         caseFollowUp?.cancel()
         eqCheck?.cancel()
+        // Tell the earbuds while the channel may still be open, then forget it.
+        findMyBuds(start: false)
         multipoint.stop()
         batteryRefreshTask?.cancel()
         batteryRefreshTask = nil
@@ -1238,19 +1240,30 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.noiseCycleRight = right
     }
 
+    private(set) var isRinging = false
+    private(set) var muted = (left: false, right: false)
+    @ObservationIgnored private var ringStarted = Date.distantPast
+
     func findMyBuds(start: Bool) {
-        guard !start || canRing else { return }
-        sendMessage(SppMessage(messageId: start ? .findMyEarbudsStart : .findMyEarbudsStop))
+        guard start != isRinging, !start || canRing else { return }
+        let sent = sendMessage(SppMessage(messageId: start ? .findMyEarbudsStart : .findMyEarbudsStop))
+        isRinging = start && sent
+        guard isRinging else { return }
+        ringStarted = Date()
+        muted = (false, false)
+        // Only the misplaced earbud needs to ring, not the one in the case.
+        if status.docked {
+            setMuteEarbud(left: status.placementLeft.isInCase, right: status.placementRight.isInCase)
+        }
     }
 
-    var canRing: Bool {
-        isConnected && status.placementLeft == .notWearing && status.placementRight == .notWearing
-    }
+    var canRing: Bool { isConnected && status.canRing }
 
     /// Silences one earbud while the find tone plays (id 162, [left, right]).
     func setMuteEarbud(left: Bool, right: Bool) {
         sendMessage(SppMessage(
             messageId: .muteEarbud, payload: Data([left ? 1 : 0, right ? 1 : 0])))
+        muted = (left, right)
     }
 
     /// Manual fallback: one request now, without restarting the refresh loop.
@@ -1519,6 +1532,12 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             guard let value = message.payload.first else { return }
             status.overheating = value != 0
             DiagnosticsLog.shared.log("overheat \(value != 0 ? "reported" : "cleared")")
+        case .findMyEarbudsStop:
+            // The earbuds end the tone themselves when one is put in. Ignore
+            // the late reply to an earlier stop just after a restart.
+            if Date().timeIntervalSince(ringStarted) > 1 { isRinging = false }
+        case .muteEarbudUpdated where message.payload.count >= 2:
+            muted = (message.payload[0] != 0, message.payload[1] != 0)
         case .debugGetAllData:
             parseGetAllData(message.payload)
             status.health.readSensors(message.payload)

@@ -325,7 +325,12 @@ do {
     wear.updatePower(left: 69, right: 0, placement: 0x10, caseLevel: 0, flags: 0)
     precondition(wear.displayedLevel(left: false) == (65, false) && wear.displayedLevel(left: true) == (69, true))
     precondition(BudsStatus().displayedLevel(left: true) == (0, true))
-    print("PASS · wear mismatch, and last level of a disconnected earbud")
+    for (placement, allowed) in [(0x22, true), (0x23, true), (0x32, true), (0x02, true), (0x24, true),
+                                 (0x11, false), (0x12, false), (0x21, false), (0x33, false), (0x34, false), (0x00, false)] as [(UInt8, Bool)] {
+        wear.updatePower(left: 70, right: 65, placement: placement, caseLevel: 0, flags: 0)
+        precondition(wear.canRing == allowed)
+    }
+    print("PASS · wear mismatch, last level of a disconnected earbud and safe ringing")
 }
 
 do {
