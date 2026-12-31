@@ -431,6 +431,10 @@ final class FakePlayer: @unchecked Sendable {
     welcome.advance(from: app); check(!welcome.isShowing, "then it ends")
     check(!Welcome(defaults: defaults).isShowing, "and never comes back")
     check(!Welcome(defaults: .standard).isShowing, "people who already use MyBuds don't see it")
+    for (access, title) in [(.ask, "Allow Bluetooth"), (.denied, "Open Privacy Settings"), (.poweredOff, "Bluetooth Settings"),
+                            (.unavailable, "Bluetooth Settings"), (.ready, "Connect")] as [(BluetoothManager.Access, LocalizedStringKey)] {
+        check(WelcomeView.connectTitle(access) == title, "the button says what it opens (\(access))")
+    }
     // The standard Buds4 have no fit test, with or without their experimental controls.
     for controls in [false, true] {
         let plain = BluetoothManager(), buds4 = FakeBuds()

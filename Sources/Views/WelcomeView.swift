@@ -71,13 +71,23 @@ struct WelcomeView: View {
             if busy {
                 ProgressView().controlSize(.small).frame(height: 40)
             } else {
-                GlassActionButton(title: ready ? "Continue" : bluetooth.access == .ask ? "Allow Bluetooth" : "Connect") {
+                GlassActionButton(title: ready ? "Continue" : Self.connectTitle(bluetooth.access)) {
                     if ready { welcome.advance(from: bluetooth) } else { connect() }
                 }
             }
             if !(ready && isLast) { skipButton }
         }
         .padding(24).frame(width: 374)
+    }
+
+    /// Says so when the button opens System Settings, like the connection screen.
+    static func connectTitle(_ access: BluetoothManager.Access) -> LocalizedStringKey {
+        switch access {
+        case .ask: "Allow Bluetooth"
+        case .denied: "Open Privacy Settings"
+        case .poweredOff, .unavailable: "Bluetooth Settings"
+        case .checking, .awaiting, .ready: "Connect"
+        }
     }
 
     private var skipButton: some View {
