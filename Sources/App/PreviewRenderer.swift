@@ -58,6 +58,8 @@ enum PreviewRenderer {
                 }
                 render(BatteryHealthView(bluetooth: bluetooth, onBack: {}, showsDetails: true).modifier(PanelChrome()),
                        name: "health-details-\(suffix)", appearance: appearance, into: directory)
+                render(DashboardView(bluetooth: bluetooth, page: .general).modifier(PanelChrome()),
+                       name: "general-\(suffix)", appearance: appearance, into: directory)
                 render(MenuPopoverView(bluetooth: bluetooth, openDetail: {}, equalizerHovered: true),
                        name: "eq-hover-\(suffix)", appearance: appearance, into: directory)
                 render(EqualizerView(bluetooth: bluetooth, onBack: {}, hoveredBand: 1).modifier(PanelChrome()),
@@ -75,6 +77,8 @@ enum PreviewRenderer {
                        name: "extra-quick-\(suffix)", appearance: appearance, into: directory)
                 render(DashboardView(bluetooth: expanded).modifier(PanelChrome()),
                        name: "extra-dashboard-\(suffix)", appearance: appearance, into: directory)
+                render(DashboardView(bluetooth: expanded, page: .general).modifier(PanelChrome()),
+                       name: "extra-general-\(suffix)", appearance: appearance, into: directory)
                 render(SoundAncView(bluetooth: expanded) {}.modifier(PanelChrome()),
                        name: "extra-sound-\(suffix)", appearance: appearance, into: directory)
                 render(EarbudControlsView(bluetooth: expanded) {}.modifier(PanelChrome()),

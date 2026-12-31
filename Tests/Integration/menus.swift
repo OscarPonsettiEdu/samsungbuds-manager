@@ -119,6 +119,11 @@ final class Screen {
     return done
 }
 
+@MainActor final class QuitCounter: NSObject, NSApplicationDelegate {
+    var count = 0
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply { count += 1; return .terminateCancel }
+}
+
 @MainActor func quickPanel() async {
     let (app, buds) = setUp()
     app.setExtraFeatures(true)
@@ -151,9 +156,9 @@ final class Screen {
         check(s.has(inside), "\(button) opens its page: \(s.controls.map(\.label))")
         await s.act("Back")
         await pause(0.2)
-        check(s.has("All Settings"), "Back from \(button) returns to the panel")
+        check(s.has("Settings"), "Back from \(button) returns to the panel")
     }
-    await s.act("All Settings")
+    await s.act("Settings")
     check(opened == 1, "Settings opens")
     await s.act("Disconnect")
     check(!app.isConnected && app.handedOffToPhone, "Disconnect hands the earbuds over")
@@ -161,9 +166,9 @@ final class Screen {
 
     let (simple, _) = setUp()
     let t = await Screen(MenuPopoverView(bluetooth: simple) {})
-    check(!t.has("Motion") && t.has("Equalizer"), "without extras the panel is short")
+    check(!t.has("Motion") && t.has("Find"), "without extras the panel is short and keeps Find")
     t.close()
-    print("PASS · panel: modes, strength, presets, all pages and back, All Settings, Disconnect")
+    print("PASS · panel: modes, strength, presets, all pages and back, Settings, Disconnect")
 }
 
 @MainActor func settingsPages() async {
@@ -180,29 +185,50 @@ final class Screen {
         await s.act("Back"); await pause(0.2)
         check(s.has(row), "Back returns to the page with \(row)")
     }
-    await open("Sound & ANC", expects: "Ambient volume")
-    count += await flip(s, "Sound & ANC", buds: buds).count
+    await open("Sound", expects: "Ambient volume")
+    count += await flip(s, "Sound", buds: buds).count
     for level in ["ANC strength", "Ambient volume"] {
         let sent = buds.sent.count
         await s.act(level, "accessibilityPerformIncrement"); await s.act(level, "accessibilityPerformDecrement")
         check(buds.sent.count > sent, "\(level) reaches the earbuds")
     }
-    await goBack(to: "Earbud controls")
+    await open("Equalizer", expects: "Next preset")
+    await goBack(to: "Ambient volume")
+    await goBack(to: "General")
 
-    await open("Earbud controls", expects: "Pinch and hold")
-    count += await flip(s, "Earbud controls", buds: buds).count
-    await goBack(to: "Equalizer")
-    await open("Equalizer", expects: "Next preset"); await goBack(to: "Motion & gaming")
-    await open("Motion & gaming", expects: "Start preview"); await goBack(to: "Find earbuds")
+    await open("Controls", expects: "Pinch and hold")
+    count += await flip(s, "Controls", buds: buds).count
+    for side in ["Left cycle", "Right cycle"] {
+        let options = await s.pick(side, nil), sent = buds.sent.count
+        check(options.count > 1, "\(side) has choices")
+        await s.pick(side, options.count - 1)
+        check(buds.sent.count > sent, "\(side) reaches the earbuds")
+    }
+    for side in ["Left", "Right"] {
+        let holds = await s.pick(side, nil), sent = buds.sent.count
+        check(holds.count == TouchHoldAction.allCases.count, "every pinch and hold action is listed: \(holds)")
+        await s.pick(side, holds.count - 1)
+        check(buds.sent.count > sent, "pinch and hold on the \(side) reaches the earbuds")
+        await s.pick(side, 0)
+    }
+    await open("Motion & gaming", expects: "Start preview")
+    await goBack(to: "Pinch and hold")
+    await goBack(to: "General")
+
     await open("Battery", expects: "Details")
     for battery in ["Left battery", "Right battery", "Case battery"] { check(s.has(battery), "VoiceOver names the \(battery) on its page") }
     check(buds.count(.batteryCycles) == 1 && buds.count(.caseInfo) == 1, "battery details are asked for only on this page")
-    await s.act("Details"); check(s.find("Details")?.value != "Collapsed", "battery details open")
-    await goBack(to: "Find earbuds")
-    await open("Find earbuds", expects: "Play sound"); await goBack(to: "Mac & Galaxy phone")
-    await open("Mac & Galaxy phone", expects: "Keep both connected"); await goBack(to: "Mac preferences")
+    await s.act("Details")
+    check(s.find("Details")?.value != "Collapsed", "battery details open")
+    await goBack(to: "General")
 
-    await open("Mac preferences", expects: "Hide icon while disconnected")
+    await open("General", expects: "Menu bar icon")
+    let icons = await s.pick("Menu bar icon", nil)
+    check(icons.count == MenuBarDisplay.allCases.count, "every icon style is listed")
+    for (i, style) in MenuBarDisplay.allCases.enumerated() {
+        await s.pick("Menu bar icon", i)
+        check(MenuBarPreferences.display == style, "icon style \(style) is stored")
+    }
     let mic = MicPause.shared.enabled, hides = MenuBarPreferences.hidesWhenDisconnected
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected != hides, "hide icon is stored")
     await s.act("Hide icon while disconnected"); check(MenuBarPreferences.hidesWhenDisconnected == hides, "and undone")
@@ -213,20 +239,23 @@ final class Screen {
         sound.close()
     }
     await s.act("Pause audio while the Buds mic is on"); check(MicPause.shared.enabled == mic, "and back")
+    await s.act("Extra features"); check(!app.extraFeatures, "extras turn off")
+    await s.act("Extra features"); check(app.extraFeatures, "and on")
     check(s.find("Battery alerts")?.enabled == true && s.find("Launch at login")?.enabled == true, "alerts and launch at login are offered")
-    await open("Open on connection", expects: "Open Shortcuts"); await goBack(to: "Launch at login")
-    await goBack(to: "About")
-
-    await s.act("Extra features"); check(!app.extraFeatures && !s.has("Motion & gaming"), "extras turn off")
-    await s.act("Extra features"); check(app.extraFeatures && s.has("Motion & gaming"), "and on")
+    await open("Open on connection", expects: "Open Shortcuts"); await goBack(to: "About")
+    await open("Mac & Galaxy phone", expects: "Keep both connected"); await goBack(to: "About")
     await open("About", expects: "Check earbud fit")
-    await s.act("Check earbud fit"); check(buds.payloads(.checkFitOfEarbuds).last == [1], "the fit test starts")
+    await s.act("Check earbud fit"); check(buds.payloads(.checkFitOfEarbuds).last == [1], "the fit test starts from About")
     await s.act("Stop"); check(buds.payloads(.checkFitOfEarbuds).last == [0], "and stops")
     check(s.has("Check for updates") && s.has("Copy diagnostics") && s.has("Open source credits and license"), "About is complete: \(s.controls.map(\.label))")
-    await goBack(to: "Mac preferences")
+    await goBack(to: "About")
+    let quit = QuitCounter()
+    NSApp.delegate = quit
+    await s.act("Quit MyBuds"); check(quit.count == 1, "Quit quits")
+    await goBack(to: "Battery")
     await s.act("Back to quick controls"); check(back == 1, "Settings go back to the panel")
     s.close()
-    print("PASS · settings: every page opens and returns, \(count) switches reach the earbuds and turn back")
+    print("PASS · settings: every page opens and returns, \(count) switches reach the earbuds and turn back, Quit works")
 }
 
 @MainActor func equalizerPage() async {
@@ -270,4 +299,34 @@ final class Screen {
     await f.act("Stop"); check(buds.count(.findMyEarbudsStop) == 1 && f.has("Play sound"), "Stop stops")
     f.close()
     print("PASS · motion, gaming, find and mute")
+}
+
+/// Every part of a button answers the mouse, not only the lines of its icon.
+@MainActor func clickAreas() async {
+    let spots: [(CGFloat, CGFloat)] = [(0.5, 0.5), (0.12, 0.5), (0.88, 0.5), (0.5, 0.12), (0.5, 0.88), (0.2, 0.2), (0.8, 0.8)]
+    let (app, buds) = setUp()
+    app.setExtraFeatures(true)
+    var backs = 0
+    let page = await Screen(FindMyEarbudsView(bluetooth: app) { backs += 1 })
+    for (i, spot) in spots.enumerated() { await page.click("Back", x: spot.0, y: spot.1); check(backs == i + 1, "Back answers at \(spot)") }
+    page.close()
+    backs = 0
+    let settings = await Screen(DashboardView(bluetooth: app) { backs += 1 })
+    for (i, spot) in spots.enumerated() { await settings.click("Back to quick controls", x: spot.0, y: spot.1); check(backs == i + 1, "Back in Settings answers at \(spot)") }
+    settings.close()
+    var opened = 0
+    let panel = await Screen(MenuPopoverView(bluetooth: app) { opened += 1 })
+    for (i, spot) in spots.enumerated() { await panel.click("Settings", x: spot.0, y: spot.1); check(opened == i + 1, "Settings answers at \(spot)") }
+    for spot in [spots[1], spots[4], spots[5]] {
+        for (label, wire) in [("Ambient Sound", UInt8(2)), ("Off", 0)] {
+            await panel.click(label, x: spot.0, y: spot.1); check(buds.mode == wire, "\(label) answers at \(spot)")
+        }
+        for label in ["Sound", "Controls", "Motion", "Find", "Equalizer"] {
+            await panel.click(label, x: spot.0, y: spot.1); await pause(0.12)
+            check(panel.has("Back"), "\(label) answers at \(spot)")
+            await panel.act("Back"); await pause(0.12)
+        }
+    }
+    panel.close()
+    print("PASS · mouse clicks near the edges of every main button")
 }

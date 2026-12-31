@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "添加蓝牙触发条件";
 "Adjust fit" = "调整佩戴";
 "All four modes" = "全部四种模式";
-"All Settings" = "设置";
 "Allow Bluetooth" = "允许蓝牙";
 "Allow Bluetooth to see battery levels and adjust sound." = "允许蓝牙以查看电量并调整声音。";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "在“登录项与扩展”中允许 MyBuds 以完成设置。";
@@ -120,7 +119,6 @@
 "Dual connection off" = "双重连接已关闭";
 "Duration" = "时长";
 "Dynamic" = "动感";
-"Earbud controls" = "耳机控制";
 "Earbud fit test" = "佩戴贴合测试";
 "Earbud preferences" = "耳机偏好设置";
 "Earbud voice commands" = "耳机语音命令";
@@ -144,6 +142,7 @@
 "Full" = "已充满";
 "Galaxy Buds battery low" = "Galaxy Buds 电量低";
 "Gaming mode" = "游戏模式";
+"General" = "通用";
 "Give them a few minutes to cool down." = "让它们冷却几分钟。";
 "Gold" = "金色";
 "Good seal" = "贴合良好";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac 与 Galaxy 手机";
 "Mac has audio focus" = "Mac 正在使用音频";
 "Mac in background" = "Mac 在后台";
-"Mac preferences" = "Mac 偏好设置";
 "Mac ready" = "Mac 已就绪";
 "Mac setup declined" = "Mac 设置被拒绝";
 "Main earbud" = "主耳机";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "捏一下播放或暂停";
 "Pink" = "粉色";
 "Play a sound for up to 15 seconds." = "播放声音，最长 15 秒。";
+"Play a sound on your earbuds" = "在耳机上播放声音";
 "Play sound" = "播放声音";
 "Playback" = "播放";
 "Playing a sound on your earbuds." = "正在耳机上播放声音。";
@@ -297,7 +296,6 @@
 "Soft" = "柔和";
 "Software version" = "软件版本";
 "Sound" = "声音";
-"Sound & ANC" = "声音与 ANC";
 "Sound profile" = "声音配置";
 "Start preview" = "开始预览";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "开启“使用 Buds 麦克风时暂停音频”时，此项保持关闭。";

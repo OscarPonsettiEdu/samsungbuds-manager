@@ -369,56 +369,79 @@ struct MenuPopoverView: View {
 
     private var shortcuts: some View {
         HStack(spacing: 2) {
-            shortcut(String(localized: "Sound"), "slider.horizontal.3", .sound)
-            shortcut(String(localized: "Controls"), "hand.tap.fill", .controls)
-            shortcut(String(localized: "Motion"), "person.wave.2.fill", .motion)
-            shortcut(String(localized: "Find"), "location.viewfinder", .find)
+            shortcut("Sound", "slider.horizontal.3", .sound)
+            shortcut("Controls", "hand.tap.fill", .controls)
+            shortcut("Motion", "person.wave.2.fill", .motion)
+            shortcut("Find", "location.viewfinder", .find)
         }.padding(5).budGlass(radius: 22)
     }
 
-    private func shortcut(_ title: String, _ symbol: String, _ target: Page) -> some View {
+    private func shortcut(_ title: LocalizedStringKey, _ symbol: String, _ target: Page) -> some View {
         Button { page = target } label: {
             VStack(spacing: 6) {
                 Image(systemName: symbol).font(.system(size: 17)).foregroundStyle(tint).frame(height: 21)
-                Text(verbatim: title).foregroundStyle(ink).font(.system(size: 12,weight: .medium))
+                Text(title).lineLimit(1).minimumScaleFactor(0.75).foregroundStyle(ink).font(.system(size: 12,weight: .medium))
             }.frame(maxWidth: .infinity).frame(height: 46).contentShape(Rectangle())
         }.buttonStyle(GlassRowButtonStyle(radius: 17))
     }
 
+    /// Long words drop the small icons first, then shrink. They never wrap.
     private var footer: some View {
-        HStack(spacing: 10) {
+        ViewThatFits(in: .horizontal) {
+            footer(compact: false)
+            footer(compact: true)
+        }.buttonStyle(.plain).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 5)
+    }
+
+    @ViewBuilder
+    private func footerLabel(_ title: LocalizedStringKey, _ symbol: String, compact: Bool) -> some View {
+        Group {
+            if compact { Text(title) } else { Label(title, systemImage: symbol) }
+        }.lineLimit(1).minimumScaleFactor(0.75).frame(minHeight: 34).contentShape(Rectangle())
+    }
+
+    private func footer(compact: Bool) -> some View {
+        HStack(spacing: compact ? 9 : 15) {
             if bluetooth.isConnected {
                 Button(action: openDetail) {
                     HStack(spacing: 7) {
                         Image(systemName: "gearshape.fill").font(.system(size: 15))
-                        Text("All Settings").font(.system(size: 13, weight: .semibold)).fixedSize()
+                        Text("Settings").font(.system(size: 13, weight: .semibold)).fixedSize()
                         Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold))
                     }
                     .foregroundStyle(tint)
                     .padding(.horizontal, 14).frame(height: 36)
-                    .background(Color.accentColor.opacity(scheme == .dark ? 0.19 : 0.11), in: Capsule())
+                    .background(Color.buds.opacity(scheme == .dark ? 0.19 : 0.11), in: Capsule())
                 }
                 .buttonStyle(GlassRowButtonStyle(radius: 18))
                 .disabled(!bluetooth.canControl)
                 .opacity(bluetooth.canControl ? 1 : 0.5)
-                .accessibilityLabel("All Settings")
-                Spacer(minLength: 0)
+                .accessibilityLabel("Settings")
+                Spacer()
+                if !bluetooth.extraFeatures && bluetooth.canControl {
+                    Button { page = .find } label: {
+                        footerLabel("Find", "location.viewfinder", compact: compact)
+                    }.help("Play a sound on your earbuds")
+                    Divider().frame(height: 14)
+                }
                 Button { bluetooth.handOffToPhone() } label: {
-                    Label("Disconnect", systemImage: "eject")
-                        .fixedSize()
-                        .frame(minHeight: 34).contentShape(Rectangle())
+                    footerLabel("Disconnect", "eject", compact: compact)
                 }.help("Disconnect from this Mac")
-                Divider().frame(height: 14)
-                Button("Quit") { NSApplication.shared.terminate(nil) }.fixedSize()
+                // Settings, where Quit lives, stays locked until controls are enabled.
+                if !bluetooth.canControl {
+                    Divider().frame(height: 14)
+                    Button { NSApplication.shared.terminate(nil) } label: { footerLabel("Quit", "power", compact: true) }
+                }
             } else {
                 Button { showsShortcutsSetup = true } label: {
-                    Label("Open on connection…", systemImage: "bolt")
+                    footerLabel("Open on connection…", "bolt", compact: compact)
                 }
                 Spacer()
-                Button("Quit") { NSApplication.shared.terminate(nil) }
+                Button { NSApplication.shared.terminate(nil) } label: { footerLabel("Quit", "power", compact: true) }
             }
-        }.buttonStyle(.plain).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 5)
+        }
     }
+
     // MARK: - Other states
 
     /// Shown while the buds are intentionally handed off to the phone: audio

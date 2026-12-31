@@ -4,11 +4,21 @@ struct EarbudControlsView: View {
     @Bindable var bluetooth: BluetoothManager
     let onBack: () -> Void
 
+    @State private var showsMotion = false
+
     private var status: BudsStatus { bluetooth.status }
     private var tint: Color { .accentColor }
 
     var body: some View {
-        DetailPage(title: "Earbud controls", onBack: onBack) {
+        if showsMotion && bluetooth.extraFeatures {
+            MotionView(bluetooth: bluetooth) { showsMotion = false }
+        } else {
+            settings
+        }
+    }
+
+    private var settings: some View {
+        DetailPage(title: "Controls", onBack: onBack) {
             GlassSection(title: "Playback") {
                 gesture(.single)
                 gesture(.double)
@@ -21,6 +31,14 @@ struct EarbudControlsView: View {
             GlassDivider()
             holdSection
             if bluetooth.extraFeatures {
+                GlassDivider()
+                GlassSection {
+                    Button { showsMotion = true } label: {
+                        GlassRow(title: "Motion & gaming", icon: "person.wave.2.fill") {
+                            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                        }
+                    }.buttonStyle(GlassRowButtonStyle())
+                }
                 GlassDivider()
                 GlassSection(title: "Calls") {
                     gesture(.answer)
@@ -89,6 +107,7 @@ struct EarbudControlsView: View {
                 .foregroundStyle(.secondary)
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .accessibilityLabel(Text(title)).accessibilityValue(Text(verbatim: action.displayName))
         }
     }
 

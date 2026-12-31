@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Добавьте триггер Bluetooth";
 "Adjust fit" = "Поправьте посадку";
 "All four modes" = "Все четыре режима";
-"All Settings" = "Настройки";
 "Allow Bluetooth" = "Разрешить Bluetooth";
 "Allow Bluetooth to see battery levels and adjust sound." = "Разрешите Bluetooth, чтобы видеть заряд и настраивать звук.";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "Разрешите MyBuds в разделе «Объекты входа и расширения», чтобы завершить настройку.";
@@ -120,7 +119,6 @@
 "Dual connection off" = "Двойное подключение выключено";
 "Duration" = "Длительность";
 "Dynamic" = "Динамичный";
-"Earbud controls" = "Управление наушниками";
 "Earbud fit test" = "Проверка прилегания";
 "Earbud preferences" = "Параметры наушников";
 "Earbud voice commands" = "Голосовые команды наушников";
@@ -144,6 +142,7 @@
 "Full" = "Полный";
 "Galaxy Buds battery low" = "Galaxy Buds разряжаются";
 "Gaming mode" = "Игровой режим";
+"General" = "Основные";
 "Give them a few minutes to cool down." = "Дайте им остыть несколько минут.";
 "Gold" = "Золотой";
 "Good seal" = "Хорошо прилегает";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac и телефон Galaxy";
 "Mac has audio focus" = "Звук идёт с Mac";
 "Mac in background" = "Mac в фоне";
-"Mac preferences" = "Настройки для Mac";
 "Mac ready" = "Mac готов";
 "Mac setup declined" = "Настройка Mac отклонена";
 "Main earbud" = "Основной наушник";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "Сжатие — пуск или пауза";
 "Pink" = "Розовый";
 "Play a sound for up to 15 seconds." = "Воспроизводит звук до 15 секунд.";
+"Play a sound on your earbuds" = "Воспроизвести звук на наушниках";
 "Play sound" = "Воспроизвести звук";
 "Playback" = "Воспроизведение";
 "Playing a sound on your earbuds." = "Воспроизведение звука на наушниках.";
@@ -297,7 +296,6 @@
 "Soft" = "Мягкий";
 "Software version" = "Версия ПО";
 "Sound" = "Звук";
-"Sound & ANC" = "Звук и ANC";
 "Sound profile" = "Профиль звука";
 "Start preview" = "Начать просмотр";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "Остаётся выключенным, пока включён параметр «Ставить звук на паузу, когда включён микрофон Buds».";

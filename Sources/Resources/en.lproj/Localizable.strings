@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Add the Bluetooth trigger";
 "Adjust fit" = "Adjust fit";
 "All four modes" = "All four modes";
-"All Settings" = "All Settings";
 "Allow Bluetooth" = "Allow Bluetooth";
 "Allow Bluetooth to see battery levels and adjust sound." = "Allow Bluetooth to see battery levels and adjust sound.";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "Allow MyBuds in Login Items & Extensions to finish setup.";
@@ -120,7 +119,6 @@
 "Dual connection off" = "Dual connection off";
 "Duration" = "Duration";
 "Dynamic" = "Dynamic";
-"Earbud controls" = "Earbud controls";
 "Earbud fit test" = "Earbud fit test";
 "Earbud preferences" = "Earbud preferences";
 "Earbud voice commands" = "Earbud voice commands";
@@ -144,6 +142,7 @@
 "Full" = "Full";
 "Galaxy Buds battery low" = "Galaxy Buds battery low";
 "Gaming mode" = "Gaming mode";
+"General" = "General";
 "Give them a few minutes to cool down." = "Give them a few minutes to cool down.";
 "Gold" = "Gold";
 "Good seal" = "Good seal";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac & Galaxy phone";
 "Mac has audio focus" = "Mac has audio focus";
 "Mac in background" = "Mac in background";
-"Mac preferences" = "Mac preferences";
 "Mac ready" = "Mac ready";
 "Mac setup declined" = "Mac setup declined";
 "Main earbud" = "Main earbud";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "Pinch to play or pause";
 "Pink" = "Pink";
 "Play a sound for up to 15 seconds." = "Play a sound for up to 15 seconds.";
+"Play a sound on your earbuds" = "Play a sound on your earbuds";
 "Play sound" = "Play sound";
 "Playback" = "Playback";
 "Playing a sound on your earbuds." = "Playing a sound on your earbuds.";
@@ -297,7 +296,6 @@
 "Soft" = "Soft";
 "Software version" = "Software version";
 "Sound" = "Sound";
-"Sound & ANC" = "Sound & ANC";
 "Sound profile" = "Sound profile";
 "Start preview" = "Start preview";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "Stays off while “Pause audio while the Buds mic is on” is enabled.";

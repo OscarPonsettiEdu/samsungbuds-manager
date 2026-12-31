@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Bluetooth 트리거 추가";
 "Adjust fit" = "착용 조정";
 "All four modes" = "네 가지 모드 모두";
-"All Settings" = "설정";
 "Allow Bluetooth" = "Bluetooth 허용";
 "Allow Bluetooth to see battery levels and adjust sound." = "배터리를 확인하고 사운드를 조절하려면 Bluetooth를 허용하세요.";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "설정을 마치려면 로그인 항목 및 확장 프로그램에서 MyBuds를 허용하세요.";
@@ -120,7 +119,6 @@
 "Dual connection off" = "이중 연결 꺼짐";
 "Duration" = "지속 시간";
 "Dynamic" = "다이내믹";
-"Earbud controls" = "이어버드 컨트롤";
 "Earbud fit test" = "착용 감지 테스트";
 "Earbud preferences" = "이어버드 설정";
 "Earbud voice commands" = "이어버드 음성 명령";
@@ -144,6 +142,7 @@
 "Full" = "완충";
 "Galaxy Buds battery low" = "Galaxy Buds 배터리 부족";
 "Gaming mode" = "게임 모드";
+"General" = "일반";
 "Give them a few minutes to cool down." = "몇 분 동안 식히세요.";
 "Gold" = "골드";
 "Good seal" = "잘 맞음";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac 및 Galaxy 휴대폰";
 "Mac has audio focus" = "Mac이 오디오 사용 중";
 "Mac in background" = "Mac이 백그라운드에 있음";
-"Mac preferences" = "Mac 환경설정";
 "Mac ready" = "Mac 준비됨";
 "Mac setup declined" = "Mac 설정이 거부됨";
 "Main earbud" = "주 이어버드";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "꼬집어 재생 또는 일시 정지";
 "Pink" = "핑크";
 "Play a sound for up to 15 seconds." = "최대 15초 동안 소리를 냅니다.";
+"Play a sound on your earbuds" = "이어버드에서 소리 재생";
 "Play sound" = "소리 재생";
 "Playback" = "재생";
 "Playing a sound on your earbuds." = "이어버드에서 소리를 재생하고 있습니다.";
@@ -297,7 +296,6 @@
 "Soft" = "부드럽게";
 "Software version" = "소프트웨어 버전";
 "Sound" = "사운드";
-"Sound & ANC" = "사운드 및 ANC";
 "Sound profile" = "사운드 프로필";
 "Start preview" = "미리보기 시작";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "‘Buds 마이크 사용 중 오디오 일시 정지’이(가) 켜져 있는 동안에는 꺼진 상태로 유지됩니다.";

@@ -424,6 +424,7 @@ Task { @MainActor in
         "eq": { await customEqualizer() },
         "mic": { await microphone(); await pausedMusic() },
         "case": { await caseAndPlacement(); await caseAge(); await finder(); await quietWork() },
+        "mouse": { await clickAreas() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }
     ]

@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Bluetooth tetikleyicisini ekle";
 "Adjust fit" = "Konumu ayarla";
 "All four modes" = "Dört modun tümü";
-"All Settings" = "Ayarlar";
 "Allow Bluetooth" = "Bluetooth’a izin ver";
 "Allow Bluetooth to see battery levels and adjust sound." = "Pil düzeylerini görmek ve sesi ayarlamak için Bluetooth’a izin ver.";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "Kurulumu bitirmek için Giriş Öğeleri ve Uzantılar bölümünde MyBuds’a izin ver.";
@@ -120,7 +119,6 @@
 "Dual connection off" = "Çift bağlantı kapalı";
 "Duration" = "Süre";
 "Dynamic" = "Dinamik";
-"Earbud controls" = "Kulaklık kontrolleri";
 "Earbud fit test" = "Kulağa oturma testi";
 "Earbud preferences" = "Kulaklık tercihleri";
 "Earbud voice commands" = "Kulaklık sesli komutları";
@@ -144,6 +142,7 @@
 "Full" = "Dolu";
 "Galaxy Buds battery low" = "Galaxy Buds pili azaldı";
 "Gaming mode" = "Oyun modu";
+"General" = "Genel";
 "Give them a few minutes to cool down." = "Soğumaları için birkaç dakika bekle.";
 "Gold" = "Altın";
 "Good seal" = "İyi oturuyor";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac ve Galaxy telefon";
 "Mac has audio focus" = "Ses Mac’te";
 "Mac in background" = "Mac arka planda";
-"Mac preferences" = "Mac tercihleri";
 "Mac ready" = "Mac hazır";
 "Mac setup declined" = "Mac kurulumu reddedildi";
 "Main earbud" = "Ana kulaklık";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "Oynatmak veya duraklatmak için sık";
 "Pink" = "Pembe";
 "Play a sound for up to 15 seconds." = "En fazla 15 saniye ses çalar.";
+"Play a sound on your earbuds" = "Kulaklıklarında ses çal";
 "Play sound" = "Ses çal";
 "Playback" = "Oynatma";
 "Playing a sound on your earbuds." = "Kulaklığında ses çalınıyor.";
@@ -297,7 +296,6 @@
 "Soft" = "Yumuşak";
 "Software version" = "Yazılım sürümü";
 "Sound" = "Ses";
-"Sound & ANC" = "Ses ve ANC";
 "Sound profile" = "Ses profili";
 "Start preview" = "Önizlemeyi başlat";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "“Buds mikrofonu açıkken sesi duraklat” açıkken kapalı kalır.";
