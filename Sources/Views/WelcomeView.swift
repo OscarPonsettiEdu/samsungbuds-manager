@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Two short steps for someone who opens MyBuds for the first time.
+/// Two short steps for someone who opens MyBuds for the first time. The second one,
+/// the ear tip fit test, is only for the Buds4 Pro.
 /// Anyone who has already connected earbuds with MyBuds never sees them.
 @Observable
 @MainActor
@@ -43,16 +44,16 @@ struct WelcomeView: View {
     let connect: () -> Void
 
     var body: some View {
-        switch welcome.step {
-        case .connect: connection
-        case .fit: fit
-        }
+        if welcome.step == .fit && bluetooth.connectedModel != .buds4 { fit } else { connection }
     }
 
     private var ready: Bool { bluetooth.isConnected && bluetooth.status.settings.hasStatus }
     private var busy: Bool {
         !ready && (bluetooth.isConnecting || bluetooth.isConnected || [.checking, .awaiting].contains(bluetooth.access))
     }
+
+    /// Nothing follows the connection on earbuds without a fit test.
+    private var isLast: Bool { bluetooth.connectedModel != .buds4Pro }
 
     private var connection: some View {
         VStack(spacing: 14) {
@@ -74,7 +75,7 @@ struct WelcomeView: View {
                     if ready { welcome.advance(from: bluetooth) } else { connect() }
                 }
             }
-            skipButton
+            if !(ready && isLast) { skipButton }
         }
         .padding(24).frame(width: 374)
     }
@@ -86,7 +87,11 @@ struct WelcomeView: View {
     }
 
     private var message: String {
-        if ready { return String(localized: "Your \(bluetooth.connectedModel?.rawValue ?? "Galaxy Buds") are connected. Let’s set them up in a minute.") }
+        if ready {
+            let name = bluetooth.connectedModel?.rawValue ?? "Galaxy Buds"
+            return isLast ? String(localized: "Your \(name) are connected and ready.")
+                : String(localized: "Your \(name) are connected. Let’s set them up in a minute.")
+        }
         switch bluetooth.access {
         case .ask: return String(localized: "Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin.")
         case .awaiting: return String(localized: "Choose Allow in the macOS dialog.")

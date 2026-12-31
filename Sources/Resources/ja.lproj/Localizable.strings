@@ -358,6 +358,7 @@
 "Wear both earbuds for all modes." = "すべてのモードを使うには両方装着してください。";
 "Welcome to MyBuds" = "MyBuds へようこそ";
 "White" = "ホワイト";
+"Your %@ are connected and ready." = "%@を接続しました。すぐに使えます。";
 "Your %@ are connected. Let’s set them up in a minute." = "%@を接続しました。1分で設定しましょう。";
 "Your earbuds are in good shape" = "イヤホンの状態は良好です";
 "Your earbuds are too warm. Let them cool down." = "イヤホンが熱くなりすぎています。冷ましてください。";

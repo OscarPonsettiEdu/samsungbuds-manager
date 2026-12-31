@@ -58,7 +58,7 @@ For everyday use, quit MyBuds and move the built app to your Applications folder
 2. Open MyBuds and choose **Allow Bluetooth** if prompted. If access was denied, enable MyBuds under **System Settings → Privacy & Security → Bluetooth**.
 3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **Settings** has four entries: Sound, Controls, Battery and General. The app follows the Mac’s language: English, Italian, German, French, Spanish, Brazilian Portuguese, Russian, Turkish, Japanese, Korean and Simplified Chinese.
 
-On a new Mac, a short welcome connects your earbuds and checks their fit on the Pro. You can skip it. It does not appear if MyBuds already knows a pair.
+On a new Mac, a short welcome connects your earbuds. On the Buds4 Pro it also offers the ear tip fit test. You can skip it. It does not appear if MyBuds already knows a pair.
 
 ### Updating an older installation
 

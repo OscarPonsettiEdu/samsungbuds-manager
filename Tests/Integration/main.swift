@@ -23,10 +23,10 @@ final class FakeBuds {
     private(set) var sent: [SppMessage] = []
     private weak var app: BluetoothManager?
 
-    func connect(_ app: BluetoothManager) {
+    func connect(_ app: BluetoothManager, as model: BudsModel = .buds4Pro) {
         self.app = app
         unreachable = false
-        app.connectSimulated(.buds4Pro) { [unowned self] in self.receive($0) }
+        app.connectSimulated(model) { [unowned self] in self.receive($0) }
         sendStatus()
     }
 
@@ -85,7 +85,7 @@ final class FakeBuds {
 
     func sendStatus() {
         var p = [UInt8](repeating: 0, count: 62)
-        (p[0], p[1], p[2], p[3], p[4]) = (4, 13, levels.left, levels.right, 1)
+        (p[0], p[1], p[2], p[3], p[4]) = (4, modelID < 359 ? 14 : 13, levels.left, levels.right, 1)
         (p[6], p[7], p[9], p[10], p[12]) = (placement, levels.box, preset, 255, mode)
         for i in [14, 16] { p[i] = UInt8(modelID & 255); p[i + 1] = UInt8(modelID >> 8) }
         (p[19], p[25]) = (seamless, 16)
@@ -264,7 +264,7 @@ let flat = [Int](repeating: 0, count: 9)
     print("PASS · dictation keeps the listening mode and the custom EQ")
 }
 
-@MainActor func firstLaunch() {
+@MainActor func firstLaunch() async {
     clean()
     let suite = "MyBuds.Integration." + UUID().uuidString
     let defaults = UserDefaults(suiteName: suite)!
@@ -276,7 +276,24 @@ let flat = [Int](repeating: 0, count: 9)
     welcome.advance(from: app); check(!welcome.isShowing, "then it ends")
     check(!Welcome(defaults: defaults).isShowing, "and never comes back")
     check(!Welcome(defaults: .standard).isShowing, "people who already use MyBuds don't see it")
-    print("PASS · welcome only once, only for new people")
+    // The standard Buds4 have no fit test, with or without their experimental controls.
+    for controls in [false, true] {
+        let plain = BluetoothManager(), buds4 = FakeBuds()
+        buds4.modelID = 355
+        buds4.connect(plain, as: .buds4)
+        if controls { plain.enableBuds4Controls(); check(plain.canControl, "the Buds4 controls are on") }
+        let short = Welcome(step: .connect), page = await Screen(WelcomeView(bluetooth: plain, welcome: short) {})
+        check(page.has("Continue") && !page.has("Skip setup"), "one step on the Buds4: \(page.controls.map(\.label))")
+        await page.act("Continue"); check(!short.isShowing, "and it ends without a fit test")
+        page.close()
+        let other = await Screen(WelcomeView(bluetooth: plain, welcome: Welcome(step: .fit)) {})
+        check(!other.has("Check earbud fit"), "not even after swapping earbuds halfway")
+        other.close()
+    }
+    let pro = await Screen(WelcomeView(bluetooth: app, welcome: Welcome(step: .fit)) {})
+    check(pro.has("Check earbud fit") && pro.has("Skip setup"), "the Buds4 Pro get the test")
+    pro.close()
+    print("PASS · welcome only once, only for new people, with the fit test on the Buds4 Pro only")
 }
 
 @MainActor func menuBarIcon() async {
@@ -430,7 +447,7 @@ Task { @MainActor in
     // test.sh runs the parts side by side, each under its own name and preferences.
     let parts: [String: @MainActor () async -> Void] = [
         "eq": { await customEqualizer(); await microphone(); await pausedMusic() },
-        "rest": { await caseAndPlacement(); await findAndFit(); firstLaunch(); await menuBarIcon(); await quietWork() },
+        "rest": { await caseAndPlacement(); await findAndFit(); await firstLaunch(); await menuBarIcon(); await quietWork() },
         "panel": { await quickPanel(); await rightClickMenu() },
         "mouse": { await clickAreas() },
         "settings": { await settingsPages() },

@@ -45,9 +45,9 @@ struct DashboardView: View {
                         }
                         settingsGroup("MyBuds") {
                             pageRow("General", icon: "gearshape.fill", color: .gray) {
-                            launchAtLogin = LaunchAtLogin.isEnabled
-                            page = .general
-                        }
+                                launchAtLogin = LaunchAtLogin.isEnabled
+                                page = .general
+                            }
                         }
                     }
                     .padding(.horizontal, 5).padding(.vertical, 4)
