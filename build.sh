@@ -60,6 +60,8 @@ swiftc -parse-as-library \
   Sources/Views/SoundAncView.swift \
   Sources/Views/EqualizerView.swift \
   Sources/Views/EarbudControlsView.swift \
+  Sources/Views/FitTestView.swift \
+  Sources/Views/WelcomeView.swift \
   Sources/Views/BatteryHealthView.swift \
   Sources/Views/FindMyEarbudsView.swift \
   Sources/Views/AboutView.swift \

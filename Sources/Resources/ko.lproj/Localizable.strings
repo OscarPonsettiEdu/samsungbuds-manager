@@ -7,6 +7,7 @@
 "15s" = "15초";
 "360 Audio" = "360 오디오";
 "5s" = "5초";
+"A good seal gives you better bass and less noise." = "잘 맞으면 저음이 좋아지고 소음이 줄어듭니다.";
 "About" = "정보";
 "About %@ h left" = "약 %@시간 남음";
 "Adapt sound" = "사운드 맞춤";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "배경 소음 감소";
 "Balance" = "밸런스";
 "Bass Boost" = "베이스 부스트";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "배터리, 소음 제어, 사운드를 메뉴 막대에서 바로. 시작하려면 Bluetooth를 허용하세요.";
 "Battery" = "배터리";
 "Battery alerts" = "배터리 알림";
 "Battery refresh could not be sent" = "배터리를 새로 고칠 수 없음";
@@ -51,6 +53,7 @@
 "Black" = "블랙";
 "Blue" = "블루";
 "Bluetooth access is off" = "Bluetooth 접근이 꺼져 있음";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "Bluetooth 접근이 꺼져 있습니다. 개인정보 보호 및 보안 → Bluetooth에서 MyBuds를 켜세요.";
 "Bluetooth automation" = "Bluetooth 자동화";
 "Bluetooth is off" = "Bluetooth가 꺼져 있음";
 "Bluetooth is off. Please turn it on." = "Bluetooth가 꺼져 있습니다. 켜 주세요.";
@@ -83,6 +86,7 @@
 "Checking…" = "확인 중…";
 "Choose" = "선택";
 "Choose Allow in the macOS Bluetooth dialog." = "macOS Bluetooth 대화상자에서 허용을 선택하세요.";
+"Choose Allow in the macOS dialog." = "macOS 대화상자에서 허용을 선택하세요.";
 "Choose another preset or edit Custom." = "다른 프리셋을 고르거나 사용자 설정을 편집하세요.";
 "Choose your earbuds" = "이어버드 선택";
 "Clear" = "선명하게";
@@ -94,6 +98,7 @@
 "Connected. %@" = "연결됨. %@";
 "Connecting…" = "연결 중…";
 "Connection help" = "연결 도움말";
+"Continue" = "계속";
 "Controls" = "제어";
 "Copied" = "복사됨";
 "Copies the model, software versions and connection events. Review before sharing." = "모델, 소프트웨어 버전, 연결 기록을 복사합니다. 공유하기 전에 확인하세요.";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "이 Mac에서 연결 해제";
 "Disconnected" = "연결 안 됨";
 "Disconnected from Mac" = "Mac에서 연결 해제됨";
+"Do they fit well?" = "잘 맞나요?";
 "Double pinch for next track" = "두 번 꼬집어 다음 곡";
 "Drag to adjust" = "드래그하여 조절";
 "Dual connection off" = "이중 연결 꺼짐";
@@ -230,6 +236,7 @@
 "Opens the panel" = "패널을 엽니다";
 "Out of ear" = "미착용";
 "Pair your Buds in Bluetooth settings first." = "먼저 Bluetooth 설정에서 Buds를 페어링하세요.";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Bluetooth 설정에서 이어버드를 페어링한 다음 케이스를 여세요.";
 "Pause audio while the Buds mic is on" = "Buds 마이크 사용 중 오디오 일시 정지";
 "Pause when an earbud is removed" = "이어버드를 빼면 일시 정지";
 "Pinch and hold" = "꼬집고 길게 누르기";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "내 목소리 듣기";
 "Silver" = "실버";
 "Siren detection" = "사이렌 감지";
+"Skip setup" = "설정 건너뛰기";
 "Skip this version" = "이 버전 건너뛰기";
 "Soft" = "부드럽게";
 "Software version" = "소프트웨어 버전";
@@ -320,9 +328,11 @@
 "Treble Boost" = "트레블 부스트";
 "Triple pinch for previous track" = "세 번 꼬집어 이전 곡";
 "Try again" = "다시 시도";
+"Try another ear tip size, or turn the earbud slightly." = "다른 크기의 이어팁을 사용하거나 이어버드를 살짝 돌려 보세요.";
 "Try controls" = "제어 사용해 보기";
 "Try it" = "사용해 보기";
 "Turn off open on connection" = "연결 시 열기 끄기";
+"Turn on Bluetooth to connect your earbuds." = "이어버드를 연결하려면 Bluetooth를 켜세요.";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Galaxy Buds를 연결하려면 Bluetooth를 켜세요.";
 "Turn on Seamless earbud connection" = "끊김 없는 이어버드 연결을 켜세요";
 "Unrecognized Buds status. Controls unavailable." = "Buds 상태를 인식할 수 없습니다. 제어를 사용할 수 없습니다.";
@@ -341,7 +351,10 @@
 "Waiting…" = "기다리는 중…";
 "Wear an earbud to switch" = "전환하려면 이어버드를 착용하세요";
 "Wear both earbuds for all modes." = "모든 모드를 사용하려면 양쪽을 착용하세요.";
+"Welcome to MyBuds" = "MyBuds에 오신 것을 환영합니다";
 "White" = "화이트";
+"Your %@ are connected and ready." = "%@이(가) 연결되었습니다. 바로 사용할 수 있습니다.";
+"Your %@ are connected. Let’s set them up in a minute." = "%@이(가) 연결되었습니다. 1분이면 설정이 끝납니다.";
 "Your earbuds are in good shape" = "이어버드 상태가 좋습니다";
 "Your earbuds are too warm. Let them cool down." = "이어버드가 너무 뜨겁습니다. 식히세요.";
 "Your earbuds are warm" = "이어버드가 따뜻합니다";

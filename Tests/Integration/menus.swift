@@ -128,7 +128,7 @@ final class Screen {
     let (app, buds) = setUp()
     app.setExtraFeatures(true)
     var opened = 0
-    let s = await Screen(MenuPopoverView(bluetooth: app) { opened += 1 })
+    let s = await Screen(MenuPopoverView(bluetooth: app, welcome: Welcome(defaults: nil)) { opened += 1 })
     for (label, wire) in [("Off", UInt8(0)), ("Ambient Sound", 2), ("Adaptive", 3), ("Noise Cancelling", 1)] {
         await s.act(label)
         check(buds.mode == wire, "\(label) selects its mode (\(buds.mode))")
@@ -165,7 +165,7 @@ final class Screen {
     s.close()
 
     let (simple, _) = setUp()
-    let t = await Screen(MenuPopoverView(bluetooth: simple) {})
+    let t = await Screen(MenuPopoverView(bluetooth: simple, welcome: Welcome(defaults: nil)) {})
     check(!t.has("Motion") && t.has("Find"), "without extras the panel is short and keeps Find")
     t.close()
     print("PASS · panel: modes, strength, presets, all pages and back, Settings, Disconnect")
@@ -315,7 +315,7 @@ final class Screen {
     for (i, spot) in spots.enumerated() { await settings.click("Back to quick controls", x: spot.0, y: spot.1); check(backs == i + 1, "Back in Settings answers at \(spot)") }
     settings.close()
     var opened = 0
-    let panel = await Screen(MenuPopoverView(bluetooth: app) { opened += 1 })
+    let panel = await Screen(MenuPopoverView(bluetooth: app, welcome: Welcome(defaults: nil)) { opened += 1 })
     for (i, spot) in spots.enumerated() { await panel.click("Settings", x: spot.0, y: spot.1); check(opened == i + 1, "Settings answers at \(spot)") }
     for spot in [spots[1], spots[4], spots[5]] {
         for (label, wire) in [("Ambient Sound", UInt8(2)), ("Off", 0)] {
@@ -328,5 +328,9 @@ final class Screen {
         }
     }
     panel.close()
+    let welcome = Welcome(step: .connect)
+    let first = await Screen(WelcomeView(bluetooth: app, welcome: welcome) {})
+    await first.click("Skip setup", x: 0.05, y: 0.12); check(!welcome.isShowing, "Skip setup answers at its edge")
+    first.close()
     print("PASS · mouse clicks near the edges of every main button")
 }

@@ -35,12 +35,12 @@ app() {
     -emit-localized-strings -emit-localized-strings-path "$work/strings" \
     $sources Tests/Integration/{main,menus}.swift -o "$work/integration" || return 1
   python3 Tests/localization.py "$work/strings" || failed=1
-  for part in panel eq mic case mouse settings pages; do
+  for part in welcome panel eq mic case mouse settings pages; do
     cp "$work/integration" "$work/mybuds-test-$part"
     "$work/mybuds-test-$part" "$part" > "$work/$part.log" 2>&1 & pids+=($!)
   done
   for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-  cat "$work"/{panel,eq,mic,case,mouse,settings,pages}.log
+  cat "$work"/{welcome,panel,eq,mic,case,mouse,settings,pages}.log
   return $failed
 }
 

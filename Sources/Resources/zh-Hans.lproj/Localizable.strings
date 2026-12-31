@@ -7,6 +7,7 @@
 "15s" = "15 秒";
 "360 Audio" = "360 音频";
 "5s" = "5 秒";
+"A good seal gives you better bass and less noise." = "贴合良好可改善低音并减少噪音。";
 "About" = "关于";
 "About %@ h left" = "剩余约 %@ 小时";
 "Adapt sound" = "适配声音";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "降低背景噪音";
 "Balance" = "平衡";
 "Bass Boost" = "低音增强";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "电量、噪音控制和声音，尽在菜单栏。请先允许蓝牙。";
 "Battery" = "电池";
 "Battery alerts" = "电池提醒";
 "Battery refresh could not be sent" = "无法刷新电量";
@@ -51,6 +53,7 @@
 "Black" = "黑色";
 "Blue" = "蓝色";
 "Bluetooth access is off" = "蓝牙访问已关闭";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "蓝牙访问已关闭。请在“隐私与安全性”→“蓝牙”中打开 MyBuds。";
 "Bluetooth automation" = "蓝牙自动化";
 "Bluetooth is off" = "蓝牙已关闭";
 "Bluetooth is off. Please turn it on." = "蓝牙已关闭。请将其打开。";
@@ -83,6 +86,7 @@
 "Checking…" = "正在检查…";
 "Choose" = "选择";
 "Choose Allow in the macOS Bluetooth dialog." = "在 macOS 蓝牙对话框中选择“允许”。";
+"Choose Allow in the macOS dialog." = "在 macOS 对话框中选择“允许”。";
 "Choose another preset or edit Custom." = "选择其他预设或编辑“自定义”。";
 "Choose your earbuds" = "选择你的耳机";
 "Clear" = "清晰";
@@ -94,6 +98,7 @@
 "Connected. %@" = "已连接。%@";
 "Connecting…" = "正在连接…";
 "Connection help" = "连接帮助";
+"Continue" = "继续";
 "Controls" = "控制";
 "Copied" = "已复制";
 "Copies the model, software versions and connection events. Review before sharing." = "拷贝型号、软件版本和连接事件。分享前请先检查。";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "从这台 Mac 断开";
 "Disconnected" = "未连接";
 "Disconnected from Mac" = "已从 Mac 断开";
+"Do they fit well?" = "佩戴合适吗？";
 "Double pinch for next track" = "捏两下播放下一首";
 "Drag to adjust" = "拖移以调整";
 "Dual connection off" = "双重连接已关闭";
@@ -230,6 +236,7 @@
 "Opens the panel" = "打开面板";
 "Out of ear" = "未佩戴";
 "Pair your Buds in Bluetooth settings first." = "请先在蓝牙设置中配对 Buds。";
+"Pair your earbuds in Bluetooth settings, then open the case." = "请在蓝牙设置中配对耳机，然后打开充电盒。";
 "Pause audio while the Buds mic is on" = "使用 Buds 麦克风时暂停音频";
 "Pause when an earbud is removed" = "取下耳机时暂停";
 "Pinch and hold" = "捏住不放";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "通话时听到自己的声音";
 "Silver" = "银色";
 "Siren detection" = "警报声检测";
+"Skip setup" = "跳过设置";
 "Skip this version" = "跳过此版本";
 "Soft" = "柔和";
 "Software version" = "软件版本";
@@ -320,9 +328,11 @@
 "Treble Boost" = "高音增强";
 "Triple pinch for previous track" = "捏三下播放上一首";
 "Try again" = "重试";
+"Try another ear tip size, or turn the earbud slightly." = "试试其他尺寸的耳塞，或稍微转动耳机。";
 "Try controls" = "试用控制";
 "Try it" = "试一试";
 "Turn off open on connection" = "关闭“连接时打开”";
+"Turn on Bluetooth to connect your earbuds." = "打开蓝牙以连接耳机。";
 "Turn on Bluetooth to connect your Galaxy Buds." = "打开蓝牙以连接 Galaxy Buds。";
 "Turn on Seamless earbud connection" = "请打开“无缝耳机连接”";
 "Unrecognized Buds status. Controls unavailable." = "无法识别 Buds 状态，控制不可用。";
@@ -341,7 +351,10 @@
 "Waiting…" = "正在等待…";
 "Wear an earbud to switch" = "佩戴耳机后可切换";
 "Wear both earbuds for all modes." = "佩戴两只耳机可使用全部模式。";
+"Welcome to MyBuds" = "欢迎使用 MyBuds";
 "White" = "白色";
+"Your %@ are connected and ready." = "%@ 已连接，可以使用了。";
+"Your %@ are connected. Let’s set them up in a minute." = "%@ 已连接。只需一分钟即可完成设置。";
 "Your earbuds are in good shape" = "你的耳机状态良好";
 "Your earbuds are too warm. Let them cool down." = "耳机过热，请让它们冷却。";
 "Your earbuds are warm" = "你的耳机有点热";

@@ -56,6 +56,10 @@ enum PreviewRenderer {
                     render(MenuPopoverView(bluetooth: live) {},
                            name: "case-\(name)-\(suffix)", appearance: appearance, into: directory)
                 }
+                for step in Welcome.Step.allCases {
+                    render(MenuPopoverView(bluetooth: bluetooth, welcome: Welcome(step: step)) {},
+                           name: "welcome-\(step)-\(suffix)", appearance: appearance, into: directory)
+                }
                 render(BatteryHealthView(bluetooth: bluetooth, onBack: {}, showsDetails: true).modifier(PanelChrome()),
                        name: "health-details-\(suffix)", appearance: appearance, into: directory)
                 render(DashboardView(bluetooth: bluetooth, page: .general).modifier(PanelChrome()),
@@ -103,6 +107,8 @@ enum PreviewRenderer {
                 standard.enterDemoMode(model: .buds4)
                 render(MenuPopoverView(bluetooth: standard) {},
                        name: "standard-status-\(suffix)", appearance: appearance, into: directory)
+                render(MenuPopoverView(bluetooth: standard, welcome: Welcome(step: .connect)) {},
+                       name: "welcome-standard-\(suffix)", appearance: appearance, into: directory)
                 standard.enableBuds4Controls()
                 standard.status.noiseControlMode = .ambient
                 standard.status.ambientSoundVolume = 1
