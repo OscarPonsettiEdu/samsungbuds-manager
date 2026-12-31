@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Bluetoothトリガーを追加";
 "Adjust fit" = "装着を調整";
 "All four modes" = "4つのモードすべて";
-"All Settings" = "設定";
 "Allow Bluetooth" = "Bluetoothを許可";
 "Allow Bluetooth to see battery levels and adjust sound." = "Bluetoothを許可すると、バッテリーの確認とサウンドの調整ができます。";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "「ログイン項目と機能拡張」でMyBudsを許可すると設定が完了します。";
@@ -120,7 +119,6 @@
 "Dual connection off" = "デュアル接続はオフ";
 "Duration" = "時間";
 "Dynamic" = "ダイナミック";
-"Earbud controls" = "イヤホン操作";
 "Earbud fit test" = "装着テスト";
 "Earbud preferences" = "イヤホンの設定";
 "Earbud voice commands" = "イヤホンの音声コマンド";
@@ -144,6 +142,7 @@
 "Full" = "満充電";
 "Galaxy Buds battery low" = "Galaxy Budsのバッテリー残量低下";
 "Gaming mode" = "ゲームモード";
+"General" = "一般";
 "Give them a few minutes to cool down." = "数分間、冷ましてください。";
 "Gold" = "ゴールド";
 "Good seal" = "よく装着できています";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "MacとGalaxyスマートフォン";
 "Mac has audio focus" = "Macが音声を使用中";
 "Mac in background" = "Macはバックグラウンド";
-"Mac preferences" = "Macの環境設定";
 "Mac ready" = "Mac準備完了";
 "Mac setup declined" = "Macの設定が拒否されました";
 "Main earbud" = "メインのイヤホン";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "つまんで再生／一時停止";
 "Pink" = "ピンク";
 "Play a sound for up to 15 seconds." = "最大15秒間、音を鳴らします。";
+"Play a sound on your earbuds" = "イヤホンで音を鳴らす";
 "Play sound" = "音を鳴らす";
 "Playback" = "再生";
 "Playing a sound on your earbuds." = "イヤホンで音を再生しています。";
@@ -297,7 +296,6 @@
 "Soft" = "ソフト";
 "Software version" = "ソフトウェアバージョン";
 "Sound" = "サウンド";
-"Sound & ANC" = "サウンドと ANC";
 "Sound profile" = "サウンドプロファイル";
 "Start preview" = "プレビューを開始";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "「Budsのマイク使用中はオーディオを一時停止」がオンの間はオフのままです。";

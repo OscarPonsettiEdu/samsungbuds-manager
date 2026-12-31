@@ -17,7 +17,6 @@
 "Add the Bluetooth trigger" = "Añade el activador de Bluetooth";
 "Adjust fit" = "Ajustar";
 "All four modes" = "Los cuatro modos";
-"All Settings" = "Ajustes";
 "Allow Bluetooth" = "Permitir Bluetooth";
 "Allow Bluetooth to see battery levels and adjust sound." = "Permite Bluetooth para ver la batería y ajustar el sonido.";
 "Allow MyBuds in Login Items & Extensions to finish setup." = "Permite MyBuds en Ítems de inicio y extensiones para terminar la configuración.";
@@ -120,7 +119,6 @@
 "Dual connection off" = "Conexión doble desactivada";
 "Duration" = "Duración";
 "Dynamic" = "Dinámico";
-"Earbud controls" = "Controles del auricular";
 "Earbud fit test" = "Prueba de ajuste";
 "Earbud preferences" = "Preferencias de los auriculares";
 "Earbud voice commands" = "Comandos de voz de los auriculares";
@@ -144,6 +142,7 @@
 "Full" = "Lleno";
 "Galaxy Buds battery low" = "Batería baja en los Galaxy Buds";
 "Gaming mode" = "Modo juego";
+"General" = "General";
 "Give them a few minutes to cool down." = "Deja que se enfríen unos minutos.";
 "Gold" = "Dorado";
 "Good seal" = "Buen ajuste";
@@ -185,7 +184,6 @@
 "Mac & Galaxy phone" = "Mac y teléfono Galaxy";
 "Mac has audio focus" = "El Mac tiene el audio";
 "Mac in background" = "Mac en segundo plano";
-"Mac preferences" = "Preferencias del Mac";
 "Mac ready" = "Mac listo";
 "Mac setup declined" = "Configuración del Mac rechazada";
 "Main earbud" = "Auricular principal";
@@ -238,6 +236,7 @@
 "Pinch to play or pause" = "Pellizcar para reproducir o pausar";
 "Pink" = "Rosa";
 "Play a sound for up to 15 seconds." = "Reproduce un sonido durante 15 segundos como máximo.";
+"Play a sound on your earbuds" = "Reproducir un sonido en los auriculares";
 "Play sound" = "Reproducir sonido";
 "Playback" = "Reproducción";
 "Playing a sound on your earbuds." = "Reproduciendo un sonido en tus auriculares.";
@@ -297,7 +296,6 @@
 "Soft" = "Suave";
 "Software version" = "Versión de software";
 "Sound" = "Sonido";
-"Sound & ANC" = "Sonido y ANC";
 "Sound profile" = "Perfil de sonido";
 "Start preview" = "Iniciar vista previa";
 "Stays off while “Pause audio while the Buds mic is on” is enabled." = "Permanece desactivado mientras «Pausar el audio con el micrófono de los Buds activo» esté activado.";

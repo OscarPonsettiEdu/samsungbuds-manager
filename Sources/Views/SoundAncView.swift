@@ -8,11 +8,34 @@ struct SoundAncView: View {
     @Bindable var bluetooth: BluetoothManager
     let onBack: () -> Void
 
+    @State private var showsEqualizer = false
+
     private var status: BudsStatus { bluetooth.status }
     private var tint: Color { .accentColor }
 
     var body: some View {
-        DetailPage(title: "Sound & ANC", onBack: onBack) {
+        if showsEqualizer {
+            EqualizerView(bluetooth: bluetooth) { showsEqualizer = false }
+        } else {
+            settings
+        }
+    }
+
+    private var settings: some View {
+        DetailPage(title: "Sound", onBack: onBack) {
+            GlassSection {
+                Button { showsEqualizer = true } label: {
+                    GlassRow(title: "Equalizer", icon: "slider.vertical.3") {
+                        if let curve = status.curve {
+                            EQLine(bands: curve).stroke(Color.buds, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+                                .frame(width: 48, height: 22).accessibilityHidden(true)
+                        }
+                        Text(status.equalizerPreset.displayName).foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                    }
+                }.buttonStyle(GlassRowButtonStyle())
+            }
+            GlassDivider()
             if bluetooth.extraFeatures, let pair = status.settings.effects {
                 GlassSection(title: "Media playback") {
                     GlassToggleRow(title: "Boost dialogue", isOn: pair.first) { bluetooth.setEffect(dialogue: $0) }
