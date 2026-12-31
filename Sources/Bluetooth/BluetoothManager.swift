@@ -840,8 +840,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     func endSession() {
         caseFollowUp?.cancel()
         eqCheck?.cancel()
-        // Tell the earbuds while the channel may still be open, then forget it.
+        // Tell the earbuds while the channel may still be open, then forget both.
         findMyBuds(start: false)
+        if fitTestActive { setFitTest(active: false) }
         multipoint.stop()
         batteryRefreshTask?.cancel()
         batteryRefreshTask = nil
@@ -1354,6 +1355,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
     }
 
+    private(set) var fitTestActive = false
+
     /// Starts/stops the earbud fit (seal) test. Results arrive via id 158.
     /// Clears the previous result on start; keeps it on stop so the user can
     /// read the final result.
@@ -1362,7 +1365,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             status.fitLeft = .unknown
             status.fitRight = .unknown
         }
-        sendMessage(SppMessage(messageId: .checkFitOfEarbuds, payload: Data([active ? 1 : 0])))
+        let sent = sendMessage(SppMessage(messageId: .checkFitOfEarbuds, payload: Data([active ? 1 : 0])))
+        fitTestActive = active && sent
     }
 
     // MARK: - Private

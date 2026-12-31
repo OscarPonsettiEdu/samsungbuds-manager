@@ -7,6 +7,7 @@
 "15s" = "15秒";
 "360 Audio" = "360オーディオ";
 "5s" = "5秒";
+"A good seal gives you better bass and less noise." = "しっかり密着すると低音が良くなり、騒音も減ります。";
 "About" = "情報";
 "About %@ h left" = "残り約%@時間";
 "Adapt sound" = "サウンドを最適化";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "背景ノイズの低減";
 "Balance" = "バランス";
 "Bass Boost" = "低音強調";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "バッテリー、ノイズコントロール、サウンドをメニューバーで。まずBluetoothを許可してください。";
 "Battery" = "バッテリー";
 "Battery alerts" = "バッテリー通知";
 "Battery refresh could not be sent" = "バッテリーを更新できませんでした";
@@ -51,6 +53,7 @@
 "Black" = "ブラック";
 "Blue" = "ブルー";
 "Bluetooth access is off" = "Bluetoothへのアクセスがオフです";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "Bluetoothへのアクセスがオフです。プライバシーとセキュリティ → Bluetooth でMyBudsをオンにしてください。";
 "Bluetooth automation" = "Bluetoothオートメーション";
 "Bluetooth is off" = "Bluetoothがオフです";
 "Bluetooth is off. Please turn it on." = "Bluetooth がオフです。オンにしてください。";
@@ -83,6 +86,7 @@
 "Checking…" = "確認中…";
 "Choose" = "選択";
 "Choose Allow in the macOS Bluetooth dialog." = "macOSのBluetoothの画面で「許可」を選んでください。";
+"Choose Allow in the macOS dialog." = "macOSの画面で「許可」を選んでください。";
 "Choose another preset or edit Custom." = "別のプリセットを選ぶか、カスタムを編集してください。";
 "Choose your earbuds" = "イヤホンを選択";
 "Clear" = "クリア";
@@ -94,6 +98,7 @@
 "Connected. %@" = "接続済み。%@";
 "Connecting…" = "接続中…";
 "Connection help" = "接続のヘルプ";
+"Continue" = "続ける";
 "Controls" = "コントロール";
 "Copied" = "コピーしました";
 "Copies the model, software versions and connection events. Review before sharing." = "モデル、ソフトウェアバージョン、接続イベントをコピーします。共有する前に確認してください。";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "このMacから切断";
 "Disconnected" = "未接続";
 "Disconnected from Mac" = "Macから切断しました";
+"Do they fit well?" = "しっかり装着できていますか？";
 "Double pinch for next track" = "2回つまむと次の曲";
 "Drag to adjust" = "ドラッグして調整";
 "Dual connection off" = "デュアル接続はオフ";
@@ -230,6 +236,7 @@
 "Opens the panel" = "パネルを開きます";
 "Out of ear" = "未装着";
 "Pair your Buds in Bluetooth settings first." = "先にBluetooth設定でBudsをペアリングしてください。";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Bluetooth設定でイヤホンをペアリングし、ケースを開いてください。";
 "Pause audio while the Buds mic is on" = "Budsのマイク使用中はオーディオを一時停止";
 "Pause when an earbud is removed" = "イヤホンを外したら一時停止";
 "Pinch and hold" = "つまんで長押し";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "自分の声を聞く";
 "Silver" = "シルバー";
 "Siren detection" = "サイレン検知";
+"Skip setup" = "設定をスキップ";
 "Skip this version" = "このバージョンをスキップ";
 "Soft" = "ソフト";
 "Software version" = "ソフトウェアバージョン";
@@ -320,9 +328,11 @@
 "Treble Boost" = "高音強調";
 "Triple pinch for previous track" = "3回つまむと前の曲";
 "Try again" = "再試行";
+"Try another ear tip size, or turn the earbud slightly." = "別のサイズのイヤーチップを試すか、イヤホンを少し回してください。";
 "Try controls" = "コントロールを試す";
 "Try it" = "試す";
 "Turn off open on connection" = "「接続時に開く」をオフにする";
+"Turn on Bluetooth to connect your earbuds." = "イヤホンを接続するにはBluetoothをオンにしてください。";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Galaxy Budsを接続するにはBluetoothをオンにしてください。";
 "Turn on Seamless earbud connection" = "「シームレスなイヤホン接続」をオンにしてください";
 "Unrecognized Buds status. Controls unavailable." = "Budsの状態を認識できません。コントロールは使えません。";
@@ -341,7 +351,10 @@
 "Waiting…" = "待機中…";
 "Wear an earbud to switch" = "切り替えるには装着してください";
 "Wear both earbuds for all modes." = "すべてのモードを使うには両方装着してください。";
+"Welcome to MyBuds" = "MyBuds へようこそ";
 "White" = "ホワイト";
+"Your %@ are connected and ready." = "%@を接続しました。すぐに使えます。";
+"Your %@ are connected. Let’s set them up in a minute." = "%@を接続しました。1分で設定しましょう。";
 "Your earbuds are in good shape" = "イヤホンの状態は良好です";
 "Your earbuds are too warm. Let them cool down." = "イヤホンが熱くなりすぎています。冷ましてください。";
 "Your earbuds are warm" = "イヤホンが熱くなっています";

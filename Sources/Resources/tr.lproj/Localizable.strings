@@ -7,6 +7,7 @@
 "15s" = "15 sn";
 "360 Audio" = "360 Ses";
 "5s" = "5 sn";
+"A good seal gives you better bass and less noise." = "İyi oturan uçlar bası güçlendirir, gürültüyü azaltır.";
 "About" = "Hakkında";
 "About %@ h left" = "Yaklaşık %@ sa kaldı";
 "Adapt sound" = "Sesi uyarla";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "Arka plan gürültüsünü azaltma";
 "Balance" = "Denge";
 "Bass Boost" = "Bas Artırma";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "Pil, gürültü kontrolü ve ses menü çubuğunda. Başlamak için Bluetooth’a izin ver.";
 "Battery" = "Pil";
 "Battery alerts" = "Pil uyarıları";
 "Battery refresh could not be sent" = "Pil yenileme isteği gönderilemedi";
@@ -51,6 +53,7 @@
 "Black" = "Siyah";
 "Blue" = "Mavi";
 "Bluetooth access is off" = "Bluetooth erişimi kapalı";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "Bluetooth erişimi kapalı. Gizlilik ve Güvenlik → Bluetooth bölümünde MyBuds’ı aç.";
 "Bluetooth automation" = "Bluetooth otomasyonu";
 "Bluetooth is off" = "Bluetooth kapalı";
 "Bluetooth is off. Please turn it on." = "Bluetooth kapalı. Lütfen açın.";
@@ -83,6 +86,7 @@
 "Checking…" = "Denetleniyor…";
 "Choose" = "Seç";
 "Choose Allow in the macOS Bluetooth dialog." = "macOS Bluetooth penceresinde İzin Ver’i seç.";
+"Choose Allow in the macOS dialog." = "macOS penceresinde İzin Ver’i seç.";
 "Choose another preset or edit Custom." = "Başka bir ön ayar seç veya Özel’i düzenle.";
 "Choose your earbuds" = "Kulaklıklarını seç";
 "Clear" = "Berrak";
@@ -94,6 +98,7 @@
 "Connected. %@" = "Bağlı. %@";
 "Connecting…" = "Bağlanıyor…";
 "Connection help" = "Bağlantı yardımı";
+"Continue" = "Devam";
 "Controls" = "Denetimler";
 "Copied" = "Kopyalandı";
 "Copies the model, software versions and connection events. Review before sharing." = "Modeli, yazılım sürümlerini ve bağlantı olaylarını kopyalar. Paylaşmadan önce gözden geçir.";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "Bu Mac’ten ayır";
 "Disconnected" = "Bağlı değil";
 "Disconnected from Mac" = "Mac bağlantısı kesildi";
+"Do they fit well?" = "İyi oturuyor mu?";
 "Double pinch for next track" = "Sonraki parça için iki kez sık";
 "Drag to adjust" = "Ayarlamak için sürükle";
 "Dual connection off" = "Çift bağlantı kapalı";
@@ -230,6 +236,7 @@
 "Opens the panel" = "Paneli açar";
 "Out of ear" = "Kulakta değil";
 "Pair your Buds in Bluetooth settings first." = "Önce Bluetooth ayarlarında Buds’ını eşle.";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Kulaklıklarını Bluetooth ayarlarında eşle, sonra kutuyu aç.";
 "Pause audio while the Buds mic is on" = "Buds mikrofonu açıkken sesi duraklat";
 "Pause when an earbud is removed" = "Kulaklık çıkarılınca duraklat";
 "Pinch and hold" = "Sık ve basılı tut";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "Kendi sesini duy";
 "Silver" = "Gümüş";
 "Siren detection" = "Siren algılama";
+"Skip setup" = "Kurulumu atla";
 "Skip this version" = "Bu sürümü atla";
 "Soft" = "Yumuşak";
 "Software version" = "Yazılım sürümü";
@@ -320,9 +328,11 @@
 "Treble Boost" = "Tiz Artırma";
 "Triple pinch for previous track" = "Önceki parça için üç kez sık";
 "Try again" = "Yeniden dene";
+"Try another ear tip size, or turn the earbud slightly." = "Başka bir uç boyutu dene veya kulaklığı hafifçe çevir.";
 "Try controls" = "Denetimleri dene";
 "Try it" = "Dene";
 "Turn off open on connection" = "Bağlanınca açmayı kapat";
+"Turn on Bluetooth to connect your earbuds." = "Kulaklıklarını bağlamak için Bluetooth’u aç.";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Galaxy Buds’ını bağlamak için Bluetooth’u aç.";
 "Turn on Seamless earbud connection" = "Kesintisiz kulaklık bağlantısını aç";
 "Unrecognized Buds status. Controls unavailable." = "Buds durumu tanınmadı. Denetimler kullanılamıyor.";
@@ -341,7 +351,10 @@
 "Waiting…" = "Bekleniyor…";
 "Wear an earbud to switch" = "Değiştirmek için kulaklık tak";
 "Wear both earbuds for all modes." = "Tüm modlar için iki kulaklığı da tak.";
+"Welcome to MyBuds" = "MyBuds'e Hoş Geldiniz";
 "White" = "Beyaz";
+"Your %@ are connected and ready." = "%@ bağlandı ve kullanıma hazır.";
+"Your %@ are connected. Let’s set them up in a minute." = "%@ bağlandı. Bir dakikada ayarlayalım.";
 "Your earbuds are in good shape" = "Kulaklıkların iyi durumda";
 "Your earbuds are too warm. Let them cool down." = "Kulaklıkların çok ısındı. Soğumalarını bekle.";
 "Your earbuds are warm" = "Kulaklıkların ısınmış";

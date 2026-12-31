@@ -7,6 +7,7 @@
 "15s" = "15 s";
 "360 Audio" = "Audio 360";
 "5s" = "5 s";
+"A good seal gives you better bass and less noise." = "Un buen ajuste mejora los graves y reduce el ruido.";
 "About" = "Información";
 "About %@ h left" = "Quedan unas %@ h";
 "Adapt sound" = "Adaptar sonido";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "Reducción del ruido de fondo";
 "Balance" = "Balance";
 "Bass Boost" = "Refuerzo de graves";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "Baterías, control de ruido y sonido, en la barra de menús. Permite Bluetooth para empezar.";
 "Battery" = "Batería";
 "Battery alerts" = "Avisos de batería";
 "Battery refresh could not be sent" = "No se pudo actualizar la batería";
@@ -51,6 +53,7 @@
 "Black" = "Negro";
 "Blue" = "Azul";
 "Bluetooth access is off" = "El acceso a Bluetooth está desactivado";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "El acceso a Bluetooth está desactivado. Activa MyBuds en Privacidad y seguridad → Bluetooth.";
 "Bluetooth automation" = "Automatización de Bluetooth";
 "Bluetooth is off" = "Bluetooth está desactivado";
 "Bluetooth is off. Please turn it on." = "El Bluetooth está apagado. Por favor, actívalo.";
@@ -83,6 +86,7 @@
 "Checking…" = "Comprobando…";
 "Choose" = "Elegir";
 "Choose Allow in the macOS Bluetooth dialog." = "Elige Permitir en el aviso de Bluetooth de macOS.";
+"Choose Allow in the macOS dialog." = "Elige Permitir en el aviso de macOS.";
 "Choose another preset or edit Custom." = "Elige otro preajuste o edita Personalizado.";
 "Choose your earbuds" = "Elige tus auriculares";
 "Clear" = "Claro";
@@ -94,6 +98,7 @@
 "Connected. %@" = "Conectado. %@";
 "Connecting…" = "Conectando…";
 "Connection help" = "Ayuda de conexión";
+"Continue" = "Continuar";
 "Controls" = "Controles";
 "Copied" = "Copiado";
 "Copies the model, software versions and connection events. Review before sharing." = "Copia el modelo, las versiones de software y los eventos de conexión. Revísalo antes de compartirlo.";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "Desconectar de este Mac";
 "Disconnected" = "Desconectado";
 "Disconnected from Mac" = "Desconectado del Mac";
+"Do they fit well?" = "¿Te quedan bien?";
 "Double pinch for next track" = "Dos pellizcos para la pista siguiente";
 "Drag to adjust" = "Arrastra para ajustar";
 "Dual connection off" = "Conexión doble desactivada";
@@ -230,6 +236,7 @@
 "Opens the panel" = "Abre el panel";
 "Out of ear" = "Sin poner";
 "Pair your Buds in Bluetooth settings first." = "Enlaza primero tus Buds en los ajustes de Bluetooth.";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Enlaza tus auriculares en los ajustes de Bluetooth y abre el estuche.";
 "Pause audio while the Buds mic is on" = "Pausar el audio con el micrófono de los Buds activo";
 "Pause when an earbud is removed" = "Pausar al quitarte un auricular";
 "Pinch and hold" = "Pellizcar y mantener";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "Escuchar tu voz";
 "Silver" = "Plateado";
 "Siren detection" = "Detección de sirenas";
+"Skip setup" = "Omitir configuración";
 "Skip this version" = "Omitir esta versión";
 "Soft" = "Suave";
 "Software version" = "Versión de software";
@@ -320,9 +328,11 @@
 "Treble Boost" = "Refuerzo de agudos";
 "Triple pinch for previous track" = "Tres pellizcos para la pista anterior";
 "Try again" = "Reintentar";
+"Try another ear tip size, or turn the earbud slightly." = "Prueba otra talla de almohadilla o gira un poco el auricular.";
 "Try controls" = "Probar controles";
 "Try it" = "Pruébalo";
 "Turn off open on connection" = "Desactivar la apertura al conectar";
+"Turn on Bluetooth to connect your earbuds." = "Activa Bluetooth para conectar tus auriculares.";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Activa Bluetooth para conectar tus Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Activa Conexión fluida de los auriculares";
 "Unrecognized Buds status. Controls unavailable." = "Estado de los Buds no reconocido. Controles no disponibles.";
@@ -341,7 +351,10 @@
 "Waiting…" = "Esperando…";
 "Wear an earbud to switch" = "Ponte un auricular para cambiar";
 "Wear both earbuds for all modes." = "Ponte los dos auriculares para usar todos los modos.";
+"Welcome to MyBuds" = "Bienvenido a MyBuds";
 "White" = "Blanco";
+"Your %@ are connected and ready." = "Tus %@ están conectados y listos.";
+"Your %@ are connected. Let’s set them up in a minute." = "Tus %@ están conectados. Vamos a configurarlos en un minuto.";
 "Your earbuds are in good shape" = "Tus auriculares están en buen estado";
 "Your earbuds are too warm. Let them cool down." = "Tus auriculares están demasiado calientes. Deja que se enfríen.";
 "Your earbuds are warm" = "Tus auriculares están calientes";

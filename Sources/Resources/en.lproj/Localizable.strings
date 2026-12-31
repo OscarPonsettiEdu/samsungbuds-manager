@@ -7,6 +7,7 @@
 "15s" = "15s";
 "360 Audio" = "360 Audio";
 "5s" = "5s";
+"A good seal gives you better bass and less noise." = "A good seal gives you better bass and less noise.";
 "About" = "About";
 "About %@ h left" = "About %@ h left";
 "Adapt sound" = "Adapt sound";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "Background noise reduction";
 "Balance" = "Balance";
 "Bass Boost" = "Bass Boost";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin.";
 "Battery" = "Battery";
 "Battery alerts" = "Battery alerts";
 "Battery refresh could not be sent" = "Battery refresh could not be sent";
@@ -51,6 +53,7 @@
 "Black" = "Black";
 "Blue" = "Blue";
 "Bluetooth access is off" = "Bluetooth access is off";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth.";
 "Bluetooth automation" = "Bluetooth automation";
 "Bluetooth is off" = "Bluetooth is off";
 "Bluetooth is off. Please turn it on." = "Bluetooth is off. Please turn it on.";
@@ -83,6 +86,7 @@
 "Checking…" = "Checking…";
 "Choose" = "Choose";
 "Choose Allow in the macOS Bluetooth dialog." = "Choose Allow in the macOS Bluetooth dialog.";
+"Choose Allow in the macOS dialog." = "Choose Allow in the macOS dialog.";
 "Choose another preset or edit Custom." = "Choose another preset or edit Custom.";
 "Choose your earbuds" = "Choose your earbuds";
 "Clear" = "Clear";
@@ -94,6 +98,7 @@
 "Connected. %@" = "Connected. %@";
 "Connecting…" = "Connecting…";
 "Connection help" = "Connection help";
+"Continue" = "Continue";
 "Controls" = "Controls";
 "Copied" = "Copied";
 "Copies the model, software versions and connection events. Review before sharing." = "Copies the model, software versions and connection events. Review before sharing.";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "Disconnect from this Mac";
 "Disconnected" = "Disconnected";
 "Disconnected from Mac" = "Disconnected from Mac";
+"Do they fit well?" = "Do they fit well?";
 "Double pinch for next track" = "Double pinch for next track";
 "Drag to adjust" = "Drag to adjust";
 "Dual connection off" = "Dual connection off";
@@ -230,6 +236,7 @@
 "Opens the panel" = "Opens the panel";
 "Out of ear" = "Out of ear";
 "Pair your Buds in Bluetooth settings first." = "Pair your Buds in Bluetooth settings first.";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Pair your earbuds in Bluetooth settings, then open the case.";
 "Pause audio while the Buds mic is on" = "Pause audio while the Buds mic is on";
 "Pause when an earbud is removed" = "Pause when an earbud is removed";
 "Pinch and hold" = "Pinch and hold";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "Sidetone (own voice)";
 "Silver" = "Silver";
 "Siren detection" = "Siren detection";
+"Skip setup" = "Skip setup";
 "Skip this version" = "Skip this version";
 "Soft" = "Soft";
 "Software version" = "Software version";
@@ -320,9 +328,11 @@
 "Treble Boost" = "Treble Boost";
 "Triple pinch for previous track" = "Triple pinch for previous track";
 "Try again" = "Try again";
+"Try another ear tip size, or turn the earbud slightly." = "Try another ear tip size, or turn the earbud slightly.";
 "Try controls" = "Try controls";
 "Try it" = "Try it";
 "Turn off open on connection" = "Turn off open on connection";
+"Turn on Bluetooth to connect your earbuds." = "Turn on Bluetooth to connect your earbuds.";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Turn on Bluetooth to connect your Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Turn on Seamless earbud connection";
 "Unrecognized Buds status. Controls unavailable." = "Unrecognized Buds status. Controls unavailable.";
@@ -341,7 +351,10 @@
 "Waiting…" = "Waiting…";
 "Wear an earbud to switch" = "Wear an earbud to switch";
 "Wear both earbuds for all modes." = "Wear both earbuds for all modes.";
+"Welcome to MyBuds" = "Welcome to MyBuds";
 "White" = "White";
+"Your %@ are connected and ready." = "Your %@ are connected and ready.";
+"Your %@ are connected. Let’s set them up in a minute." = "Your %@ are connected. Let’s set them up in a minute.";
 "Your earbuds are in good shape" = "Your earbuds are in good shape";
 "Your earbuds are too warm. Let them cool down." = "Your earbuds are too warm. Let them cool down.";
 "Your earbuds are warm" = "Your earbuds are warm";

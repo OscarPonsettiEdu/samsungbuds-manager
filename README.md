@@ -58,6 +58,8 @@ For everyday use, quit MyBuds and move the built app to your Applications folder
 2. Open MyBuds and choose **Allow Bluetooth** if prompted. If access was denied, enable MyBuds under **System Settings → Privacy & Security → Bluetooth**.
 3. Click the menu bar earbuds to see the panel. Right-click or Control-click for a menu of listening modes and EQ presets. **Settings** has four entries: Sound, Controls, Battery and General.
 
+On a new Mac, a short welcome connects your earbuds. On the Buds4 Pro it also offers the ear tip fit test. You can skip it. It does not appear if MyBuds already knows a pair.
+
 ### Updating an older installation
 
 **On 1.4.0 or earlier?** [Install 1.4.2](https://mybuds-mac.vercel.app/#install) to get future update notices. Earlier copies cannot receive them.
@@ -147,7 +149,7 @@ The Mac can identify a paired Buds4 by name, check the reported ear type and dev
 
 Device testing focused on SM-R640 firmware R640XXU0AZD2. The Mac uses the paired Bluetooth control channel. A device reply confirms a setting, not its acoustic performance.
 
-- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts, the battery details and resuming paused music when MyBuds quits are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
+- The lid animation was seen working with a physical Buds4 Pro. Custom EQ recovery, time left, the charged and left-out alerts, the battery details, the welcome and resuming paused music when MyBuds quits are covered by offline tests, simulated earbuds and previews, and still need a check on physical earbuds.
 - Dialogue boost and loudness normalization were read back across reconnects. Their audible effect on Mac playback has not been measured.
 - The Buds acknowledged changing the head-tracking flag. The Mac received live orientation data. The spatial switches do not add Samsung's system-wide 360 Audio renderer.
 - Gaming mode and nod or shake shortcuts are experimental. The UI indicates the request. Latency improvements and gesture recognition remain unverified.

@@ -7,6 +7,7 @@
 "15s" = "15 с";
 "360 Audio" = "Аудио 360";
 "5s" = "5 с";
+"A good seal gives you better bass and less noise." = "Плотная посадка улучшает басы и снижает шум.";
 "About" = "О наушниках";
 "About %@ h left" = "Осталось около %@ ч";
 "Adapt sound" = "Адаптация звука";
@@ -43,6 +44,7 @@
 "Background noise reduction" = "Снижение фонового шума";
 "Balance" = "Баланс";
 "Bass Boost" = "Усиление баса";
+"Batteries, noise control and sound, right in your menu bar. Allow Bluetooth to begin." = "Заряд, управление шумом и звук прямо в строке меню. Разрешите Bluetooth, чтобы начать.";
 "Battery" = "Аккумулятор";
 "Battery alerts" = "Уведомления о заряде";
 "Battery refresh could not be sent" = "Не удалось обновить заряд";
@@ -51,6 +53,7 @@
 "Black" = "Чёрный";
 "Blue" = "Синий";
 "Bluetooth access is off" = "Доступ к Bluetooth выключен";
+"Bluetooth access is off. Turn on MyBuds in Privacy & Security → Bluetooth." = "Доступ к Bluetooth выключен. Включите MyBuds в разделе Конфиденциальность и безопасность → Bluetooth.";
 "Bluetooth automation" = "Автоматизация Bluetooth";
 "Bluetooth is off" = "Bluetooth выключен";
 "Bluetooth is off. Please turn it on." = "Bluetooth выключен. Включите его.";
@@ -83,6 +86,7 @@
 "Checking…" = "Проверка…";
 "Choose" = "Выбрать";
 "Choose Allow in the macOS Bluetooth dialog." = "Нажмите «Разрешить» в окне Bluetooth macOS.";
+"Choose Allow in the macOS dialog." = "Нажмите «Разрешить» в окне macOS.";
 "Choose another preset or edit Custom." = "Выберите другой пресет или измените свой.";
 "Choose your earbuds" = "Выберите наушники";
 "Clear" = "Чистый";
@@ -94,6 +98,7 @@
 "Connected. %@" = "Подключено. %@";
 "Connecting…" = "Подключение…";
 "Connection help" = "Помощь с подключением";
+"Continue" = "Продолжить";
 "Controls" = "Управление";
 "Copied" = "Скопировано";
 "Copies the model, software versions and connection events. Review before sharing." = "Копирует модель, версии ПО и события подключения. Проверьте перед отправкой.";
@@ -114,6 +119,7 @@
 "Disconnect from this Mac" = "Отключить от этого Mac";
 "Disconnected" = "Отключён";
 "Disconnected from Mac" = "Отключено от Mac";
+"Do they fit well?" = "Хорошо сидят?";
 "Double pinch for next track" = "Двойное сжатие — следующий трек";
 "Drag to adjust" = "Перетащите для настройки";
 "Dual connection off" = "Двойное подключение выключено";
@@ -230,6 +236,7 @@
 "Opens the panel" = "Открывает панель";
 "Out of ear" = "Не в ухе";
 "Pair your Buds in Bluetooth settings first." = "Сначала выполните сопряжение Buds в настройках Bluetooth.";
+"Pair your earbuds in Bluetooth settings, then open the case." = "Выполните сопряжение в настройках Bluetooth, затем откройте футляр.";
 "Pause audio while the Buds mic is on" = "Ставить звук на паузу, когда включён микрофон Buds";
 "Pause when an earbud is removed" = "Пауза при снятии наушника";
 "Pinch and hold" = "Сжать и удерживать";
@@ -292,6 +299,7 @@
 "Sidetone (own voice)" = "Слышать свой голос";
 "Silver" = "Серебристый";
 "Siren detection" = "Распознавание сирен";
+"Skip setup" = "Пропустить настройку";
 "Skip this version" = "Пропустить эту версию";
 "Soft" = "Мягкий";
 "Software version" = "Версия ПО";
@@ -320,9 +328,11 @@
 "Treble Boost" = "Усиление высоких";
 "Triple pinch for previous track" = "Тройное сжатие — предыдущий трек";
 "Try again" = "Повторить";
+"Try another ear tip size, or turn the earbud slightly." = "Попробуйте другой размер насадки или слегка поверните наушник.";
 "Try controls" = "Попробовать управление";
 "Try it" = "Попробуйте";
 "Turn off open on connection" = "Выключить открытие при подключении";
+"Turn on Bluetooth to connect your earbuds." = "Включите Bluetooth, чтобы подключить наушники.";
 "Turn on Bluetooth to connect your Galaxy Buds." = "Включите Bluetooth, чтобы подключить Galaxy Buds.";
 "Turn on Seamless earbud connection" = "Включите бесшовное подключение наушников";
 "Unrecognized Buds status. Controls unavailable." = "Неизвестное состояние Buds. Управление недоступно.";
@@ -341,7 +351,10 @@
 "Waiting…" = "Ожидание…";
 "Wear an earbud to switch" = "Наденьте наушник для выбора";
 "Wear both earbuds for all modes." = "Для всех режимов наденьте оба наушника.";
+"Welcome to MyBuds" = "Добро пожаловать в MyBuds";
 "White" = "Белый";
+"Your %@ are connected and ready." = "Наушники %@ подключены и готовы к работе.";
+"Your %@ are connected. Let’s set them up in a minute." = "Наушники %@ подключены. Настроим их за минуту.";
 "Your earbuds are in good shape" = "Наушники в хорошем состоянии";
 "Your earbuds are too warm. Let them cool down." = "Наушники слишком нагрелись. Дайте им остыть.";
 "Your earbuds are warm" = "Наушники нагрелись";

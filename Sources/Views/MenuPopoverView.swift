@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuPopoverView: View {
     @Bindable var bluetooth: BluetoothManager
     var updates: AppUpdates = .shared
+    var welcome: Welcome = .shared
     let openDetail: () -> Void
     @State var equalizerHovered = false
     @State private var showOuter = false
@@ -49,7 +50,9 @@ struct MenuPopoverView: View {
 
     var body: some View {
         Group {
-            if showsShortcutsSetup {
+            if welcome.isShowing {
+                WelcomeView(bluetooth: bluetooth, welcome: welcome, connect: connect)
+            } else if showsShortcutsSetup {
                 ShortcutsSetupView { showsShortcutsSetup = false }
             } else if bluetooth.canControl, let page {
                 switch page {
