@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "Окружающий звук во время вызовов";
 "Ambient volume" = "Громкость окружения";
 "An alternative to Shortcuts" = "Альтернатива приложению «Быстрые команды»";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "Приложение удерживает Buds в режиме звонка. Закройте его, чтобы вернуть музыку.";
 "ANC" = "ANC";
 "ANC strength" = "Сила ANC";
 "Answer or end calls" = "Ответ и завершение вызова";
@@ -231,6 +232,7 @@
 "Opens the panel" = "Открывает панель";
 "Out of ear" = "Не в ухе";
 "Pair your Buds in Bluetooth settings first." = "Сначала выполните сопряжение Buds в настройках Bluetooth.";
+"Pause audio while the Buds mic is on" = "Ставить звук на паузу, когда включён микрофон Buds";
 "Pause when an earbud is removed" = "Пауза при снятии наушника";
 "Pinch and hold" = "Сжать и удерживать";
 "Pinch to play or pause" = "Сжатие — пуск или пауза";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "Требуется macOS 26 Tahoe или новее.";
 "Reset to flat" = "Сбросить до нуля";
 "Restore my custom EQ" = "Восстанавливать мой эквалайзер";
+"Resumes afterwards and keeps your noise control mode." = "Затем воспроизведение продолжится. Режим звука сохраняется.";
 "Retry Mac setup" = "Повторить настройку Mac";
 "Right" = "Правый";
 "Right battery" = "Заряд правого наушника";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "Звук и ANC";
 "Sound profile" = "Профиль звука";
 "Start preview" = "Начать просмотр";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "Остаётся выключенным, пока включён параметр «Ставить звук на паузу, когда включён микрофон Buds».";
 "Stereo balance" = "Стереобаланс";
 "Stop" = "Стоп";
 "Swipe to adjust volume" = "Смахивание — громкость";

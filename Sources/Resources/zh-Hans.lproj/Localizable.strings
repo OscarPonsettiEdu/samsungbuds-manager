@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "通话期间的环境音";
 "Ambient volume" = "环境音音量";
 "An alternative to Shortcuts" = "“快捷指令”的替代方式";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "有 App 使 Buds 保持通话音质。退出该 App 即可恢复音乐。";
 "ANC" = "ANC";
 "ANC strength" = "ANC 强度";
 "Answer or end calls" = "接听或结束通话";
@@ -231,6 +232,7 @@
 "Opens the panel" = "打开面板";
 "Out of ear" = "未佩戴";
 "Pair your Buds in Bluetooth settings first." = "请先在蓝牙设置中配对 Buds。";
+"Pause audio while the Buds mic is on" = "使用 Buds 麦克风时暂停音频";
 "Pause when an earbud is removed" = "取下耳机时暂停";
 "Pinch and hold" = "捏住不放";
 "Pinch to play or pause" = "捏一下播放或暂停";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "需要 macOS 26 Tahoe 或更高版本。";
 "Reset to flat" = "重置为平坦";
 "Restore my custom EQ" = "恢复我的自定义均衡器";
+"Resumes afterwards and keeps your noise control mode." = "结束后恢复播放，并保持所选的聆听模式。";
 "Retry Mac setup" = "重试 Mac 设置";
 "Right" = "右";
 "Right battery" = "右耳电量";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "声音与 ANC";
 "Sound profile" = "声音配置";
 "Start preview" = "开始预览";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "开启“使用 Buds 麦克风时暂停音频”时，此项保持关闭。";
 "Stereo balance" = "立体声平衡";
 "Stop" = "停止";
 "Swipe to adjust volume" = "轻扫调整音量";

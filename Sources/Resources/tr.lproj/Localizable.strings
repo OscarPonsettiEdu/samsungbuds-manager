@@ -29,6 +29,7 @@
 "Ambient sound during calls" = "Aramalarda ortam sesi";
 "Ambient volume" = "Ortam ses düzeyi";
 "An alternative to Shortcuts" = "Kestirmeler’e bir alternatif";
+"An app is keeping the Buds in call quality. Quit it to get your music back." = "Bir uygulama Buds’ı arama kalitesinde tutuyor. Müziğin dönmesi için uygulamadan çıkın.";
 "ANC" = "ANC";
 "ANC strength" = "ANC gücü";
 "Answer or end calls" = "Aramayı yanıtla veya bitir";
@@ -231,6 +232,7 @@
 "Opens the panel" = "Paneli açar";
 "Out of ear" = "Kulakta değil";
 "Pair your Buds in Bluetooth settings first." = "Önce Bluetooth ayarlarında Buds’ını eşle.";
+"Pause audio while the Buds mic is on" = "Buds mikrofonu açıkken sesi duraklat";
 "Pause when an earbud is removed" = "Kulaklık çıkarılınca duraklat";
 "Pinch and hold" = "Sık ve basılı tut";
 "Pinch to play or pause" = "Oynatmak veya duraklatmak için sık";
@@ -265,6 +267,7 @@
 "Requires macOS 26 Tahoe or later." = "macOS 26 Tahoe veya sonrası gerekir.";
 "Reset to flat" = "Düze sıfırla";
 "Restore my custom EQ" = "Özel EQ’mu geri yükle";
+"Resumes afterwards and keeps your noise control mode." = "Sonra devam eder ve dinleme modunuzu korur.";
 "Retry Mac setup" = "Mac kurulumunu yeniden dene";
 "Right" = "Sağ";
 "Right battery" = "Sağ pil";
@@ -297,6 +300,7 @@
 "Sound & ANC" = "Ses ve ANC";
 "Sound profile" = "Ses profili";
 "Start preview" = "Önizlemeyi başlat";
+"Stays off while “Pause audio while the Buds mic is on” is enabled." = "“Buds mikrofonu açıkken sesi duraklat” açıkken kapalı kalır.";
 "Stereo balance" = "Stereo dengesi";
 "Stop" = "Durdur";
 "Swipe to adjust volume" = "Ses düzeyi için kaydır";
