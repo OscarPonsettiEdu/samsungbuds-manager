@@ -370,6 +370,44 @@ final class FakePlayer: @unchecked Sendable {
     print("PASS · paused music comes back when the option is switched off or MyBuds quits")
 }
 
+/// What the app may skip, and what it must not.
+@MainActor func quietWork() async {
+    let (app, buds) = setUp()
+    final class Count: @unchecked Sendable { var value = 0 }
+    let redraws = Count()
+    func watch() {
+        withObservationTracking { _ = (app.status.settings, app.timeLeft, app.status.batteryLeft, app.status.caseLabel) } onChange: { redraws.value += 1 }
+    }
+    watch(); buds.sendStatus(); check(redraws.value == 0, "the same status again redraws nothing")
+    buds.levels.left = 79; buds.sendStatus(); check(redraws.value == 1, "a new level does")
+
+    // The menu bar follows the earbuds without the two-second timer.
+    clean()
+    UserDefaults.standard.set("lowest", forKey: "menuBarDisplay")
+    let delegate = AppDelegate(), pair = FakeBuds()
+    delegate.bluetooth.bluetoothReady = true
+    delegate.statusBarController = StatusBarController(bluetooth: delegate.bluetooth)
+    delegate.startObservingStatus()
+    func title() -> String { delegate.statusBarController?.statusItem?.button?.title ?? "" }
+    check(delegate.pollTimer != nil && title().isEmpty, "looks for earbuds while disconnected")
+    pair.connect(delegate.bluetooth); await pause(0.1)
+    check(delegate.pollTimer == nil, "and stops once they are connected")
+    check(title().contains("78%"), "the menu bar shows the lower earbud: \(title())")
+    pair.levels.right = 41; pair.sendStatus(); await pause(0.1)
+    check(title().contains("41%"), "and follows it at once: \(title())")
+    pair.change(mode: 2); await pause(0.1)
+    check(delegate.statusBarController?.statusItem?.button?.toolTip?.contains(NoiseControlMode.ambient.displayName) == true, "the tooltip follows the mode")
+    delegate.bluetooth.setExtraFeatures(true)
+    delegate.bluetooth.assignPreset(.bassBoost, to: "com.apple.finder"); await pause(0.1)
+    check(delegate.pollTimer != nil, "apps with their own preset need the timer")
+    delegate.bluetooth.assignPreset(nil, to: "com.apple.finder"); await pause(0.1)
+    check(delegate.pollTimer == nil, "and no longer without them")
+    pair.disconnect(); await pause(0.1)
+    check(delegate.pollTimer != nil && title().isEmpty, "a lost link starts looking again")
+    pair.connect(delegate.bluetooth); await pause(0.1)
+    check(delegate.pollTimer == nil && title().contains("41%"), "and a new one stops it")
+    print("PASS · no work for unchanged status, menu bar without polling")
+}
 @Observable @MainActor final class Opening { var at: Date? }
 struct OpeningView: View {
     let app: BluetoothManager, opening: Opening
@@ -385,7 +423,7 @@ Task { @MainActor in
         "panel": { await packets(); await quickPanel() },
         "eq": { await customEqualizer() },
         "mic": { await microphone(); await pausedMusic() },
-        "case": { await caseAndPlacement(); await caseAge(); await finder() },
+        "case": { await caseAndPlacement(); await caseAge(); await finder(); await quietWork() },
         "settings": { await settingsPages() },
         "pages": { await equalizerPage(); await motionAndFind() }
     ]

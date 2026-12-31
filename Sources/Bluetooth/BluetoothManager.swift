@@ -629,7 +629,11 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         isConnected = true
     }
 
-    /// Polled (~every 2s) by the app: connects to an already-connected paired
+    /// Whether the app has anything to look at every two seconds: earbuds to
+    /// connect to, or the app in front when some apps have their own preset.
+    var needsPolling: Bool { !isConnected || !bluetoothReady || (extraFeatures && !appPresets.isEmpty) }
+
+    /// Polled (~every 2s) while disconnected: connects to an already-connected paired
     /// Galaxy Buds. More reliable than IOBluetooth connect notifications, which
     /// don't fire dependably on all macOS versions.
     func pollAutoConnect() {
@@ -647,7 +651,6 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
                     : "channel still open")
             return
         }
-        notePollSkip(nil)
         // Core Audio can confirm an active pair when isConnected() is stale.
         if let last = lastAutoAttempt, Date().timeIntervalSince(last) < autoConnectCooldown {
             return
@@ -662,6 +665,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             return
         }
 
+        notePollSkip(nil)
         lastAutoAttempt = Date()
         autoConnectShouldNotify = true
         guard let model = BudsModel.detect(from: device.name ?? ""), model.isSupported else { return }
@@ -1284,7 +1288,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
             var link = LinkWatch()
             _ = link.isLost(open: self?.rfcommChannel?.isOpen() == true)
             while !Task.isCancelled {
-                do { try await Task.sleep(for: BatteryRefreshSchedule.tick) }
+                do { try await Task.sleep(for: BatteryRefreshSchedule.tick, tolerance: .seconds(3)) }
                 catch { return }
                 guard !Task.isCancelled, let self, self.isConnected,
                       let channel = self.rfcommChannel else { return }
