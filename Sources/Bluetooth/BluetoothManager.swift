@@ -889,7 +889,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         guard canControl else { noiseHold = nil; return }
         if active {
             let mode = noiseHistory.modeBeforeMicrophone(at: .now) ?? status.noiseControlMode
-            if noiseHold == nil { noiseHold = NoiseControlHold(mode) }
+            noiseHold = NoiseControlHold(noiseHold?.mode ?? mode)
             DiagnosticsLog.shared.log("noise: microphone on, now \(status.noiseControlMode), keeping \(mode), "
                 + "voice detect \(status.detectConversations), ambient in calls \(status.ambientDuringCalls)")
             if status.detectConversations, sendVoiceDetect(false) { suspended.insert("voice") }
@@ -898,7 +898,8 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         }
         DiagnosticsLog.shared.log("noise: microphone off, now \(status.noiseControlMode)")
         syncSuspendedSettings()
-        guard let mode = noiseHold?.mode else { return }
+        guard let hold = noiseHold, !hold.yielded else { noiseHold = nil; return }
+        let mode = hold.mode
         // The Buds go back on their own when the call profile ends. Check that
         // they did, with one more correction if they did not.
         noiseHold = NoiseControlHold(mode)

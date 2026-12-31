@@ -132,10 +132,15 @@ actor MicPauseSession {
         for attempt in 0..<3 {
             if attempt > 0 { try? await Task.sleep(for: Self.recheckDelay) }
             let playback = await current()
-            guard !Task.isCancelled, let command = policy.inspected(playback) else { return }
+            guard !Task.isCancelled else { return }
+            // No answer yet. Ask again, and leave the player alone if none comes.
+            guard let playback else {
+                DiagnosticsLog.shared.log("microphone in use: playback state unavailable")
+                continue
+            }
+            guard let command = policy.inspected(playback) else { return }
             let sent = send(command)
             DiagnosticsLog.shared.log("microphone in use: pause \(sent ? "sent" : "unavailable")")
-            if playback == nil { return }
         }
     }
 

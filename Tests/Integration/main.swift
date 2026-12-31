@@ -296,11 +296,13 @@ let flat = [Int](repeating: 0, count: 9)
 final class FakePlayer: @unchecked Sendable {
     private let lock = NSLock()
     private var state = true
+    /// False while macOS doesn't tell what is playing.
+    var readable = true
     /// How long the player takes to answer.
     var delay: Duration = .zero
     var playing: Bool { get { lock.withLock { state } } set { lock.withLock { state = newValue } } }
     var session: MicPauseSession {
-        MicPauseSession(current: { try? await Task.sleep(for: self.delay); return .init(app: "music#1", playing: self.playing) },
+        MicPauseSession(current: { try? await Task.sleep(for: self.delay); return self.readable ? .init(app: "music#1", playing: self.playing) : nil },
                         send: { self.playing = $0 == .play; return true })
     }
 }
@@ -321,6 +323,15 @@ final class FakePlayer: @unchecked Sendable {
     session = player.session
     await session.handle(.on); await pause(0.2); await session.finish()
     check(!player.playing, "even when a recording was on")
+    player.playing = true; player.readable = false
+    session = player.session
+    await session.handle(.on); await pause(1.1)
+    check(player.playing, "music that couldn't be resumed is never paused")
+    await session.finish()
+    session = player.session
+    await session.handle(.on); await pause(0.2); player.readable = true; await pause(0.5)
+    check(!player.playing, "a late answer still pauses it")
+    await session.finish(); check(player.playing, "and it comes back")
     // Quitting. The main thread is blocked meanwhile, like in the real app.
     func quit(_ session: MicPauseSession, _ delegate: AppDelegate? = nil) {
         let app = delegate ?? AppDelegate()

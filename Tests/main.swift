@@ -610,7 +610,7 @@ do {
     precondition(dictate(music, music) == (.pause, nil))     // restarted by the user
     precondition(dictate(music, other) == (.pause, nil))     // another app took over
     precondition(dictate(music, nil) == (.pause, nil))       // state no longer readable
-    precondition(dictate(nil, stopped) == (.pause, nil))     // never resume an unknown player
+    precondition(dictate(nil, stopped) == (nil, nil))        // never pause what could not be resumed
 
     // Dictating again before the resume keeps the music paused, then resumes once.
     var policy = MicPausePolicy()
@@ -625,7 +625,7 @@ do {
 
     // From a real log: dictating 3 seconds after the resume, before Spotify had started.
     precondition(policy.microphone(active: true, at: zero + .seconds(3)) == .pauseAgain)
-    precondition(policy.inspected(nil) == .pause)                                    // no answer yet
+    precondition(policy.inspected(nil) == nil)                                       // no answer yet
     precondition(policy.microphone(active: false, at: zero + .seconds(10)) == .settle)
     precondition(policy.settled(stopped, at: zero + .seconds(10)) == .play)           // still resumes
     precondition(policy.microphone(active: true, at: zero + .seconds(30)) == .inspect)
@@ -743,6 +743,17 @@ do {
 
     var hold = NoiseControlHold(.anc)
     precondition(!hold.reported(.anc) && hold.reported(.ambient) && !hold.reported(.off))
+    // Picked on the earbud half a minute into a call: it stays, during the call and after it.
+    hold = NoiseControlHold(.anc, at: at(0))
+    precondition(!hold.reported(.anc, at: at(1000)) && !hold.reported(.off, at: at(30000)) && hold.yielded)
+    precondition(!hold.reported(.ambient, at: at(31000)))
+    // The same after the Buds' own change was put back.
+    hold = NoiseControlHold(.anc, at: at(0))
+    precondition(hold.reported(.ambient, at: at(500)) && !hold.reported(.anc, at: at(700)) && !hold.yielded)
+    precondition(!hold.reported(.off, at: at(30000)) && hold.yielded)
+    // Buds that refuse the correction keep repeating their mode. Nobody picked it.
+    hold = NoiseControlHold(.anc, at: at(0))
+    precondition(hold.reported(.ambient, at: at(500)) && !hold.reported(.ambient, at: at(30000)) && !hold.yielded)
     print("PASS · microphone pause, one resume of the same player, and no resume after user changes")
 }
 

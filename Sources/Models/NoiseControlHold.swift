@@ -1,14 +1,32 @@
-/// Keeps the listening mode chosen before the microphone came on.
+/// Keeps the listening mode chosen before the microphone came on. The Buds change it
+/// on their own as the microphone opens or closes. A later change was made by the
+/// user on an earbud, so it stays.
 struct NoiseControlHold {
+    private static let settling: Duration = .seconds(5)
     let mode: NoiseControlMode
+    private let since: ContinuousClock.Instant
+    private var last: NoiseControlMode?
+    /// The user picked another mode meanwhile: nothing is put back any more.
+    private(set) var yielded = false
     /// Once only: repeated corrections would be heard as the mode moving around.
     private var corrected = false
 
-    init(_ mode: NoiseControlMode) { self.mode = mode }
+    init(_ mode: NoiseControlMode, at now: ContinuousClock.Instant = .now) {
+        self.mode = mode
+        since = now
+    }
 
     /// Returns true if the mode should be sent again.
-    mutating func reported(_ current: NoiseControlMode) -> Bool {
-        guard current != mode, !corrected else { return false }
+    mutating func reported(_ current: NoiseControlMode, at now: ContinuousClock.Instant = .now) -> Bool {
+        let changed = current != last
+        last = current
+        guard current != mode, !yielded else { return false }
+        guard now - since < Self.settling else {
+            // The same mode reported again is not a new choice.
+            if changed { yielded = true }
+            return false
+        }
+        guard !corrected else { return false }
         corrected = true
         return true
     }
