@@ -27,12 +27,10 @@ struct MicPausePolicy {
         return .pauseAgain
     }
 
-    /// Pausing twice is harmless, so pause even when the player is unknown.
-    /// Without knowing what was playing there is nothing safe to resume.
+    /// Leave an unknown player alone: without knowing what was playing, a pause
+    /// could never be undone.
     mutating func inspected(_ playback: Playback?) -> Command? {
-        guard microphoneActive else { return nil }
-        guard let playback else { return .pause }
-        guard playback.playing else { return nil }
+        guard microphoneActive, let playback, playback.playing else { return nil }
         pausedApp = playback.app
         return .pause
     }
